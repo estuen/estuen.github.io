@@ -30,10 +30,10 @@ const agT=(xi,B,f,z)=>xi.filter(x=>B[x.i]).map(x=>[B[x.i][0],B[x.i][1],yerAg(x.p
 function payN(A,B,x,y,s2){let a=.12,b=.12;for(const q of A){const u=(q[0]-x)*.68,v=(q[1]-y)*1.05;a+=q[2]*Math.exp(-(u*u+v*v)/s2)}for(const q of B){const u=(100-q[0]-x)*.68,v=(100-q[1]-y)*1.05;b+=q[2]*Math.exp(-(u*u+v*v)/s2)}return a/(a+b)}
 function savas(A,B,n){let t=0,w=0;const L=[[0,0],[0,0],[0,0]];for(const [x,y,k] of NKT[n]){const v=payN(A,B,x,y,200),j=x<30?0:x>70?2:1,e=k*Math.exp(4*v);t+=v*e;w+=e;L[j][0]+=v*k;L[j][1]+=k}return{t:t/w,l:L.map(q=>q[0]/q[1])}}
 /* her rakibin sezonluk bölge planı: hazır düzenlerden bazılarını kullanır */
-function yzPlan(s){const r=tohum([...s.k].reduce((a,c)=>a*33+c.charCodeAt(0)|0,G.sezon*53+7)),Z=D[s.d].map(x=>x[0]),Y=yzS(s.d).map(x=>x[0]);s.pl=[];for(const f of['h','s'])for(const z of[0,1,2]){const a=r(),j=r()<.5?0:1;if(a<.55){s.B[f][z]=HZR[f][z][j][2](s.B[f][z],f==='h'?Z:Y).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]);s.pl.push([f,z,HZR[f][z][j][0]])}}}
+function yzPlan(s){const r=tohum([...s.k].reduce((a,c)=>a*33+c.charCodeAt(0)|0,G.sezon*53+7)),Z=D[s.d].map(x=>x[0]),Y=yzS(s.d).map(x=>x[0]);s.pl=[];for(const f of['h','s'])for(const z of[0,1,2]){const a=r(),j=r()<.5?0:1;if(a<.55){s.B[f][z]=HZR[f][z][j][2](s.B[f][z],f==='h'?Z:Y).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]);s.pl.push([f,z,HZR[f][z][j][0]])}}if(r()<.25)s.ut={f:1}}
 /* maçtaki tarafın tahtaları: B gerçek, B0 otomatik */
 function bolKur(M){if(!M.s.some(s=>s.ben))return;for(const s of M.s){const o=(f,z)=>otoT(f==='h'?(s.ben?dizi():D[s.d]):(s.ben?sdizi():yzS(s.d)),f,z,s.tak),t=()=>({h:[0,1,2].map(z=>o('h',z)),s:[0,1,2].map(z=>o('s',z))});s.B=t();if(!s.ben)yzPlan(s);if(s.ben){if(bolVar()){s.B0=s.B;s.B={h:[0,1,2].map(z=>tahta('h',z)),s:[0,1,2].map(z=>tahta('s',z))}}
- s.kor={a:G.tak.ka||null,s:G.tak.ks||null,h:G.tak.kh||'pen',fr:G.tak.frk||0};s.set=(G.tak.set||[]).map(q=>({...q}));s.uy={...(G.ant?G.ant.uy:{})}}}}
+ s.kor={a:G.tak.ka||null,s:G.tak.ks||null,h:G.tak.kh||'pen',fr:G.tak.frk||0};s.set=(G.tak.set||[]).map(q=>({...q}));s.ut=G.tak.ut?JSON.parse(JSON.stringify(G.tak.ut)):null;s.uy={...(G.ant?G.ant.uy:{})}}}}
 /* maç içinde diziliş değişince tahtalar yeni dizilişe göre otomatik kurulur */
 function bolYen(s){if(!s.ben||!s.xi.every(x=>x.xy&&x.sxy))return;const B={h:[[],[],[]],s:[[],[],[]]};for(const z of[0,1,2]){const h=otoT(s.xi.map(x=>[x.s,...x.xy]),'h',z,s.tak),q=otoT(s.xi.map(x=>[x.sx||x.s,...x.sxy]),'s',z,s.tak);s.xi.forEach((x,j)=>{B.h[z][x.i]=h[j];B.s[z][x.i]=q[j]})}s.B=B;s.B0=null}
 const mtr=(a,b)=>Math.hypot((a[0]-b[0])*.68,(a[1]-b[1])*1.05);
@@ -89,7 +89,19 @@ function korHes(s,r,hd){const t=korTak(s),k=s.kor||{},K=r.kor||{},A0=korOto(s.xi
  return{c:kis(c,.6,1.45),A,B,T,h,t,rk:Math.max(0,3-geri(A))*.06,fr:Math.max(0,ile(B)-1)*.05}}
 /* sut() içinden: {c,x} */
 function korMac(M,i){const s=M.s[i],r=M.s[1-i];if(!s.B||!(s.kor||r.kor))return null;const o=korHes(s,r,['yak','pen','uzak'][M.dk%3]);if(s.ben&&s.kor&&(s.kor.a||s.kor.h!=='pen')&&o.h!=='kisa')o.x=agirlikli(s.xi.filter(x=>x.s!=='GK'&&x.p.i!==o.t),x=>{const q=o.A[x.i];return q?Math.exp(-Math.pow(mtr(q,o.T),2)/50)*Math.pow(kfG(x.p)/12,2.5)+.01:.001});return o}
-function korDon(M,i,o){if(rnd()<o.rk+o.fr&&!M.kdn){M.kdn=1;olay(M,'sut',1-i,'Korner dönüşü hızlı çıkış!');sut(M,1-i);M.kdn=0}}
+function korDon(M,i,o){if(rnd()<o.rk+o.fr&&!M.kdn){M.kdn=1;olay(M,'sut',1-i,(o.ad||'Korner')+' dönüşü hızlı çıkış!');sut(M,1-i);M.kdn=0}}
+/* ---- uzun taç: ut={f:sıklık 0-3, y:[atan, ilk değen, bitiren] yer numarası, b:elle yerleşim} ---- */
+const UTY=[3,84],UTF=['Kapalı','Az','Normal','Sık'],UTP=[0,.05,.09,.14],utB=p=>oz(p,0)*.5+oz(p,14)*.5,xiDolu=()=>benim11().map((p,i)=>p&&{p,i,s:dizi()[i][0]}).filter(Boolean);
+function utOto(xi){const l=xi.filter(x=>x.s!=='GK'),en=f=>{l.sort((a,b)=>f(b.p)-f(a.p));return (l.shift()||{i:1}).i},d=en(kfG),a=en(p=>oz(p,9)-utB(p)*.25);return[a,d,en(utB)]}
+function utYer(xi,y){const B=[],Y=[[47,83],[61,87],[36,79],[57,76],[34,57],[66,57],[50,52]];B[y[0]]=UTY;B[y[1]]=[40,93];B[y[2]]=[53,91];xi.filter(x=>x.s!=='GK'&&!y.includes(x.i)).sort((a,b)=>kfG(b.p)-kfG(a.p)).forEach((x,j)=>B[x.i]=Y[j]);const k=xi.find(x=>x.s==='GK');if(k)B[k.i]=[50,20];return B}
+const utTah=(U,xi)=>{const A=utYer(xi,U.y);return U.b?A.map((q,i)=>i===U.y[0]?q:U.b[i]||q):A};
+/* en: atan kaç metre atabilir, uz: topun gideceği mesafe */
+function utHes(s,r,U){const x=U.y.map(i=>s.xi.find(q=>q.i===i));if(x.some(q=>!q||q.s==='GK'))return null;const A=utTah(U,s.xi),B=(r.kor&&r.kor.s)||korOto(r.xi,0,1),T=A[U.y[1]],V=A[U.y[2]],en=17+oz(x[0].p,9)*.75,uz=mtr(UTY,T),ref=p=>(p.ca-50)*.25+10.2,g=(ax,P)=>korPay(ax,A,r.xi,B,P,x[0].p.i);
+ const at=kis((kfG(x[1].p)-ref(x[1].p)+utB(x[2].p)-ref(x[2].p))*.014,-.09,.11),me=-kis((uz-en)*.025,0,.25),ye=kis((g(s.xi,T)-.42)*.3+(g(s.xi,V)-.42)*.3,-.12,.12),pa=(ykn(mtr(T,V),4,13,9)-.85)*.2,v=at+me+ye+pa;
+ const geri=s.xi.filter(q=>q.s!=='GK'&&A[q.i]&&A[q.i][1]<62).length,ile=r.xi.filter(q=>q.s!=='GK'&&B[q.i]&&B[q.i][1]>36).length;
+ return{x,A,B,en,uz,at,me,ye,pa,q:kis(1+uyC(s,'dur',v),.65,1.2),rk:Math.max(0,3-geri)*.06,fr:Math.max(0,ile-1)*.05}}
+/* sut() içinden: atak uzun taçla mı geldi */
+function utSec(M,s,r){const U=s.ut;if(!U||!U.f||!s.B||rnd()>UTP[U.f])return null;const h=utHes(s,r,{y:U.y||utOto(s.xi),b:U.b});if(!h)return null;const st=s.sst||(s.sst={}),z=st.utac||(st.utac=[0,0]);z[0]++;const[a,d,b]=h.x.map(q=>kisa(q.p));return{k:'utac',ad:'Uzun taç',b:h.x[2],a:h.x[1],q:h.q*(1-Math.min(.2,Math.max(0,z[0]-2)*.045)),kf:.4,y:`${a} attı, ${d} indirdi, ${b}`,rk:h.rk,fr:h.fr}}
 /* sıradaki maçın önizlemesi */
 function onMac(){const m=benimMac();if(!m||benim11().some(p=>!p))return null;return m.c==='LIG'?macKur(m.h,m.d):kupaMac(m)}
 
@@ -98,4 +110,4 @@ const uyDus=(k,x)=>{if(G.ant)G.ant.uy[k]=kis(G.ant.uy[k]-x,20,100)},bolU=(f,z)=>
 function bolYaz(f,z,b){const e=tahta(f,z),x=topla(e.map((q,i)=>b?mtr(q,b[i]):0),v=>v);if(!G.tak.bol)G.tak.bol={h:[null,null,null],s:[null,null,null]};G.tak.bol[f][z]=b;uyDus(bolU(f,z),kis(x*.12,0,10))}
 function geriKoy(){UI.geri=JSON.stringify({k:G.kulup,t:G.tak,u:G.ant&&G.ant.uy})}
 /* diziliş değişince yer numaraları kayar: tahtalar otomatiğe döner, setler yeniden eşlenir */
-function tahtaSil(yalnizS){if(G.tak.bol)G.tak.bol=yalnizS?{h:G.tak.bol.h,s:[null,null,null]}:null;if(!yalnizS){G.tak.ka=G.tak.ks=null;if(G.tak.set)G.tak.set.forEach(S=>S.y=setOto(S.k))}}
+function tahtaSil(yalnizS){if(G.tak.bol)G.tak.bol=yalnizS?{h:G.tak.bol.h,s:[null,null,null]}:null;if(!yalnizS){G.tak.ka=G.tak.ks=null;if(G.tak.ut){G.tak.ut.b=null;G.tak.ut.y=utOto(xiDolu())}if(G.tak.set)G.tak.set.forEach(S=>S.y=setOto(S.k))}}
