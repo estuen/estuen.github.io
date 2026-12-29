@@ -216,3 +216,10 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 @media(max-width:640px){.saha.yari{aspect-ratio:1/1}.yari .yer{width:56px;font-size:11px}.yari .yer span{width:28px;height:28px}}
 @media(max-width:640px){.dt4{flex-wrap:nowrap}.dt4 button{padding:6px 4px;font-size:14px;line-height:1.2;min-width:0}}
 .mvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mvs button{min-height:56px;padding:6px 4px;border-radius:8px;border:1px solid var(--ciz);line-height:1.2}.mvs b,.mvs small{display:block}.mvs small{font-size:12px;margin-top:3px}.mvs button[aria-pressed=true]{background:var(--k1);color:var(--ky)}.mvs button[aria-pressed=true] small{color:inherit}
+/* oyuncu profili */
+.prf{display:flex;gap:14px;align-items:center;padding-right:48px;margin-bottom:10px}.prf .frma{width:64px;height:62px;flex:none}.prf h2{margin:0 0 4px}.prf p{margin:0}.prr .gc{font-size:22px;padding:4px 9px}
+.psic h3{margin-top:20px}.pr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}.mhr{position:relative;height:190px;max-width:220px;border-radius:8px;background:var(--cim);overflow:hidden}.mhr svg{position:absolute;left:0;top:0;width:100%;height:100%}.mhr b{position:absolute;transform:translate(-50%,-50%);min-width:36px;text-align:center;border-radius:6px;padding:3px 4px;font-size:13px;background:#14301dcc;color:#fff;border:1px solid #fffa}.mhr b.tam{background:#fff;color:#14301d}
+.pli{list-style:none;margin:0;padding:0}.pli li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--ciz)}
+.frb{display:flex;gap:10px;align-items:flex-end}.frb div{width:44px;text-align:center}.frb i{display:block;border-radius:4px 4px 0 0}.frb b{font-size:14px}
+@media(max-width:640px){.pr2{gap:0 16px}.prf .frma{width:52px;height:50px}}
+.pli b{border-radius:4px;min-width:30px;text-align:center;padding:0 5px;white-space:nowrap}.pr2 p{margin-top:8px}
