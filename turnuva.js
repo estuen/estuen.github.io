@@ -172,3 +172,23 @@ function kupaGoc(){for(let i=60;i<YK_VERI.length;i++)if(!G.tk['Y'+i])yurtDisiEkl
  const h=G.kovuldu,gv=G.guven,ka={...G.kariyer},ps=[...G.posta];kupaKur({sira:s});const E=olaylar(),d=G.hafta<TUR?Dis(macTarihi(G.sezon,G.hafta)):E[E.length-1].d;const kon=Object.values(G.oy).map(p=>[p,p.kon]);
  const K=G.kp;let I;for(;K.i<E.length&&E[K.i].d<d;K.i++){const e=E[K.i];if(e.c==='LIG')continue;if(e.c==='KURA'){for(const c of AVR)lpKura(c);kuraHaber();continue}const l=evMac(e);if(l.length){I=I||kadrolar();olayYaz(e,l,l.map(m=>hizliMac(m,I)))}}
  for(const [p,v] of kon)p.kon=v;K.gd=d;G.guven=gv;G.kariyer=ka;G.kovuldu=h;G.posta=ps;siradaki();postaAt('Kupalar başladı',`Türkiye Kupası ve Avrupa kupaları artık takvimde. ${avYer()?`Bu sezon ${avYer()} mücadelesindeyiz.`:'Bu sezon Avrupa kupalarında değiliz.'}`,{y:'lig',g:'TAK'})}
+
+/* ---- yönetim hedefleri ---- */
+const ASM=['T3','T4','T5','O2','O3','OP','L','PO','S16','CF','YF','F','SAM'];
+function asama(c,k){const T=G.kp.T[c];let u=-1,el=0;for(const t in T.k)for(const r of T.k[t])if(r.a===k||r.b===k){u=Math.max(u,ASM.indexOf(t));if(r.w&&r.w!==k)el=1}
+ if(T.p&&T.p.flat().includes(k)){u=Math.max(u,ASM.indexOf('L'));const i=(T.sr||[]).indexOf(k);if(i>=0&&i<8)u=Math.max(u,ASM.indexOf('S16'));if(i>=24)el=1}if(T.sam===k)u=ASM.indexOf('SAM');return{u,el}}
+/* durum: 1 tamam, 0 sürüyor, -1 kaçtı */
+function hedefler(){const k=G.kulup,h=G.hedef,o=[],od=yuv(Math.exp((G.tk[k].rep-62)/6.5)*.15),ek=(ad,d,n,x)=>o.push({ad,d,n,od:yuv(od*x)});
+ const kh=h<=4?'YF':h<=9?'CF':'S16',a=asama('K',k),kt=ASM.indexOf(kh);ek(`Türkiye Kupası'nda ${TURAD[kh].toLocaleLowerCase('tr')}`,a.u>=kt?1:a.el?-1:0,a.u<0?'başlamadı':a.u>=kt?'':TURAD[ASM[a.u]],1);
+ const A=AVR.map(c=>[c,asama(c,k),G.kp.lp[c].includes(k)]).filter(x=>x[1].u>=0||x[2]);if(A.length){const lg=A.find(x=>x[2]||x[1].u>=6);if(lg){const s=lg[1];ek(`${TN[lg[0]]} lig aşamasını ilk 24'te bitir`,s.u>=7?1:s.el?-1:0,'',2)}else ek('Avrupa ön elemelerini geç',A.every(x=>x[1].el)&&!A.some(x=>!x[1].el)?-1:0,'',2)}
+ const g=topla(kadro(k).filter(p=>yas(p)<=21),p=>p.st.m+(p.sk?p.sk.m:0));ek('21 yaş ve altı oyunculara toplam 50 maç',g>=50?1:0,`${Math.min(g,50)}/50`,1);
+ const ks=G.tk[k].kasa;ek('Sezonu kasa ekside olmadan bitir',!benimMac()&&ks>=0?1:0,ks<0?'şu an ekside':'şu an artıda',.7);return o}
+function hedefSonu(){const l=hedefler().map(x=>({...x,d:x.d===1?1:-1})),t=l.filter(x=>x.d===1);G.guven=kis(G.guven+t.length*3-(l.length-t.length)*1.5,0,100);return{l,od:topla(t,x=>x.od)}}
+
+/* ---- iş teklifleri ---- */
+function isTeklif(L){const m=L.filter(k=>!G.posta.some(p=>p.is&&!p.ok&&p.is.k===k));if(!m.length)return;const k=sec(m);postaAt('İş teklifi: '+tAd(k),`${tAd(k)} yönetimi seni takımın başında görmek istiyor. Takım gücü ${Math.round(G.tk[k].rep)}, ligde beklentileri ${siraTahmin(k)}. sıra, transfer bütçesi ${para(G.tk[k].butce)}. Teklif iki hafta geçerli.`,{is:{k,h:G.hafta,s:G.sezon}})}
+function isHafta(){if(G.kovuldu||G.hafta<10||G.hafta>29||G.guven<62||rnd()>.12)return;const T=puan().map(t=>t.k),b=G.tk[G.kulup].rep,f=G.hedef-T.indexOf(G.kulup)-1;isTeklif(G.lig.filter(k=>k!==G.kulup&&T.indexOf(k)+1-siraTahmin(k)>=3&&G.tk[k].rep>=b-3&&G.tk[k].rep<=b+4+Math.max(0,f)*.9))}
+function isSezon(fark,rep){if(G.kovuldu||G.guven<50)return;const a=G.lig.filter(k=>k!==G.kulup&&G.tk[k].rep>rep&&G.tk[k].rep<=rep+2+Math.max(0,fark)*1.2);if(a.length&&rnd()<.35+Math.max(0,fark)*.08)isTeklif(a)}
+function isCevap(id,ev){const m=G.posta.find(x=>x.id===id);if(!m||!m.is||m.ok)return'';m.ok=1;const k=m.is.k;if(!ev){m.son='Teklifi geri çevirdin, kulübünde kalıyorsun.';G.guven=Math.min(100,G.guven+3);return m.son}
+ if(m.is.s!==G.sezon||G.hafta-m.is.h>2||!G.lig.includes(k)){m.son='Teklifin süresi dolmuş.';return m.son}
+ const e=tAd(G.kulup);for(const p of G.posta)if((p.tk||p.is)&&!p.ok){p.ok=1;p.son='Kulüp değiştirdiğin için geçersiz.'}G.anlasma={};G.borc=[];G.goz=[];kulupGec(k);siradaki();m.son=`${e} ile yollar ayrıldı, artık ${tAd(k)} takımının başındasın.`;postaAt('Yeni görev: '+tAd(k),`Hoş geldin hocam. Hedef: ${hedefYazi()}. Kadroyu ve taktiği gözden geçir.`,{y:'taktik'});return m.son}
