@@ -18,11 +18,11 @@ oyun1:['Pasına önde basıyorlar','Kaleden uzun çık ya da topu kapınca hızl
 pres2:['Baskının üstünden uzun atıyorlar','Daha geride karşıla.',{cik:2,pas:2}],hat2:['Savunmanın arkasına koşuyorlar','Hattını biraz geri çek.',{pas:2,kaz:2}],ment3:['Bıraktığın boşluğa hızlı çıkıyorlar','Dengeli başla, arkada adam bırak.',{oyun:2,kaz:2}]};
 const onlY=o=>o.t==='s'?[`"${KLP[o.k][0]}" setini çalışmışlar`,'Başka bir set kullan.']:o.t==='u'?['Uzun tacını çalışmışlar','Bu maç kısa oyna ya da bitireni değiştir.']:o.t==='k'?['Korner düzenini çalışmışlar','Topun gideceği yeri değiştir.']:ONL[o.t==='l'?'l'+o.k:o.k];
 /* takımın hazırlık kalitesi: güçlü ve hocası iyi takım daha çok çözer */
-const akil=k=>kis(.42+(G.tk[k].rep-64)*.017+tohum([...k].reduce((a,c)=>a*37+c.charCodeAt(0)|0,G.sezon*13+5))()*.35,.25,1);
+const akil=k=>kis(.42+(G.tk[k].rep-64)*.017+hocaAk(k),.25,1);
 const kpBos=()=>({l:null,s:{},k:null,oy:0,ls:[]});
 function anUyg(s,o){const K=s.kp,a=onlY(o);if(o.t==='l'){K.l=o.k;/* savunması o yana kayar */if(s.B)s.B.s=s.B.s.map(T=>T.map((q,i)=>!q||!i?q:[Math.round(kis(o.k===1?50+(q[0]-50)*.86:q[0]+(o.k?-5:5),4,96)),q[1]]))}else if(o.t==='k')K.k=o.k;else if(o.t==='t'){if(o.k==='oyun3')K.oy=1;Object.assign(s.tak,a[2])}else K.s[o.k]=1}
 /* maç öncesi hazırlık: aynı maçın önizlemesiyle aynı sonucu verir */
-function anHaz(M){const u=M.s.find(s=>s.ben);if(!u||M.s.every(s=>s.ben))return;const r=M.s.find(s=>!s.ben);u.t0={...u.tak};const og=G.tak.ozg;u.ozg=og&&og.k===r.k?og.l.map(g=>({...g})):[];M.sr=[];r.kp=kpBos();const H=G.hf||[],n=H.length?H[0].n:0,q=tohum([...r.k].reduce((a,c)=>a*41+c.charCodeAt(0)|0,G.sezon*71+n*17)),ak=akil(r.k);r.kp.g=anSev()*ak*.2;const mx=ak>.75?3:ak>.5?2:1;let l=0;
+function anHaz(M){const u=M.s.find(s=>s.ben);if(!u||M.s.every(s=>s.ben))return;const r=M.s.find(s=>!s.ben);u.t0={...u.tak};const og=G.tak.ozg;u.ozg=og&&og.k===r.k?og.l.map(g=>({...g})):[];u.kr=(G.tak.kr||[]).map(k=>({...k}));M.sr=[];r.kp=kpBos();const H=G.hf||[],n=H.length?H[0].n:0,q=tohum([...r.k].reduce((a,c)=>a*41+c.charCodeAt(0)|0,G.sezon*71+n*17)),ak=akil(r.k);r.kp.g=anSev()*ak*.2;const mx=ak>.75?3:ak>.5?2:1;let l=0;
  for(const o of anOku()){if(r.kp.ls.length>=mx)break;const z=q();if(o.t==='g'||o.v<.6||z>ak*(.35+o.v*.6))continue;if(o.t==='l'&&l++||o.k==='ment3'&&r.kp.ls.some(x=>x.k==='pres2'))continue;anUyg(r,o);r.kp.ls.push({t:o.t,k:o.k,dk:0})}}
 /* maç içi: devre arasında ve 66. dakikada gördüğüne göre plan değiştirir */
 function anMac(M,i){if(M.dk!==46&&M.dk!==66)return;const r=M.s[i],K=r.kp;if(!K||!M.sr||rnd()>akil(r.k)*.95)return;const S=M.sr.filter(z=>z.b&&z.l!=null&&['acik','hiz','set'].includes(z.t)),f=M.sk[i]-M.sk[1-i],n=S.length,xl=[0,1,2].map(j=>topla(S,z=>z.l===j?1+z.x*4:0)),en=xl.indexOf(Math.max(...xl)),st={};for(const z of M.sr)if(z.b&&z.k)st[z.k]=(st[z.k]||0)+1;const sk=Object.keys(st).filter(k=>!K.s[k]).sort((a,b)=>st[b]-st[a])[0];let o,y;
@@ -41,7 +41,7 @@ function anCev(s,r){const T=k=>yok(s.tak[k],TAK0[k]),U=k=>yok(r.tak[k],TAK0[k]),
 /* cevap oranı güce döner; en az iki özellikli rakipte tam değerine ulaşır */
 let OKG=.09;const cevO=l=>l.length?l.filter(x=>x[1]).length/Math.max(2,l.length):0;
 const cevC=(s,r)=>{const l=anCev(s,r),n=l.filter(x=>x[1]).length;return l.length?`<div class="hzl"><b>Rakibi okuma: ${n}/${l.length}</b><p class="sol kucuk">Her doğru cevap takımını güçlendirir.</p><ul class="rpo">${l.map(x=>`<li class="${x[1]?'iyi':'sol'}"><span>${x[0]}: ${x[1]?`<b>${x[2]}</b>`:'cevabın yok'}</span></li>`).join('')}</ul></div>`:'<p class="kucuk">Rakibin belirgin bir özelliği yok, kendi oyununu oyna.</p>'};
-function anGuc(M){M.s.forEach((s,i)=>{const r=M.s[1-i];if(s.kp&&s.kp.g){s.sv*=1+s.kp.g;s.or*=1+s.kp.g*.5}if(s.ben&&!r.ben){const c=cevO(anCev(s,r))*OKG;s.hu*=1+c;s.or*=1+c;s.sv*=1+c*.8}});ozgEt(M)}
+function anGuc(M){M.s.forEach((s,i)=>{const r=M.s[1-i];if(s.kp&&s.kp.g){s.sv*=1+s.kp.g;s.or*=1+s.kp.g*.5}if(s.ben&&!r.ben){const c=cevO(anCev(s,r))*OKG;s.hu*=1+c;s.or*=1+c;s.sv*=1+c*.8}});ozgEt(M);odGuc(M)}
 /* şut kalitesine önlemlerin etkisi */
 function anXg(M,i,t,l,k,kafa){const K=M.s[1-i].kp;if(!K||!M.s[i].ben)return 1;let c=1;if(K.l!=null&&['acik','hiz','set'].includes(t))c*=l===K.l?.78:l===2-K.l||K.l===1?1.09:1;if(k&&K.s[k])c*=.76;if(t==='kor'&&K.k&&(M.s[i].kor||{}).h===K.k)c*=.8;if(K.oy&&kafa&&t!=='kor')c*=.8;return c}
 /* şut kaydı; döndürdüğü nesneye gol yazılır */

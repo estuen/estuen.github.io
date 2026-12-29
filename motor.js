@@ -96,7 +96,7 @@ function buyut(){for(const p of Object.values(G.oy))if(!p.oz){for(const k in SAB
 const bilgi=p=>p.t===G.kulup||p.ev===G.kulup?100:Math.min(100,(p.bil||0)+(p.uyd&&yurtDisi(p.t)?5:yurtDisi(p.t)?(p.ca>=85?55:p.ca>=79?35:20):p.t?65:50));
 function gorunen(v,b,t,o){if(b>=100)return[Math.round(v),Math.round(v)];const g=Math.max(1,Math.ceil((100-b)/o)),k=((t*2654435761>>>0)%100)/100,l=Math.round(v-g*k);return[l,l+g]}
 const gucAr=p=>gorunen(p.ca,bilgi(p),p.i+3,8);
-function kulupGec(k){if(!yerli(k))ulkeGec(ulkesi(k));G.kulup=k;if(!G.akd||G.akd.k!==k)akdKur(k);G.guven=60;G.hedef=siraTahmin(k);G.tak.xi=enIyi11(k,G.tak.d).map(p=>p?p.i:0);antKur();G.hf=[];G.rap=[];G.gy={}}
+function kulupGec(k){if(!yerli(k))ulkeGec(ulkesi(k));G.kulup=k;if(!G.akd||G.akd.k!==k)akdKur(k);G.guven=60;G.hedef=siraTahmin(k);G.tak.xi=enIyi11(k,G.tak.d).map(p=>p?p.i:0);antKur();G.hf=[];G.rap=[];G.gy={};oda()}
 const tAd=k=>tkB(k).ad;
 function siraTahmin(k){return [...ligL(k)].sort((a,b)=>G.tk[b].rep-G.tk[a].rep).indexOf(k)+1}
 function hedefYazi(){const s=G.hedef;return s<=2?'şampiyonluk':s<=4?'ilk 4 ve Avrupa':s<=8?'üst sıralar (ilk 8)':s<=G.lig.length-5?'rahat bir orta sıra':'ligde kalmak'}
@@ -144,7 +144,7 @@ function benim11(){const s=dizi(),v=new Set;const xi=s.map((x,i)=>{const p=G.oy[
 
 /* ---- maç ---- */
 function taraf(k){const ben=k===G.kulup,tk=G.tk[k],d=ben?G.tak.d:tk.d,S=ben?dizi():D[d],SS=ben?sdizi():yzS(d),xi=ben?benim11():kirKoy(k,enIyi11(k,d),S);
- return {k,ben,d,dh:ben&&G.tak.oz?'':d,sdd:ben?G.tak.sd&&G.tak.sd.l?G.tak.sd.d||'öz':'':YZ_S[d]||'',gec:gecisC(gecisM(S,SS)),xi:xi.map((p,i)=>p?{p,s:S[i][0],i,sx:SS[i][0],sxy:[SS[i][1],SS[i][2]],...(ben?{xy:[S[i][1],S[i][2]],r:(G.tak.rol||[])[i]||0,sr:(G.tak.srol||[])[i]||0,tl:{...talim(i)}}:{}),kon:p.kon,n:6.4,sari:0}:null).filter(Boolean),yed:yedekSec(k,xi),cik:[],deg:0,gor:ben?Object.fromEntries(['pen','fr','kor','kap'].map(t=>[t,(gorevli(t)||{}).i])):null,tak:ben?Object.fromEntries(Object.keys(TAK0).map(q=>[q,yok(G.tak[q],TAK0[q])])):yzTak(k,tk.oyun),is:{top:0,sut:0,isb:0,xg:0,faul:0,sk:0,kk:0}}}
+ return {k,ben,d,dh:ben&&G.tak.oz?'':d,sdd:ben?G.tak.sd&&G.tak.sd.l?G.tak.sd.d||'öz':'':YZ_S[d]||'',gec:gecisC(gecisM(S,SS)),xi:xi.map((p,i)=>p?{p,s:S[i][0],i,sx:SS[i][0],sxy:[SS[i][1],SS[i][2]],...(ben?{xy:[S[i][1],S[i][2]],r:(G.tak.rol||[])[i]||0,sr:(G.tak.srol||[])[i]||0,tl:{...talim(i)}}:{}),kon:p.kon,n:6.4,sari:0}:null).filter(Boolean),yed:yedekSec(k,xi),cik:[],deg:0,gor:ben?Object.fromEntries(['pen','fr','kor','kap'].map(t=>[t,(gorevli(t)||{}).i])):null,tak:ben?Object.fromEntries(Object.keys(TAK0).map(q=>[q,yok(G.tak[q],TAK0[q])])):hocaTak(k,yzTak(k,tk.oyun)),is:{top:0,sut:0,isb:0,xg:0,faul:0,sk:0,kk:0}}}
 function macKur(h,d,ek){const M={...ek,h,d,dk:0,sk:[0,0],s:[taraf(h),taraf(d)],ol:[],bas:0,bolge:50,uz:ri(2,5),bitti:0};
  M.s.forEach((s,i)=>{if(!s.ben){const f=G.tk[s.k].rep-G.tk[M.s[1-i].k].rep;s.tak.ment=f>5?3:f<-7&&i?1:2}});bolKur(M);anHaz(M);gucHesap(M);return M}
 /* oyuncu güçleri lig ölçeğinde; Avrupa maçlarında yabancı takımlara eklenen fark */
@@ -174,6 +174,7 @@ function dakika(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
  else if(rnd()<.38*(1+(r.tak.pres-1)*.2)*yok(r.fl,1))faul(M,1-i);
  if(rnd()<.0035)sakat(M,ri(0,1));
  for(const q of [0,1])if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
+ plKur(M);
  if(M.dk===45)olay(M,'devre',-1,'İlk yarı sona erdi.');
  if(M.dk===90&&!M.uzt)olay(M,'uzatma',-1,`Uzatma: ${M.uz} dakika.`);
  if(M.dk>=(M.uzt?120:90+M.uz)){const b=M.elem&&M.sk[0]+(M.ilk?M.ilk[0]:0)===M.sk[1]+(M.ilk?M.ilk[1]:0);
@@ -214,9 +215,9 @@ function macIsle(M){ // sonucu oyunculara yazar
    if(x.sari){st.s++;if(lg){p.sari++;if(p.sari%4===0)p.yc=1}}if(x.kk){st.k++;if(lg)p.yc=x.kk===2?ri(2,3):1}if(x.sak)p.ys=x.sak;
    p.mor=kis(p.mor+(f>0?3:f<0?-3:0)+(n>7.3?2:n<5.8?-2:0),15,100)}
   for(const p of kadro(s.k))if(!ids.has(p.i)){p.mor=kis(p.mor+(p.ca>G.tk[s.k].rep&&uygun(p)?-1.6:0)+(f>0?.7:-.4),15,100)}
-  const ev=!i;if(M.tar){if(ev){M.sey=ri(58000,66000);M.has=0}}else if(ev){const tk=G.tk[s.k],dol=kis(.42+(tk.rep-62)*.022+(G.tk[M.d].rep-66)*.02+rnd()*.12,.2,1);M.sey=Math.round(tk.kap*dol);M.has=M.sey*(!lg&&M.c!=='K'?1.35:1)*(12+Math.max(0,tk.rep-62)*1.3)/1e6;tk.kasa+=M.has}})
+  const ev=!i;if(M.tar){if(ev){M.sey=ri(58000,66000);M.has=0}}else if(ev){const tk=G.tk[s.k],dol=kis((s.ben?(oda().tr-55)*.003:0)+.42+(tk.rep-62)*.022+(G.tk[M.d].rep-66)*.02+rnd()*.12,.2,1);M.sey=Math.round(tk.kap*dol);M.has=M.sey*(!lg&&M.c!=='K'?1.35:1)*(12+Math.max(0,tk.rep-62)*1.3)/1e6;tk.kasa+=M.has}})
  if(lg||M.s.some(s=>s.ben)){M.gk=M.gk||[];gyIsle(M)}anRap(M);
- M.yildiz=M.s.flatMap(s=>s.xi.concat(s.cik)).sort((a,b)=>b.n-a.n)[0]}
+ M.yildiz=M.s.flatMap(s=>s.xi.concat(s.cik)).sort((a,b)=>b.n-a.n)[0];const bi=M.s.findIndex(s=>s.ben);if(bi>=0){odMac(M);hocaMac(M,bi)}}
 
 /* ---- hafta ---- */
 function haftaBitir(benMac){ // bütün maçlar işlendikten sonra
@@ -232,7 +233,7 @@ function haftaBitir(benMac){ // bütün maçlar işlendikten sonra
    const b=kadro(k).filter(p=>p.sz===G.sezon+1&&!p.kir).sort((a,b)=>b.ca-a.ca).slice(0,6);if(b.length)postaAt('Biten sözleşmeler','Sezon sonunda sözleşmesi bitecek önemli oyuncular: '+b.map(p=>p.n).join(', ')+'. Yenilemezsen bedelsiz ayrılırlar.',{y:'kadro',g:'soz'})}
   if(G.guven<25&&G.guven>8&&G.hafta%3===0)postaAt('Yönetimden uyarı','Sonuçlar beklentinin altında. Toparlanma olmazsa görevine son verilebilir.',{y:'kulup'})}
  if(G.guven<=6&&G.hafta>6&&G.hafta<TUR-3)G.kovuldu=`${tAd(k)} yönetimi kötü sonuçlar nedeniyle görevine son verdi.`;
- G.kp.i++;siradaki();isHafta()}
+ G.kp.i++;siradaki();isHafta();hocaHafta()}
 let AW;function gelis(p){const y=yas(p),ben=p.t===G.kulup;if(ben&&(!AW||AW.h!==G.sezon*100+G.hafta))AW={h:G.sezon*100+G.hafta,...antAg()};let d=0;if(p.ca<p.pa&&y<29){d=(p.pa-p.ca)*(y<=20?.0085:y<=23?.0075:.005)*(p.st.m>G.hafta*.45?1.4:.8);if(ben){d*=AW.f*[.85,1,1.15][yok(p.tyk,1)];if(G.ant&&G.ant.genc)d*=y<=21?1.45:.8}if(ben&&p.od)d*=y<=23?1.35:1.1}else if(y>=32)d=-(y-31)*.013*(p.pos[0]==='GK'?.45:1);
  if(!d)return;p.ca=kis(p.ca+d,35,p.pa>p.ca?p.pa:99);if(ben&&p.od&&d>0)return ozArt(p,d);const W=ben?AW.w:null,n=p.oz.length;for(let q=0;q<n;q++){let e=d*.25;if(n>8&&d>0){if(W)e*=W[q]}else if(n>8&&d<0)e*=[8,10].includes(q)?2.2:.7;p.oz[q]=kis(p.oz[q]+e,1,22)}}
 
