@@ -228,3 +228,9 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .rpy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:8px;overflow:hidden}.rpy>div{position:relative;text-align:center;padding:10px 4px;background:var(--cim2);color:#fff}.rpy>div::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:#0b8f45;opacity:var(--o)}.rpy .on::before{background:#c4161c}.rpy>div>*{position:relative;display:block}.rpy b{font-size:24px;line-height:1.1}.rap h3{margin-top:16px}
 .okm{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1fr) 104px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ciz)}.okm .cub{min-width:0}@media(max-width:600px){.okm{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.okm .cub{grid-column:1/-1;grid-row:2}}.okm small{display:block;color:var(--sol);font-size:13px}.okm>b{text-align:right;font-size:14px}
 .hzl{margin:10px 0}.anl .plan{font-weight:600}
+/* rakip raporu ve görevler */
+.rko{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ciz)}.rko>div{min-width:0}.rko small,.rks small{display:block;font-size:13px}.rko small:not([class]),.rks small:not([class]){color:var(--sol)}.rko .dg{flex:none}
+.rks{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ciz);color:inherit;font:inherit;padding:10px 4px;min-height:48px;cursor:pointer}.rks:disabled{opacity:.5}.rks:hover{background:var(--yuz)}
+.sonm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.sonm span{background:var(--bg);border-radius:8px;padding:8px 2px;min-width:0}.sonm b{display:block;font-size:18px}.sonm small{display:block;font-size:11px;color:var(--sol);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkp h3{margin-top:18px}
+.rkp>.sec{align-content:start}
