@@ -15,7 +15,7 @@ function yerles(a,b){const ml=(p,q)=>(p[0]==='GK')!==(q[0]==='GK')?1e4:Math.hypo
  const m=(i,j)=>ml(a[i],b[j]);for(let t=0,d=1;d&&t<40;t++){d=0;for(let i=0;i<a.length;i++){for(let j=i+1;j<a.length;j++)if(m(i,s[j])+m(j,s[i])<m(i,s[i])+m(j,s[j])-.01){[s[i],s[j]]=[s[j],s[i]];d=1}for(let z=0;z<bos.length;z++)if(m(i,bos[z])<m(i,s[i])-.01){[s[i],bos[z]]=[bos[z],s[i]];d=1}}}return s.map(j=>[...b[j]])}
 const ayniS=l=>l.map(([m,x,y])=>[m,x,Math.round(SIK(y))]);
 const sdizi=()=>G.tak.sd&&G.tak.sd.l&&G.tak.sd.l.length===11?G.tak.sd.l:ayniS(dizi());
-function sdKur(d){G.tak.sd=d?{d,l:yerles(ayniS(dizi()),DS[d])}:null;G.tak.srol=[]}
+function sdKur(d){G.tak.sd=d?{d,l:yerles(ayniS(dizi()),DS[d])}:null;G.tak.srol=[];tahtaSil(1)}
 /* iki faz arasında oyuncu başına ortalama koşu (metre) */
 const kosu=(a,b)=>Math.hypot((a[1]-b[1])*.68,(a[2]-SIKSIZ(b[2]))*1.05);
 const gecisM=(h,s)=>topla(h.map((a,i)=>kosu(a,s[i])),x=>x)/Math.max(1,h.length-1);
@@ -59,7 +59,7 @@ const TARZ=[
 ['Kanat oyunu','Bekler ve kanatlarla genişler, ortalarla gol arar.','4-4-2','4-4-2',{ment:3,oyun:3,cik:1,pas:1,tempo:1,gen:2,yon:1,bit:1,kaz:1,pres:1,hat:1,sgen:1,kay:1,mar:1,mud:1}],
 ['Kaleyi kapat','Beşli savunmayla skoru korur.','4-1-4-1','5-4-1',{ment:0,oyun:2,cik:2,pas:2,tempo:0,gen:0,yon:1,bit:1,kaz:1,pres:0,hat:0,sgen:0,kay:0,mar:0,mud:1}],
 ['Dengeli','Bilinen düz ayarlar. Buradan kendi tarzını kur.','4-2-3-1','4-4-1-1',{...TAK0}]];
-function dizKur(d){G.tak.d=d;G.tak.oz=null;G.tak.rol=[];G.tak.tal={};if(G.tak.sd&&G.tak.sd.d)sdKur(G.tak.sd.d);else sdKur('');G.tak.xi=enIyi11(G.kulup,d).map(p=>p?p.i:0)}
+function dizKur(d){G.tak.d=d;G.tak.oz=null;G.tak.rol=[];G.tak.tal={};if(G.tak.sd&&G.tak.sd.d)sdKur(G.tak.sd.d);else sdKur('');G.tak.xi=enIyi11(G.kulup,d).map(p=>p?p.i:0);tahtaSil()}
 function tarzKur(i){const t=TARZ[i];G.tak.sd={d:t[3]};dizKur(t[2]);Object.assign(G.tak,t[4])}
 /* rakiplerin tarzı kulübe ve sezona göre sabittir */
 function yzTak(k,oyun){const s=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,G.sezon*977),r=tohum(s),u=(a,b)=>{const x=r();return x<a?0:x<a+b?1:2};return{...TAK0,oyun,pres:u(.25,.45),hat:u(.27,.46),gen:u(.25,.45),kay:u(.25,.5),kaz:u(.22,.45),cik:u(.3,.4),sgen:u(.3,.4),mud:u(.25,.5)}}
@@ -76,9 +76,9 @@ function takEtki(M){M.s.forEach((s,i)=>{const r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[
  const g=U('gen')+(U('yon')?1:0)+(r.tak.oyun===3?1:0);if(T('sgen'))s2*=1+kis(g*T('sgen')*.015,-.03,.03);
  if(T('mud')>0)s2*=1.012;else if(T('mud')<0)s2*=.99;
  if(T('mar')>0){s2*=1+kis((o(sv,8)-12.8)*.01,-.03,.025);yr*=1.04}else if(T('mar')<0)s2*=1+kis((o(sv,14)-13.4)*.01,-.03,.025);
- const gc=(s.gec||0)*(T('kay')<0?.75:1);s.hu*=hu;s.or*=or;s.sv*=s2*(1-gc);s.cm=cm;s.xm=xm;s.fl=[.72,1,1.3][T('mud')+1];s.yr=yr*(1+gc*1.5)})}
+ const gc=(s.gec||0)*(T('kay')<0?.75:1);s.hu*=hu;s.or*=or;s.sv*=s2*(1-gc);s.cm=cm;s.xm=xm;s.fl=[.72,1,1.3][T('mud')+1];s.yr=yr*(1+gc*1.5)});bolMac(M)}
 /* maç içinde diziliş değişimi */
 function macDiz(M,s,faz,d){const h=s.xi.map(x=>[x.s,...x.xy]);if(faz==='h'){const y=yerles(h,D[d]);s.xi.forEach((x,i)=>{if(x.s!==y[i][0])x.r=0;x.s=y[i][0];x.xy=[y[i][1],y[i][2]]});s.dh=d;if(s.sdd&&s.sdd!=='öz')return macDiz(M,s,'s',s.sdd)}
  else{const y=d?yerles(ayniS(h),DS[d]):ayniS(h);s.xi.forEach((x,i)=>{if((x.sx||x.s)!==y[i][0])x.sr=0;x.sx=y[i][0];x.sxy=[y[i][1],y[i][2]]});s.sdd=d}
  if(faz==='h'){const y=ayniS(s.xi.map(x=>[x.s,...x.xy]));s.xi.forEach((x,i)=>{x.sx=y[i][0];x.sxy=[y[i][1],y[i][2]];x.sr=0});s.sdd=''}
- s.gec=gecisC(gecisM(s.xi.map(x=>[x.s,...x.xy]),s.xi.map(x=>[x.sx,...x.sxy])));gucHesap(M)}
+ s.gec=gecisC(gecisM(s.xi.map(x=>[x.s,...x.xy]),s.xi.map(x=>[x.sx,...x.sxy])));bolYen(s);gucHesap(M)}

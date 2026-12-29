@@ -39,7 +39,7 @@ function kupaKur(b){ // b: {s:{ülke:[lig sırası]}, kz:{ülke:kupa galibi}, el
  const K=G.kp={s,i:0,c:'',bm:null,gd:s===2026?'2026-08-08':kay('2026-07-14'),T,lp:{CL:[],EL:[],ECL:[]},yb:{},yen:{CL:[],EL:[],ECL:[]},kul:{},ulk:{},baz,gec:[],av:[]};
  if(s===2026)for(const c of AVR){T[c].p=AV0[c].p.map(p=>[...p]);T[c].m=AV0[c].m.map(w=>w.map(m=>[m[0],m[1],m[2],null,null]));K.lp[c]=T[c].p.flat().filter(yerli)}
  else{baz[G.ulke]=0;avrupaKatil(b)}
- G.ulke==='Türkiye'?kupaTR(b):kupaUlusal((b&&b.s[G.ulke])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep));olS=0;return onceki}
+ G.ulke==='Türkiye'?kupaTR(b):kupaUlusal((b&&b.s[G.ulke])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep));olS=0;G.gun=K.gd;return onceki}
 function kupaTR(b){const K=G.kp,T=K.T,s=G.sezon;T.K={k:{},g:{}};const S=(b&&b.s&&b.s['Türkiye'])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep);
  // Türkiye Kupası 3. tur
  if(s===2026){K.sr=[...ZTK0.sira];T.K.k.T3=ZTK0.r3.map(e=>esle(...e));K.bek={T4:[...ZTK0.sira.slice(5,9),...ZTK0.sira.slice(15),...ZTK0.n4],T5:ZTK0.sira.slice(0,5)}}
@@ -100,7 +100,7 @@ const evAd=e=>e.c==='LIG'?`${e.h+1}. hafta`:e.t==='L'?`${e.n+1}. maç günü`:TU
 function gecSil(){for(const k of G.kp.gec){for(const p of kadro(k))delete G.oy[p.i];delete G.tk[k]}G.kp.gec=[]}
 function geciciKur(k){if(G.tk[k])return;const v=tkB(k),r=v.rep;for(const m of['GK','GK','RB','RB','CB','CB','CB','CB','LB','LB','DM','DM','CM','CM','CM','AM','RW','RW','LW','LW','ST','ST','ST'])gencU(k,Math.round(r+ri(-5,3)),19,33,[m]).gc=1;takimKur(k,[v.ad,v.r1,v.r2,v.stat,v.kap,'']);G.tk[k].alt=1;G.tk[k].kad=v.kad;if(v.yd)G.tk[k].yd=v.yd;G.kp.gec.push(k)}
 /* geçen güne göre kondisyon */
-function gunGec(d){digerLig(d);const n=gunNo(d)-gunNo(G.kp.gd);if(n<=0)return;G.kp.gd=d;for(const p of Object.values(G.oy))if(p.kon<100)p.kon=Math.min(100,Math.round(p.kon+n/7*(n<=4?.7:1)*(24+(p.pos[0]==='GK'?20:oz(p,10)*.75)+(p.t===G.kulup&&G.tak.idman===3?5:0))))}
+function gunGec(d){digerLig(d);const n=gunNo(d)-gunNo(G.kp.gd);if(n<=0)return;gunTamam();G.kp.sm=G.kp.gd;G.kp.ar=n;G.kp.gd=d;for(const p of Object.values(G.oy))if(p.kon<100&&p.t!==G.kulup)p.kon=Math.min(100,Math.round(p.kon+n/7*(n<=4?.7:1)*(24+(p.pos[0]==='GK'?20:oz(p,10)*.75))))}
 /* kullanıcının sıradaki maçına kadar gider; arada kalan kupa maçlarını oynatır. sonH: bu haftaya kadar kullanıcı maçlarını da oynat */
 function siradaki(sonH){const K=G.kp,E=olaylar();gecSil();K.bm=null;K.c='';let I;
  for(;K.i<E.length;K.i++){const e=E[K.i];if(e.c==='LIG'){if(e.h<G.hafta)continue}else if(e.c==='KURA'){for(const c of AVR)lpKura(c);kuraHaber();continue}else if(bitmis(e))continue;
@@ -172,7 +172,7 @@ function kupaSonu(){ // ülke ve kulüp puanlarını işler, itibar ve özet
 function kupaGoc(){for(let i=60;i<YK_VERI.length;i++)if(!G.tk['Y'+i])yurtDisiEkle(i);uefaKur();const g=G.gecmis[0];let s=[...G.lig].sort((a,b)=>G.tk[b].rep-G.tk[a].rep);if(g){s=s.filter(k=>k!==g.samp);if(G.lig.includes(g.samp))s.unshift(g.samp);if(g.kulup!==g.samp&&G.lig.includes(g.kulup)){s=s.filter(k=>k!==g.kulup);s.splice(g.sira-1,0,g.kulup)}}
  const h=G.kovuldu,gv=G.guven,ka={...G.kariyer},ps=[...G.posta];kupaKur({s:{Türkiye:s}});const E=olaylar(),d=G.hafta<TUR?Dis(macTarihi(G.sezon,G.hafta)):E[E.length-1].d;const kon=Object.values(G.oy).map(p=>[p,p.kon]);
  const K=G.kp;let I;for(;K.i<E.length&&E[K.i].d<d;K.i++){const e=E[K.i];if(e.c==='LIG')continue;if(e.c==='KURA'){for(const c of AVR)lpKura(c);kuraHaber();continue}const l=evMac(e);if(l.length){I=I||kadrolar();olayYaz(e,l,l.map(m=>hizliMac(m,I)))}}
- for(const [p,v] of kon)p.kon=v;K.gd=d;G.guven=gv;G.kariyer=ka;G.kovuldu=h;G.posta=ps;siradaki();postaAt('Kupalar başladı',`Türkiye Kupası ve Avrupa kupaları artık takvimde. ${avYer()?`Bu sezon ${avYer()} mücadelesindeyiz.`:'Bu sezon Avrupa kupalarında değiliz.'}`,{y:'lig',g:'TAK'})}
+ for(const [p,v] of kon)p.kon=v;K.gd=G.gun=d;G.guven=gv;G.kariyer=ka;G.kovuldu=h;G.posta=ps;siradaki();postaAt('Kupalar başladı',`Türkiye Kupası ve Avrupa kupaları artık takvimde. ${avYer()?`Bu sezon ${avYer()} mücadelesindeyiz.`:'Bu sezon Avrupa kupalarında değiliz.'}`,{y:'lig',g:'TAK'})}
 
 /* ---- yönetim hedefleri ---- */
 const ASM=['T3','T4','T5','O2','O3','OP','L','PO','S16','CF','YF','F','SAM'];
