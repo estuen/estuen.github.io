@@ -56,8 +56,8 @@ const pencere=()=>G.hafta<=4||(G.hafta>=17&&G.hafta<=21);
 
 /* ---- kurulum ---- */
 const tohum=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function ozUret(p){const r=p.yo?tohum(p.i*7919):rnd,gauss=()=>r()+r()+r()-1.5;if(p.pos[0]==='GK')return OZK.map(()=>kis((p.ca-50)*.25+10+gauss()*1.6,1,20));
- return PROFIL[p.pos[0]].map(o=>kis((p.ca-50)*.25+8.6+o+gauss()*1.7,1,20))}
+function ozUret(p){const r=p.yo?tohum(p.i*7919):rnd,gauss=()=>r()+r()+r()-1.5;if(p.pos[0]==='GK')return OZK.map(()=>kis((p.ca-50)*.25+10+gauss()*1.6,1,22));
+ return PROFIL[p.pos[0]].map(o=>kis((p.ca-50)*.25+8.6+o+gauss()*1.7,1,22))}
 function yeniOyuncu(o){const p=Object.assign({i:G.sonId++,no:0,nat:'TUR',mor:70,kon:100,sak:0,ceza:0,sari:0,st:bosSt(),frm:[],kir:0,th:0,liste:0,sz:G.sezon+sec([1,2,2,3,3,4])},o);
  if(p.pa==null){const y=yas(p);p.pa=Math.round(kis(p.ca+(y<=18?ri(8,26):y<=21?ri(5,17):y<=24?ri(1,8):y<=27?ri(0,3):0),p.ca,94))}
  p.oz=ozUret(p).map(x=>+x.toFixed(1));p.maas=yuv(maasBek(p)*(.85+rnd()*.3));G.oy[p.i]=p;return p}
@@ -234,7 +234,7 @@ function haftaBitir(benMac){ // bütün maçlar işlendikten sonra
  if(G.guven<=6&&G.hafta>6&&G.hafta<TUR-3)G.kovuldu=`${tAd(k)} yönetimi kötü sonuçlar nedeniyle görevine son verdi.`;
  G.kp.i++;siradaki();isHafta()}
 function gelis(p){const y=yas(p),ben=p.t===G.kulup;let d=0;if(p.ca<p.pa&&y<29){d=(p.pa-p.ca)*(y<=20?.0085:y<=23?.0075:.005)*(p.st.m>G.hafta*.45?1.4:.8);if(ben&&G.tak.idman===4)d*=y<=21?1.45:.8;if(ben&&p.od)d*=y<=23?1.35:1.1}else if(y>=32)d=-(y-31)*.013*(p.pos[0]==='GK'?.45:1);
- if(!d)return;p.ca=kis(p.ca+d,35,p.pa>p.ca?p.pa:99);if(ben&&p.od&&d>0)return ozArt(p,d);const h=ben?G.tak.idman:0,n=p.oz.length;for(let q=0;q<n;q++){let e=d*.25;if(n>8&&d>0){if(h===1)e*=[0,1,2,3,4,13].includes(q)?1.8:.55;if(h===2)e*=[5,6,7,14].includes(q)?2.2:.6;if(h===3)e*=[8,9,10,15].includes(q)?2.2:.6}else if(n>8&&d<0)e*=[8,10].includes(q)?2.2:.7;p.oz[q]=kis(p.oz[q]+e,1,20)}}
+ if(!d)return;p.ca=kis(p.ca+d,35,p.pa>p.ca?p.pa:99);if(ben&&p.od&&d>0)return ozArt(p,d);const h=ben?G.tak.idman:0,n=p.oz.length;for(let q=0;q<n;q++){let e=d*.25;if(n>8&&d>0){if(h===1)e*=[0,1,2,3,4,13].includes(q)?1.8:.55;if(h===2)e*=[5,6,7,14].includes(q)?2.2:.6;if(h===3)e*=[8,9,10,15].includes(q)?2.2:.6}else if(n>8&&d<0)e*=[8,10].includes(q)?2.2:.7;p.oz[q]=kis(p.oz[q]+e,1,22)}}
 
 /* ---- transfer ---- */
 const oncelik=p=>kadro(p.t).sort((a,b)=>b.ca-a.ca).indexOf(p);

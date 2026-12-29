@@ -186,3 +186,7 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .but{margin-bottom:10px}.but summary{padding:8px 14px}.suzg{padding:12px 14px 6px}.arad{font-size:0;margin-bottom:10px}.arad input{margin:0;min-height:46px;font-size:16px}.suzg .mvs{margin-bottom:6px}.suzg .suz{gap:6px 10px}.suzg .suz .alan{font-size:13px}.suzg .suz select{margin-top:2px;min-height:44px}.ara .pn+.pn{margin-top:10px}}
 .okt .gc,.plk .gc{white-space:nowrap}
 .sg.sar{flex-wrap:wrap}.sg.sar button{flex:1 1 30%}
+/* EA FC tarzı altı ana puan */
+.ana6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}.ana6 b{display:block;font-size:21px;line-height:1.5;border-radius:6px;font-family:var(--bas,inherit);white-space:nowrap}.ana6 span{display:block;font-size:13px;color:var(--sol);margin-top:3px}
+.oz b,.krs b[class]{white-space:nowrap;padding:0 5px}
+@media(max-width:640px){.ana6{grid-template-columns:repeat(3,minmax(0,1fr))}}
