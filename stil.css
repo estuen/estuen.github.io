@@ -129,3 +129,16 @@ tr.tr td{font-weight:700}.sik2 td{padding-top:7px;padding-bottom:7px}
 .tk td:first-child{width:64px}
 @media(max-width:640px){.tns button{font-size:15px;padding:5px 9px}}
 .dg.ana{box-shadow:inset 0 0 0 1px var(--ciz)}
+/* iki fazlı taktik */
+.faz{margin-bottom:16px}.faz button{font-weight:700}.acik{font-weight:400}
+.saha.sav{--cim:#2b5d6b;--cim2:#275562}.saha .okl{pointer-events:none}.saha.ak .yer{transition:left .45s ease,top .45s ease}
+.rol small{color:var(--sol);align-self:center}
+/* transfer merkezi */
+.oks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 28px}
+.okt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px solid var(--ciz);min-height:60px}.okt:hover{background:var(--yuz)}
+.oka b,.oka small,.okf b,.okf small{display:block}.okt small{font-size:13px;color:var(--sol)}.okf{text-align:right;white-space:nowrap}
+.etk{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;margin:3px 5px 0 0;border-radius:4px;background:var(--yuz);color:var(--ink)}.etk.n{background:var(--ink);color:var(--bg)}
+.isr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--ciz)}.isr .dg{flex:none}
+.pkt{position:relative;height:12px;border-radius:6px;background:var(--ciz);margin:4px 0 10px}.pkt i{position:absolute;top:0;bottom:0;background:var(--iyi);border-radius:6px;min-width:4px}.pkt u{position:absolute;top:-4px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.gor{display:grid;gap:8px;margin-bottom:14px}.gor div{background:var(--yuz);border-radius:8px;padding:8px 12px;margin-right:32px;font-size:15px}.gor .ben{margin:0 0 0 32px;background:var(--bg);border:1px solid var(--sol)}.gor small{display:block;color:var(--sol);font-size:13px}
+.sg button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--k2)}
