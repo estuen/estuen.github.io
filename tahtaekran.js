@@ -44,6 +44,7 @@ function utacC(xi,X,u,r){const U=G.tak.ut||{f:0,y:utOto(X),b:null},A=utTah(U,X),
 
 /* ---- tıklama ve sürükleme ---- */
 Object.assign(EE,{
+mev(v){const [i,f,m]=v.split(','),sv=f==='s',l=(sv?sdizi():dizi()).map(a=>[...a]);if(l[i][0]===m)return;l[i][0]=m;const h=dizUygun(l);if(h)return bildir(h);geriKoy();G.tak.xi=benim11().map(p=>p?p.i:0);const rk=sv?'srol':'rol';(G.tak[rk]||(G.tak[rk]=[]))[i]=0;if(sv)G.tak.sd={d:'',l};else{if(!(G.tak.sd&&G.tak.sd.l)&&G.tak.srol)G.tak.srol[i]=0;G.tak.oz=l}const y=$('.kut').scrollTop;son();slotAc(+i);$('.kut').scrollTop=y},
 bz(v){const e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);UI.bz=+v;UI.tduz=0;ciz();kaydir(e)},
 hzr(i){const f=faz(),z=UI.bz-1,m=(f==='h'?dizi():sdizi()).map(x=>x[0]),h=HZR[f][z][+i],e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);geriKoy();bolYaz(f,z,h[2](otoB(f,z),m).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]));son();kaydir(e);bildir(h[0]+' kuruldu.')},
 bolsil(){geriKoy();bolYaz(faz(),UI.bz-1,null);son()},rkp(){UI.rkp=UI.rkp===0?1:0;ciz()},

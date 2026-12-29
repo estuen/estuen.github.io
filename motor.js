@@ -131,7 +131,6 @@ function rolUyum(p,m,r){const R=rolL(m)[r]||rolL(m)[0];if(!r||(p.pos[0]==='GK')!
 const TL={s:['Az şut','Normal','Çok şut'],h:['Geride kal','Normal','İleri çık'],m:['Yumuşak','Normal','Sert']};
 const dizi=()=>G.tak.oz||D[G.tak.d];
 const talim=i=>(G.tak.tal||{})[i]||{s:1,h:1,m:1};
-function mevkiBul(x,y){if(y<34)return x<24?'LB':x>76?'RB':'CB';if(y<58){if(x<17)return y<50?'LB':'LW';if(x>83)return y<50?'RB':'RW';return y<44?'DM':'CM'}if(x<30)return'LW';if(x>70)return'RW';return y<74?'AM':'ST'}
 /* her mevki sınırı: en az 3 savunmacı, en çok 3 forvet */
 function dizUygun(l){const s=l.filter(x=>['CB','RB','LB'].includes(x[0])).length,f=l.filter(x=>x[0]==='ST').length;return s<3?'Arkada en az 3 savunmacı kalmalı.':f>3?'En çok 3 santrfor olabilir.':''}
 function gorevli(t){const l=benim11().filter(p=>p&&p.pos[0]!=='GK'),s={pen:p=>p.oz[0]+p.oz[12]*1.5,fr:p=>p.oz[0]+p.oz[2]+p.oz[12]*.5,kor:p=>p.oz[3]*1.5+p.oz[2],kap:p=>yas(p)*.6+p.oz[11]+p.oz[12]}[t],k=l.find(p=>p.i===G.tak[t]);return k||l.sort((a,b)=>s(b)-s(a))[0]}

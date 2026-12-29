@@ -32,10 +32,14 @@ function savas(A,B,n){let t=0,w=0;const L=[[0,0],[0,0],[0,0]];for(const [x,y,k] 
 /* her rakibin sezonluk bölge planı: hazır düzenlerden bazılarını kullanır */
 function yzPlan(s){const r=tohum([...s.k].reduce((a,c)=>a*33+c.charCodeAt(0)|0,G.sezon*53+7)),Z=D[s.d].map(x=>x[0]),Y=yzS(s.d).map(x=>x[0]);s.pl=[];for(const f of['h','s'])for(const z of[0,1,2]){const a=r(),j=r()<.5?0:1;if(a<.55){s.B[f][z]=HZR[f][z][j][2](s.B[f][z],f==='h'?Z:Y).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]);s.pl.push([f,z,HZR[f][z][j][0]])}}if(r()<.25)s.ut={f:1}}
 /* maçtaki tarafın tahtaları: B gerçek, B0 otomatik */
-function bolKur(M){if(!M.s.some(s=>s.ben))return;for(const s of M.s){const o=(f,z)=>otoT(f==='h'?(s.ben?dizi():D[s.d]):(s.ben?sdizi():yzS(s.d)),f,z,s.tak),t=()=>({h:[0,1,2].map(z=>o('h',z)),s:[0,1,2].map(z=>o('s',z))});s.B=t();if(!s.ben)yzPlan(s);if(s.ben){if(bolVar()){s.B0=s.B;s.B={h:[0,1,2].map(z=>tahta('h',z)),s:[0,1,2].map(z=>tahta('s',z))}}
+function bolKur(M){if(!M.s.some(s=>s.ben))return;for(const s of M.s){const o=(f,z)=>otoT(f==='h'?(s.ben?dizi():D[s.d]):(s.ben?sdizi():yzS(s.d)),f,z,s.tak),t=()=>({h:[0,1,2].map(z=>o('h',z)),s:[0,1,2].map(z=>o('s',z))});s.B=t();if(!s.ben)yzPlan(s);if(s.ben){const od=ozelD();if(bolVar()||od){s.B0=od?{h:[0,1,2].map(z=>otoT(dogal(dizi(),0),'h',z,s.tak)),s:[0,1,2].map(z=>otoT(dogal(sdizi(),1),'s',z,s.tak))}:s.B;s.B={h:[0,1,2].map(z=>tahta('h',z)),s:[0,1,2].map(z=>tahta('s',z))}}
  s.kor={a:G.tak.ka||null,s:G.tak.ks||null,h:G.tak.kh||'pen',fr:G.tak.frk||0};s.set=(G.tak.set||[]).map(q=>({...q}));s.ut=G.tak.ut?JSON.parse(JSON.stringify(G.tak.ut)):null;s.uy={...(G.ant?G.ant.uy:{})}}}}
 /* maç içinde diziliş değişince tahtalar yeni dizilişe göre otomatik kurulur */
 function bolYen(s){if(!s.ben||!s.xi.every(x=>x.xy&&x.sxy))return;const B={h:[[],[],[]],s:[[],[],[]]};for(const z of[0,1,2]){const h=otoT(s.xi.map(x=>[x.s,...x.xy]),'h',z,s.tak),q=otoT(s.xi.map(x=>[x.sx||x.s,...x.sxy]),'s',z,s.tak);s.xi.forEach((x,j)=>{B.h[z][x.i]=h[j];B.s[z][x.i]=q[j]})}s.B=B;s.B0=null}
+/* mevki elle seçildiği için oyuncu mevkisinin alanından uzakta durabilir: etki, mevkinin doğal alanına göre ölçülür */
+const ALN={LB:[0,28,0,54],RB:[72,100,0,54],CB:[20,80,0,38],DM:[13,87,30,48],CM:[13,87,40,62],LW:[0,34,46,100],RW:[66,100,46,100],AM:[26,74,54,78],ST:[26,74,70,100]};
+const dogal=(l,sv)=>l.map(([m,x,y])=>{const a=ALN[m];if(!a)return[m,x,y];const Y=v=>sv?SIK(v):v;return[m,kis(x,a[0],a[1]),kis(y,Y(a[2]),Y(a[3]))]});
+const ozelD=()=>{const q=(l,s)=>dogal(l,s).some((a,i)=>a[1]!==l[i][1]||a[2]!==l[i][2]);return !!G.tak.oz&&q(dizi(),0)||!!(G.tak.oz||G.tak.sd&&G.tak.sd.l&&!G.tak.sd.d)&&q(sdizi(),1)};
 const mtr=(a,b)=>Math.hypot((a[0]-b[0])*.68,(a[1]-b[1])*1.05);
 /* tahtalar arası koşu: aynı bölgede hücumdan savunmaya ve bölgeden bölgeye */
 function kosuB(B,xi){let t=0;for(const x of xi)if(x.s!=='GK')for(const z of[0,1,2]){if(!B.h[z][x.i]||!B.s[z][x.i])continue;t+=mtr(B.h[z][x.i],B.s[z][x.i]);if(z)t+=(mtr(B.h[z][x.i],B.h[z-1][x.i])+mtr(B.s[z][x.i],B.s[z-1][x.i]))*.5}return t/Math.max(1,xi.length-1)/3}
