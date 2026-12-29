@@ -304,3 +304,4 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .skor .orta2 span{max-width:116px}
 @media(max-width:400px){.skor>div{padding:12px 4px}.skor .orta2{min-width:104px;padding:8px}.skor .orta2 b{font-size:40px}.skor .kd.uzn{font-size:18px}.afo .kd.uzn{font-size:20px}.karsi .kd{font-size:22px}.karsi .kd.uzn{font-size:17px}}
 @media(max-width:350px){.skor .kd.uzn{font-size:15px}.karsi{gap:6px}.karsi .kd{font-size:20px}.karsi .kd.uzn{font-size:15px}}
+.oyun main>.ser:first-child,.oyun main>.smg+.ser,.oyun main>.ipu+.ser{margin-top:0}
