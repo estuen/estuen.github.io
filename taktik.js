@@ -76,7 +76,7 @@ function takEtki(M){M.s.forEach((s,i)=>{const r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[
  const g=U('gen')+(U('yon')?1:0)+(r.tak.oyun===3?1:0);if(T('sgen'))s2*=1+kis(g*T('sgen')*.015,-.03,.03);
  if(T('mud')>0)s2*=1.012;else if(T('mud')<0)s2*=.99;
  if(T('mar')>0){s2*=1+kis((o(sv,8)-12.8)*.01,-.03,.025);yr*=1.04}else if(T('mar')<0)s2*=1+kis((o(sv,14)-13.4)*.01,-.03,.025);
- const gc=(s.gec||0)*(T('kay')<0?.75:1);s.hu*=hu;s.or*=or;s.sv*=s2*(1-gc);s.cm=cm;s.xm=xm;s.fl=[.72,1,1.3][T('mud')+1];s.yr=yr*(1+gc*1.5)});bolMac(M)}
+ const gc=(s.gec||0)*(T('kay')<0?.75:1);s.hu*=hu;s.or*=or;s.sv*=s2*(1-gc);s.cm=cm;s.xm=xm;s.fl=[.72,1,1.3][T('mud')+1];s.yr=yr*(1+gc*1.5)});bolMac(M);anGuc(M)}
 /* maç içinde diziliş değişimi */
 function macDiz(M,s,faz,d){const h=s.xi.map(x=>[x.s,...x.xy]);if(faz==='h'){const y=yerles(h,D[d]);s.xi.forEach((x,i)=>{if(x.s!==y[i][0])x.r=0;x.s=y[i][0];x.xy=[y[i][1],y[i][2]]});s.dh=d;if(s.sdd&&s.sdd!=='öz')return macDiz(M,s,'s',s.sdd)}
  else{const y=d?yerles(ayniS(h),DS[d]):ayniS(h);s.xi.forEach((x,i)=>{if((x.sx||x.s)!==y[i][0])x.sr=0;x.sx=y[i][0];x.sxy=[y[i][1],y[i][2]]});s.sdd=d}
