@@ -185,3 +185,4 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 @media(max-width:640px){.ser b{font-size:22px}.oyun main>.tns{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 12px;padding:0 12px;scrollbar-width:none}.oyun main>.tns::-webkit-scrollbar{display:none}.oyun main>.tns button{flex:none}
 .but{margin-bottom:10px}.but summary{padding:8px 14px}.suzg{padding:12px 14px 6px}.arad{font-size:0;margin-bottom:10px}.arad input{margin:0;min-height:46px;font-size:16px}.suzg .mvs{margin-bottom:6px}.suzg .suz{gap:6px 10px}.suzg .suz .alan{font-size:13px}.suzg .suz select{margin-top:2px;min-height:44px}.ara .pn+.pn{margin-top:10px}}
 .okt .gc,.plk .gc{white-space:nowrap}
+.sg.sar{flex-wrap:wrap}.sg.sar button{flex:1 1 30%}
