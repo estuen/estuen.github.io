@@ -41,7 +41,7 @@ function anCev(s,r){const T=k=>yok(s.tak[k],TAK0[k]),U=k=>yok(r.tak[k],TAK0[k]),
 /* cevap oranı güce döner; en az iki özellikli rakipte tam değerine ulaşır */
 let OKG=.09;const cevO=l=>l.length?l.filter(x=>x[1]).length/Math.max(2,l.length):0;
 const cevC=(s,r)=>{const l=anCev(s,r),n=l.filter(x=>x[1]).length;return l.length?`<div class="hzl"><b>Rakibi okuma: ${n}/${l.length}</b><p class="sol kucuk">Her doğru cevap takımını güçlendirir.</p><ul class="rpo">${l.map(x=>`<li class="${x[1]?'iyi':'sol'}"><span>${x[0]}: ${x[1]?`<b>${x[2]}</b>`:'cevabın yok'}</span></li>`).join('')}</ul></div>`:'<p class="kucuk">Rakibin belirgin bir özelliği yok, kendi oyununu oyna.</p>'};
-function anGuc(M){M.s.forEach((s,i)=>{const r=M.s[1-i];if(s.kp&&s.kp.g){s.sv*=1+s.kp.g;s.or*=1+s.kp.g*.5}if(s.ben&&!r.ben){const c=cevO(anCev(s,r))*OKG;s.hu*=1+c;s.or*=1+c;s.sv*=1+c*.8}});ozgEt(M);odGuc(M)}
+function anGuc(M){M.s.forEach((s,i)=>{const r=M.s[1-i];if(s.kp&&s.kp.g){s.sv*=1+s.kp.g;s.or*=1+s.kp.g*.5}if(s.ben&&(M.dst||!r.ben)){const c=cevO(anCev(s,r))*OKG;s.hu*=1+c;s.or*=1+c;s.sv*=1+c*.8}});ozgEt(M);odGuc(M)}
 /* şut kalitesine önlemlerin etkisi */
 function anXg(M,i,t,l,k,kafa){const K=M.s[1-i].kp;if(!K||!M.s[i].ben)return 1;let c=1;if(K.l!=null&&['acik','hiz','set'].includes(t))c*=l===K.l?.78:l===2-K.l||K.l===1?1.09:1;if(k&&K.s[k])c*=.76;if(t==='kor'&&K.k&&(M.s[i].kor||{}).h===K.k)c*=.8;if(K.oy&&kafa&&t!=='kor')c*=.8;return c}
 /* şut kaydı; döndürdüğü nesneye gol yazılır */

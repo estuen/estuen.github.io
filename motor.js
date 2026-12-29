@@ -37,7 +37,7 @@ const YAKIN={GK:{},RB:{LB:.9,CB:.9,RW:.88,DM:.84},LB:{RB:.9,CB:.9,LW:.88,DM:.84}
 const AG={GK:[0,0,0],CB:[.05,.12,1],RB:[.3,.3,.8],LB:[.3,.3,.8],DM:[.15,.9,.7],CM:[.4,1,.4],AM:[.8,.8,.12],RW:[.8,.4,.18],LW:[.8,.4,.18],ST:[1,.12,.05]};
 const MENT=['Çok savunma','Savunma','Dengeli','Hücum','Tam hücum'],TEMPO=['Yavaş','Normal','Hızlı'],PRES=['Geride bekle','Normal','Önde bas'],OYUN=['Karma','Topa sahip ol','Kontra atak','Kanatlardan'],IDMAN=['Dengeli','Hücum','Savunma','Kondisyon','Gençlere ağırlık'];
 let G=null;
-const rnd=Math.random,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),sec=a=>a[Math.floor(rnd()*a.length)],kis=(x,a,b)=>Math.max(a,Math.min(b,x)),topla=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+let rnd=Math.random;const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),sec=a=>a[Math.floor(rnd()*a.length)],kis=(x,a,b)=>Math.max(a,Math.min(b,x)),topla=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function agirlikli(l,f){let t=topla(l,f),r=rnd()*t;for(const x of l){r-=f(x);if(r<=0)return x}return l[l.length-1]}
 const yok=(x,v)=>x==null?v:x;
 const gauss=()=>rnd()+rnd()+rnd()-1.5;
@@ -93,7 +93,7 @@ const SAB={mor:70,kon:100,sak:0,ceza:0,sari:0,kir:0,liste:0,th:0,uyd:0};
 const kucult=p=>{if(!p.yo||p.ozl||!yurtDisi(p.t))return p;const q={...p};delete q.oz;delete q.st;delete q.frm;delete q.sk;for(const k in SAB)if(q[k]===SAB[k])delete q[k];return q};
 function buyut(){for(const p of Object.values(G.oy))if(!p.oz){for(const k in SAB)if(p[k]===undefined&&k!=='uyd')p[k]=SAB[k];p.oz=ozUret(p);p.st=bosSt();p.frm=[]}}
 /* ne kadar tanıyoruz: 0-100 */
-const bilgi=p=>p.t===G.kulup||p.ev===G.kulup?100:Math.min(100,(p.bil||0)+(p.uyd&&yurtDisi(p.t)?5:yurtDisi(p.t)?(p.ca>=85?55:p.ca>=79?35:20):p.t?65:50));
+const bilgi=p=>G.dst||p.t===G.kulup||p.ev===G.kulup?100:Math.min(100,(p.bil||0)+(p.uyd&&yurtDisi(p.t)?5:yurtDisi(p.t)?(p.ca>=85?55:p.ca>=79?35:20):p.t?65:50));
 function gorunen(v,b,t,o){if(b>=100)return[Math.round(v),Math.round(v)];const g=Math.max(1,Math.ceil((100-b)/o)),k=((t*2654435761>>>0)%100)/100,l=Math.round(v-g*k);return[l,l+g]}
 const gucAr=p=>gorunen(p.ca,bilgi(p),p.i+3,8);
 function kulupGec(k){if(!yerli(k))ulkeGec(ulkesi(k));G.kulup=k;if(!G.akd||G.akd.k!==k)akdKur(k);G.guven=60;G.hedef=siraTahmin(k);G.tak.xi=enIyi11(k,G.tak.d).map(p=>p?p.i:0);antKur();G.hf=[];G.rap=[];G.gy={};oda()}
@@ -149,7 +149,7 @@ function macKur(h,d,ek){const M={...ek,h,d,dk:0,sk:[0,0],s:[taraf(h),taraf(d)],o
  M.s.forEach((s,i)=>{if(!s.ben){const f=G.tk[s.k].rep-G.tk[M.s[1-i].k].rep;s.tak.ment=f>5?3:f<-7&&i?1:2}});bolKur(M);anHaz(M);gucHesap(M);return M}
 /* oyuncu güçleri lig ölçeğinde; Avrupa maçlarında yabancı takımlara eklenen fark */
 const OLCEK=5.5;
-function gucHesap(M){for(const s of M.s){let a=0,m=0,d=0,kl=30,lib=0;for(const x of s.xi){const ek=(AVR.includes(M.c)?(yab(s.k)?OLCEK:0):-ligFark)-28,tb=x.p.ca*(.74+.26*x.kon/100)*(.95+.1*x.p.mor/100),e=tb*alisk(x.p,x.s)*rolUyum(x.p,x.s,x.r||0)+ek,sm=x.sx||x.s,Q=rolS(sm)[x.sr||0]||rolS(sm)[0],eS=tb*savAlisk(x.p,sm,x.s)*savUyum(x.p,sm,x.sr||0)+ek,w=AG[x.s],v=AG[sm],R=rolL(x.s)[x.r||0]||rolL(x.s)[0],h=x.tl?x.tl.h-1:0;if(x.s==='GK'){kl=e+28;if(x.r||x.sr)lib=1}else{a+=e*w[0]*R[3]*Q[5]*(1+.14*h);m+=(e*w[1]*R[4]+eS*v[1]*Q[3])/2;d+=eS*v[2]*R[5]*Q[4]*(1-.12*h)*(x.tl?1+(x.tl.m-1)*.02:1)}}
+function gucHesap(M){for(const s of M.s){let a=0,m=0,d=0,kl=30,lib=0;for(const x of s.xi){const ek=(M.dst?0:AVR.includes(M.c)?(yab(s.k)?OLCEK:0):-ligFark)-28,tb=x.p.ca*(.74+.26*x.kon/100)*(.95+.1*x.p.mor/100),e=tb*alisk(x.p,x.s)*rolUyum(x.p,x.s,x.r||0)+ek,sm=x.sx||x.s,Q=rolS(sm)[x.sr||0]||rolS(sm)[0],eS=tb*savAlisk(x.p,sm,x.s)*savUyum(x.p,sm,x.sr||0)+ek,w=AG[x.s],v=AG[sm],R=rolL(x.s)[x.r||0]||rolL(x.s)[0],h=x.tl?x.tl.h-1:0;if(x.s==='GK'){kl=e+28;if(x.r||x.sr)lib=1}else{a+=e*w[0]*R[3]*Q[5]*(1+.14*h);m+=(e*w[1]*R[4]+eS*v[1]*Q[3])/2;d+=eS*v[2]*R[5]*Q[4]*(1-.12*h)*(x.tl?1+(x.tl.m-1)*.02:1)}}
   const t=s.tak,k=t.ment-2;s.hu=a/3.9*(1+.075*k)*(t.oyun===3?1.03:1);s.or=m/4.6*(1+(t.pres-1)*.05)*(t.oyun===1?1.07:t.oyun===2?.92:1);s.sv=d/4.85*(1-.07*k)*(t.pres===0?1.04:1);s.kl=kl;
   const g=yok(t.gen,1)-1,ht=yok(t.hat,1)-1,ps=yok(t.pas,1)-1,o=oz2=>{const l=s.xi.filter(x=>x.s!=='GK');return topla(l,x=>x.p.pos[0]==='GK'?5:x.p.oz[oz2])/(l.length||1)};
   const kanat=s.xi.filter(x=>['RW','LW','RB','LB'].includes(x.s)).length;
@@ -162,7 +162,8 @@ function olay(M,tip,i,yazi,x){M.ol.push(Object.assign({dk:M.dk,tip,i,yazi},x))}
 const Y={gol:['{s} topu ağlara gönderiyor, GOL!','GOL! {s} affetmedi.','{s} vurdu, kaleci uzandı ama yetişemedi: GOL!','Ve gol! {s} tribünleri ayağa kaldırıyor.'],kafa:['{a} ortaladı, {s} kafayı vurdu: GOL!'],kurt:['{s} vurdu, {k} son anda çeliyor.','{k} harika uzandı, {s} golü kaçırdı.','{s} plase denedi, {k} topa sahip.'],disari:['{s} uzaktan denedi, top auta gidiyor.','{s} müsait durumda üstten dışarı vurdu.','{s} şutunu çekti, top yandan dışarıda.'],direk:['{s} vurdu, top direkten döndü!'],blok:['{s} şut çekti, savunma araya girdi.']};
 const yaz=(t,o)=>sec(Y[t]).replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const kisa=p=>{const a=p.n.split(' ');return a.length>1?a.slice(1).join(' '):p.n};
-function dakika(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
+function dakika(M){if(!M.dst)return dakika0(M);const r=rnd;rnd=M.rs;try{dakika0(M)}finally{rnd=r}}
+function dakika0(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
  if(M.dk%5===1)gucHesap(M);
  for(const s of M.s){const y=.2*(1+(s.tak.pres-1)*.22+(s.tak.tempo-1)*.14)*yok(s.yr,1);for(const x of s.xi)x.kon=Math.max(20,x.kon-(x.s==='GK'?.04:y*(rolS(x.sx||x.s)[x.sr||0]||[0,0,0,0,0,0,1])[6]*(1.35-oz(x.p,10)/40)*yok(x.gy,1)))}
  const eA=M.tar?1:1.05,pA=kis(Math.pow(A.or*eA,1.1)/(Math.pow(A.or*eA,1.1)+Math.pow(B.or,1.1)),.2,.8),i=rnd()<pA?0:1,s=M.s[i],r=M.s[1-i];s.is.top++;M.ot=M.top;M.top=i;
@@ -173,7 +174,7 @@ function dakika(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
  if(rnd()<c)sut(M,i);
  else if(rnd()<.38*(1+(r.tak.pres-1)*.2)*yok(r.fl,1))faul(M,1-i);
  if(rnd()<.0035)sakat(M,ri(0,1));
- for(const q of [0,1])if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
+ for(const q of [0,1])if(M.dst)yzDeg(M,q);else if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
  plKur(M);
  if(M.dk===45)olay(M,'devre',-1,'İlk yarı sona erdi.');
  if(M.dk===90&&!M.uzt)olay(M,'uzatma',-1,`Uzatma: ${M.uz} dakika.`);
@@ -205,7 +206,7 @@ function degistir(M,i,cikan,giren,sbp){const s=M.s[i],x=s.xi.find(q=>q.p.i===cik
 function enYedek(s,m){return s.yed.filter(p=>(m==='GK')===(p.pos[0]==='GK')).sort((a,b)=>etki(b,m)-etki(a,m))[0]}
 function sakat(M,i){const s=M.s[i],x=sec(s.xi);if(!x)return;const hf=rnd()<.6?ri(1,3):rnd()<.75?ri(4,8):ri(10,24);x.sak=hf;const y=enYedek(s,x.s);olay(M,'sakat',i,`${kisa(x.p)} sakatlandı, devam edemiyor.`,{p:x.p.i});
  if(!y||!degistir(M,i,x.p.i,y.i,'Zorunlu değişiklik: ')){s.cik.push(x);s.xi=s.xi.filter(q=>q!==x);gucHesap(M)}}
-function yzDeg(M,i){const s=M.s[i],f=M.sk[i]-M.sk[1-i];if(M.dk===60||M.dk===75)s.tak.ment=f<0?(M.dk===75?4:3):f>1?1:2;
+function yzDeg(M,i){const s=M.s[i],f=M.sk[i]-M.sk[1-i];if(!s.ben&&(M.dk===60||M.dk===75))s.tak.ment=f<0?(M.dk===75?4:3):f>1?1:2;
  if(M.dk<56||s.deg>=5||![57,64,70,76,82].includes(M.dk))return;const l=s.xi.filter(x=>x.s!=='GK'&&x.gir==null).sort((a,b)=>(a.kon+a.n*6)-(b.kon+b.n*6));for(const x of l.slice(0,4)){const y=enYedek(s,x.s);if(y&&etki(y,x.s)>x.p.ca*alisk(x.p,x.s)*(.74+.26*x.kon/100)*.93){degistir(M,i,x.p.i,y.i);return}}}
 function oyna(M){while(!M.bitti)dakika(M);return M}
 function macIsle(M){ // sonucu oyunculara yazar

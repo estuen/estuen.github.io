@@ -22,7 +22,7 @@ function olaylar(){if(olS===G.sezon)return olL;const L=[];ligT(G.ulke).forEach((
 const KTK={};KT_VERI.forEach((v,i)=>KTK[v[2]||'T'+i]=v);
 const altK=k=>ALT_LIG.find(x=>x[0]===k);
 /* kadrosu oyunda olmayan alt lig takımı için yer tutucu */
-function tkB(k){if(G&&G.tk[k])return G.tk[k];const a=altK(k);if(ZK[k])return ZK[k];if(a)return{ad:a[1],r1:a[2],r2:a[3],rep:64.5,kap:a[4],stat:a[1]+' Stadyumu',kad:2,alt:1};const v=KTK[k],n=+String(k).slice(1)||0;if(!v)return{ad:k||'?',r1:'#777777',r2:'#ffffff',rep:50,kap:3000,stat:'',alt:1};
+function tkB(k){if(DT[k])return DT[k];if(G&&G.tk[k])return G.tk[k];const a=altK(k);if(ZK[k])return ZK[k];if(a)return{ad:a[1],r1:a[2],r2:a[3],rep:64.5,kap:a[4],stat:a[1]+' Stadyumu',kad:2,alt:1};const v=KTK[k],n=+String(k).slice(1)||0;if(!v)return{ad:k||'?',r1:'#777777',r2:'#ffffff',rep:50,kap:3000,stat:'',alt:1};
  const R=['#c4161c','#0a4ea2','#0f8a43','#111111','#e4b400','#6b1f3a','#1a8aa8'];return{ad:v[0],r1:R[n%7],r2:n%3?'#ffffff':R[(n+3)%7],rep:[0,0,63,56,50,46][v[1]]+(n*7%5)-2,kap:[0,0,12000,7000,3000,2000][v[1]],stat:'İlçe Stadyumu',kad:v[1],alt:1}}
 const gucT=k=>tkB(k).rep;
 const kademe=k=>G.lig.includes(k)?1:G.alt.includes(k)?2:(KTK[k]||[0,2])[1];

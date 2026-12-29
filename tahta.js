@@ -52,7 +52,7 @@ const uyC=(s,k,v)=>v>0?v*(.55+.45*yok((s.uy||{})[k],50)/100):v;
 /* güce çevrilmiş etkiler */
 function bolEt(u,r){const H=bolHes(u,r),c=(v,k,m)=>kis(v*k,-m,m),uy=(k,v)=>uyC(u,k,v);
  return{H,or:c(uy('cik',H.cik.fb*.55+H.oyn.fb*.9),1.4,.07),hu:c(uy('huc',H.son.fb),1.4,.08),cm:c(uy('sav',H.kon.fb),1.1,.1),ror:-c(uy('sav',-H.cik.fd*.55-H.oyn.fd*.9),1.4,.07),rhu:-c(uy('sav',-H.son.fd),1.4,.08),rcm:-c(uy('huc',-H.kon.fd),1.1,.12),sv:-kis(H.kos*.006,-.012,.05),yr:kis(H.kos*.012,-.03,.12)}}
-function bolMac(M){const i=M.s.findIndex(s=>s.ben);if(i<0||!M.s[i].B0||!M.s[1-i].B)return;const u=M.s[i],r=M.s[1-i],e=bolEt(u,r);u.or*=1+e.or;u.hu*=1+e.hu;u.cm*=1+e.cm;r.or*=1+e.ror;r.hu*=1+e.rhu;r.cm*=1+e.rcm;u.sv*=1+e.sv;u.yr*=1+e.yr}
+function bolMac(M){for(const i of [0,1]){if(!M.s[i].ben||!M.s[i].B0||!M.s[1-i].B)continue;const u=M.s[i],r=M.s[1-i],e=bolEt(u,r);u.or*=1+e.or;u.hu*=1+e.hu;u.cm*=1+e.cm;r.or*=1+e.ror;r.hu*=1+e.rhu;r.cm*=1+e.rcm;u.sv*=1+e.sv;u.yr*=1+e.yr}}
 /* canlı maçta oyuncunun yeri: b topun o takıma göre uzaklığı */
 function bolYer(s,i,f,b){const T=s.B[f],k=kis((b-17)/33,0,2),z=Math.min(1,Math.floor(k)),o=k-z,a=T[z][i],c=T[z+1][i];return a&&c?[a[0]+(c[0]-a[0])*o,a[1]+(c[1]-a[1])*o]:null}
 
@@ -107,7 +107,7 @@ function utHes(s,r,U){const x=U.y.map(i=>s.xi.find(q=>q.i===i));if(x.some(q=>!q|
 /* sut() içinden: atak uzun taçla mı geldi */
 function utSec(M,s,r){const U=s.ut;if(!U||!U.f||!s.B||rnd()>UTP[U.f])return null;const h=utHes(s,r,{y:U.y||utOto(s.xi),b:U.b});if(!h)return null;const st=s.sst||(s.sst={}),z=st.utac||(st.utac=[0,0]);z[0]++;const[a,d,b]=h.x.map(q=>kisa(q.p));return{k:'utac',ad:'Uzun taç',b:h.x[2],a:h.x[1],q:h.q*(1-Math.min(.2,Math.max(0,z[0]-2)*.045)),kf:.4,y:`${a} attı, ${d} indirdi, ${b}`,rk:h.rk,fr:h.fr}}
 /* sıradaki maçın önizlemesi */
-function onMac(){const m=benimMac();if(!m||benim11().some(p=>!p))return null;return m.c==='LIG'?macKur(m.h,m.d):kupaMac(m)}
+function onMac(){const m=benimMac();if(G.dst||!m||benim11().some(p=>!p))return null;return m.c==='LIG'?macKur(m.h,m.d):kupaMac(m)}
 
 /* ---- düzenleme ---- */
 const uyDus=(k,x)=>{if(G.ant)G.ant.uy[k]=kis(G.ant.uy[k]-x,20,100)},bolU=(f,z)=>f==='s'?'sav':z===2?'huc':'cik';

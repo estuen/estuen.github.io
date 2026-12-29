@@ -13,7 +13,7 @@ function knPuan(z,t,x,o){const p=x.p,m=p.mor,fk=o.fk,f=o.f,g=o.xf;let b=0;
 function knYap(M,t){const O=oda(),i=M.s.findIndex(s=>s.ben),s=M.s[i],r=M.s[1-i],z=M.dk<45?'once':'devre',o={fk:G.tk[s.k].rep-gucT(r.k)+(M.tar?0:i?-1.5:1.5),f:M.sk[i]-M.sk[1-i],xf:s.is.xg-r.is.xg,tk:O.kn.slice(0,4).filter(x=>x===t).length};M['kn'+z]=t;
  const P=s.xi.map(x=>[x,knPuan(z,t,x,o)]),v=topla(P,x=>x[1])/(P.length||1);for(const [x,q] of P)morE(x.p,q*2);s.kn=(z==='devre'?(s.kn||0)*.4:0)+v*.055;O.kn.unshift(t);O.kn.length=Math.min(O.kn.length,6);if(v<-.25)odE('sy',-2);if(v>.35)odE('sy',1);gucHesap(M);
  const ad=l=>l.slice(0,3).map(x=>kisa(x[0].p)).join(', '),iy=P.filter(x=>x[1]>.25).sort((a,b)=>b[1]-a[1]),ko=P.filter(x=>x[1]<-.1).sort((a,b)=>a[1]-b[1]);return{v,tk:o.tk,iy:iy.length,ko:ko.length,ia:ad(iy),ka:ad(ko),n:P.length}}
-const knVar=()=>M&&!M.bitti&&(M.dk===0&&!M.knonce||M.dk===45&&!M.kndevre);
+const knVar=()=>M&&!M.dst&&!M.bitti&&(M.dk===0&&!M.knonce||M.dk===45&&!M.kndevre);
 function konAc(){if(!knVar())return;const z=M.dk?'devre':'once',i=M.s.findIndex(s=>s.ben),s=M.s[i],f=M.sk[i]-M.sk[1-i],fk=G.tk[s.k].rep-gucT(M.s[1-i].k),m=morO(s.xi.map(x=>x.p));
  ac(`<h2>${z==='once'?'Maç öncesi konuşma':'Devre arası konuşması'}</h2><p class="sol">${z==='once'?(fk>4?'Kâğıt üstünde favori sensin.':fk<-4?'Rakip senden güçlü.':'İki takım birbirine denk.'):`Skor ${M.sk[i]}-${M.sk[1-i]}. Gol beklentisi ${xgY(s.is.xg)} - ${xgY(M.s[1-i].is.xg)}.`} Takımın morali ${m>=80?'çok iyi':m>=62?'iyi':m>=48?'orta':'düşük'}.</p>${Object.keys(KNS[z]).map(t=>`<button class="rks" data-a="knd:${t}"><b>${KNS[z][t][0]}</b><small>"${KNS[z][t][1]}"</small></button>`).join('')}<button class="dg" style="margin-top:12px" data-a="kngec">Konuşma yapma</button>`)}
 /* ---- maçtan sonra ---- */
