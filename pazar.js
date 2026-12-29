@@ -6,7 +6,7 @@ const FES=[[0,'Olmasın',0],[1.5,'Değerinin 1,5 katı',.1],[2,'Değerinin 2 kat
 const fesIn=f=>(FES.find(x=>x[0]===+f)||FES[0])[2];
 function fesihOde(pid){const p=G.oy[pid],f=fesih(p),tk=G.tk[G.kulup];if(!f)return{y:'Serbest kalma bedeli yok.'};if(!pencere())return{y:'Transfer dönemi kapalı.'};const z=istemez(p,G.kulup);if(z)return{y:z};if(kapali(pid))return{y:'Menajer şu an görüşmek istemiyor.'};if(f>tk.butce)return{y:'Transfer bütçen serbest kalma bedeline yetmiyor.'};G.anlasma[pid]={b:f,fes:1,h:G.hafta};return{ok:1}}
 /* ön sözleşme: son yarı yılında olan oyuncu sezon sonunda bedelsiz gelir */
-const onOlur=p=>p.t&&p.t!==G.kulup&&!p.kir&&!p.on&&p.sz===G.sezon+1&&G.hafta>=17&&G.hafta<TUR;
+const onOlur=p=>p.t&&p.t!==G.kulup&&!p.kir&&!p.on&&p.sz===G.sezon+1&&G.hafta>=penH()[1]&&G.hafta<TUR;
 function onSoz(pid,m){const p=G.oy[pid],k=G.kulup,tk=G.tk[k];if(!onOlur(p))return{y:'Bu oyuncuyla ön sözleşme yapılamaz.'};const z=istemez(p,k);if(z)return{y:z};if(kapali(pid))return{y:'Menajer şu an görüşmek istemiyor.'};
  m.imza=Math.max(0,+m.imza||0);if(m.imza>tk.butce)return{y:'Transfer bütçen imza parasına yetmiyor.'};const i=yuv(oyuncuIster(p,k,m)*1.06),v=(+m.maas||0)+m.imza/m.yil*.9;
  if(v<i*.985){const g=gorus(pid);if(--g.ms<=0){g.ms=3;g.kap=G.sezon*100+G.hafta+3;return{y:`${p.n} menajeri görüşmeyi bitirdi.`}}return{y:`Menajeri yıllık ${para(i)} istiyor. Bonservis ödenmediği için beklentisi biraz yüksek.`,s:yuv(Math.max(.01,i-m.imza/m.yil*.9))}}
@@ -20,7 +20,7 @@ function ilgilenen(p){if(!p.t||p.kir)return[];const z=G.sezon*40+(G.hafta>>1);re
 /* oyuncuyu istediğin bedelle kulüplere öner */
 function oner(pid,f){const p=G.oy[pid],k=G.kulup,z=G.sezon*100+G.hafta;if(!pencere())return{y:'Transfer dönemi kapalı.'};if(p.kir)return{y:'Kiralık oyuncu satılamaz.'};if(!(f>0))return{y:'Bir bedel yaz.'};if(kadro(k).length<=16)return{y:'Kadron çok dar.'};if(p.onr&&z-p.onr<1)return{y:'Bu hafta zaten önerdin. Haftaya yeniden dene.'};p.onr=z;
  const v=deger(p),a=[...G.lig,...YD()].filter(t=>t!==k&&p.ca>G.tk[t].rep-5&&p.ca<G.tk[t].rep+9&&G.tk[t].butce>Math.min(f,v)*.7&&!G.posta.some(x=>x.tk&&!x.ok&&x.tk.p===pid&&x.tk.k===t)&&kadro(t).length<38&&!istemez(p,t)).sort(()=>rnd()-.5).slice(0,4);let n=0;
- for(const t of a){if(rnd()<.35)continue;const m=Math.min(v*(.68+rnd()*.47)*(p.sz===G.sezon+1?.8:1),G.tk[t].butce);if(m<Math.min(f*.7,v*.9))continue;const b=yuv(Math.min(f,m));postaAt('Transfer teklifi: '+p.n,`${tAd(t)}${yurtDisi(t)?` (${G.tk[t].yd})`:''}, önerdiğin ${p.n} için ${para(b)} veriyor.${b>=yuv(f)*.99?' İstediğin bedeli karşılıyor.':''}`,{tk:{p:pid,b,k:t,h:G.hafta,mx:yuv(Math.max(b,m*1.04))}});if(++n>=3)break}
+ for(const t of a){if(rnd()<.35)continue;const m=Math.min(v*(.68+rnd()*.47)*(p.sz===G.sezon+1?.8:1),G.tk[t].butce);if(m<Math.min(f*.7,v*.9))continue;const b=yuv(Math.min(f,m));postaAt('Transfer teklifi: '+p.n,`${tAd(t)}${yurtDisi(t)?` (${ulkesi(t)})`:''}, önerdiğin ${p.n} için ${para(b)} veriyor.${b>=yuv(f)*.99?' İstediğin bedeli karşılıyor.':''}`,{tk:{p:pid,b,k:t,h:G.hafta,mx:yuv(Math.max(b,m*1.04))}});if(++n>=3)break}
  return n?{ok:1,n}:{y:`Bu fiyata ilgilenen çıkmadı. Değeri ${para(v)}, bedeli düşürmeyi ya da haftaya yeniden denemeyi düşün.`}}
 /* gelen teklife karşı fiyat */
 function karsiT(id,f){const m=G.posta.find(x=>x.id===id),t=m&&m.tk;if(!t||m.ok)return'';if(!(f>0))return'Bir bedel yaz.';if(f<=t.b)return'Zaten daha fazlasını veriyorlar.';if(!t.mx)t.mx=yuv(t.b*(1.03+rnd()*.32));t.pz=(t.pz||0)+1;
@@ -35,10 +35,10 @@ function ihtiyac(){const l=kadro(G.kulup),n={},r=G.tk[G.kulup].rep;for(const x o
 const orT=p=>{const g=gucAr(p);return(g[0]+g[1])/2},potT=p=>p.pa+((p.i*37)%7-3)*(100-bilgi(p))/60;
 /* gözlemci önerileri */
 function oneriler(m,tip){const k=G.kulup,r=G.tk[k].rep,B=G.tk[k].butce,mp=maasPay(k)+B/ORAN,en=kadro(k).filter(p=>p.pos.includes(m)).map(p=>p.ca).sort((a,b)=>b-a)[0]||r-4,O=[];
- for(const p of Object.values(G.oy)){if(p.t===k||p.ev===k||p.kir||p.on||!p.pos.includes(m))continue;const o=orT(p),y=yas(p);if(tip==='genc'?y>21||potT(p)<r+1||o<r-16:o<(tip==='ilk'?en-3:en-7)||o>r+9)continue;if(tip==='bedava'&&p.t&&!(p.sz===G.sezon+1&&G.hafta>=17))continue;
+ for(const p of Object.values(G.oy)){if(p.t===k||p.ev===k||p.kir||p.on||!p.pos.includes(m))continue;const o=orT(p),y=yas(p);if(tip==='genc'?y>21||potT(p)<r+1||o<r-16:o<(tip==='ilk'?en-3:en-7)||o>r+9)continue;if(tip==='bedava'&&p.t&&!(p.sz===G.sezon+1&&G.hafta>=penH()[1]))continue;
   if(tip!=='bedava'&&!p.t)continue;if(tip==='kira'?0:p.t&&tip!=='bedava'&&Math.min(tahminB(p)[0],fesih(p)||1e9)>B)continue;if(p.maas>mp*1.1)continue;O.push([(tip==='genc'?potT(p)+o*.3:o)-(tip==='ilk'?Math.max(0,y-29)*.8+deger(p)/Math.max(5,B)*3:0),p])}
  O.sort((a,b)=>b[0]-a[0]);const out=[];for(const [,p] of O.slice(0,70)){if(istemez(p,k)||(tip==='kira'&&kiraOlur(p)))continue;out.push(p);if(out.length>=12)break}return out}
 /* oyuncu bizde kaçıncı olurdu */
 function bizdeYer(p){const m=p.pos[0],n=kadro(G.kulup).filter(q=>q!==p&&q.pos.includes(m)&&q.ca*alisk(q,m)>orT(p)).length+1,y=dizi().filter(x=>x[0]===m).length;return{m,n,ilk:n<=y}}
 /* kaç hafta sonra kapanır ya da açılır */
-const pencereH=()=>G.hafta<=4?5-G.hafta:G.hafta<17?17-G.hafta:G.hafta<=21?22-G.hafta:0;
+const pencereH=()=>{const [a,b,c]=penH(),h=G.hafta;return h<a?a-h:h<b?b-h:h<c?c-h:0};

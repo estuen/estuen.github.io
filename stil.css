@@ -190,3 +190,8 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .ana6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}.ana6 b{display:block;font-size:21px;line-height:1.5;border-radius:6px;font-family:var(--bas,inherit);white-space:nowrap}.ana6 span{display:block;font-size:13px;color:var(--sol);margin-top:3px}
 .oz b,.krs b[class]{white-space:nowrap;padding:0 5px}
 @media(max-width:640px){.ana6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* lig seçimi */
+.ligs small{display:block;font-size:12px;font-weight:400;opacity:.75}
+@media(max-width:640px){.pt td:first-child{white-space:normal}}
+@media(max-width:640px){.pt .arma{margin-right:4px}.pt td:first-child{overflow-wrap:anywhere}}
+@media(max-width:640px){table.mc{table-layout:fixed}.mc td{padding-left:3px;padding-right:3px}table.mc td.mt{white-space:normal;overflow-wrap:break-word}.mc .ms{width:16%}}
