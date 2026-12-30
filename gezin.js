@@ -37,7 +37,7 @@ function gitS(b,a=''){kapat();if(b==='kulup'){b='ana';a='kulup'}if(UI.ek!==b||AL
 function geriGit(){const o=YOL.pop();if(!o)return 0;for(const k of YK)UI[k]=o[k];ciz();scrollTo(0,o.y);return 1}
 const basaDon=()=>{UI.ek='ana';UI.as='';YOL=[]};
 /* telefonun geri hareketi: önce pencereyi kapatır, sonra önceki sayfaya döner; maçtan çıkarmaz */
-addEventListener('popstate',e=>{const n=(e.state&&e.state.kn)||0;if(n>=HN){HN=n;return}HN=n;if(!$('#pencere').hidden){E.kapat();return itele()}if(M)return itele();if(G&&geriGit())return;if(n)history.back()});
+addEventListener('popstate',e=>{const n=(e.state&&e.state.kn)||0;if(n>=HN){HN=n;return}HN=n;if(!$('#pencere').hidden){E.kapat();return itele()}if(M)return itele();if(G?geriGit():acGeri())return;if(n)history.back()});
 
 /* açılır kapanır bölüm: açık kalanlar UI.d içinde */
 const kat=(id,ad,ic,ek='',sag='')=>`<details class="kat" data-d="${id}" ${UI.d[id]?'open':''}><summary><b>${ad}</b><small>${ek}</small>${sag}</summary><div>${ic}</div></details>`;

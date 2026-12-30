@@ -6,7 +6,7 @@ const kurulu=()=>navigator.standalone===true||!!(self.matchMedia&&matchMedia('(d
 const iosMu=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 if(CVR&&'serviceWorker'in navigator){const S=navigator.serviceWorker,eski=!!S.controller;
  S.register('sw.js').then(r=>{CV.r=r},e=>console.warn('İnternetsiz kayıt olmadı',e));S.ready.then(()=>{CV.hazir=1;cvYaz()});
- S.addEventListener('controllerchange',()=>{CV.hazir=1;cvYaz();if(!eski||CV.yeni)return;CV.yeni=1;if(performance.now()<20000&&!G&&!UI.ykar&&$('#pencere').hidden&&document.activeElement.tagName!=='INPUT')location.reload();else bildir('Yeni sürüm indi, bir dahaki açılışta gelecek.')});
+ S.addEventListener('controllerchange',()=>{CV.hazir=1;cvYaz();if(!eski||CV.yeni)return;CV.yeni=1;if(performance.now()<20000&&!G&&!UI.adm&&$('#pencere').hidden&&document.activeElement.tagName!=='INPUT')location.reload();else bildir('Yeni sürüm indi, bir dahaki açılışta gelecek.')});
  /* ana ekrandaki oyun kapanmadan bekletilir: uzun aradan dönünce yenisine bak */
  document.addEventListener('visibilitychange',()=>{if(document.hidden){CV.git=Date.now();return}if(Date.now()-CV.git<6e4)return;if(CV.yeni&&!M&&$('#pencere').hidden){if(G)kaydet();return location.reload()}if(CV.r)CV.r.update().catch(()=>{})});
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();CV.sor=e;cvYaz()});if(kurulu()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}

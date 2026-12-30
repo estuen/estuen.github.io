@@ -16,7 +16,9 @@ const ucD=(q,x,y)=>({x:(y-50)*1.05*ucIs(q),z:(x-50)*.68*ucIs(q)});
 function ucKayit(){try{localStorage.setItem('kulube.gor',UC.mod);localStorage.setItem('kulube.kam',UC.kam)}catch(e){}}
 
 /* ---- kurulum ---- */
-function ucKur(){const c=$('#cs');if(!c||!M)return;UC.yan=[];UC.H=null;UC.P=[];UC.B=null;UC.TR=null;if(UC.mod===3&&!UC.yok&&!UC.R){try{UC.cv=document.createElement('canvas');UC.cv.className='ucv';UC.R=UCM.yap(UC.cv);if(!UC.R)UC.yok=1;else UC.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();UC.R=null;UC.cv=null;UC.don=(UC.don||0)+1;if(UC.don>2)UC.yok=1;if(M&&$('#cs'))ucKur()})}catch(e){console.warn(e);UC.yok=1;UC.R=null}}
+/* çizici: maç ve başlangıç ekranı aynı tuvali kullanır */
+function ucAcR(){UC.cv=document.createElement('canvas');UC.cv.className='ucv';UC.R=UCM.yap(UC.cv);if(!UC.R)UC.yok=1;else UC.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();UC.cv.remove();UC.R=null;UC.cv=null;UC.don=(UC.don||0)+1;if(UC.don>2)UC.yok=1;if(M&&$('#cs'))ucKur();else if(!G&&$('.acx'))cizAcilis()})}
+function ucKur(){const c=$('#cs');if(!c||!M)return;UC.yan=[];UC.H=null;UC.P=[];UC.B=null;UC.TR=null;if(UC.mod===3&&!UC.yok&&!UC.R){try{ucAcR()}catch(e){console.warn(e);UC.yok=1;UC.R=null}}
  const uc=UC.mod===3&&!UC.yok&&!!UC.R;c.classList.toggle('uc',uc);const kn=$('.canli');if(kn)kn.classList.toggle('tam',!!UC.tam);for(const e of c.querySelectorAll('.ucd,.ucad,.ucs,.ucv'))e.remove();
  const kn_=$('.canli');if(kn_)kn_.classList.toggle('uc3',uc);
  if(uc){c.insertAdjacentHTML('afterbegin','<div class="ucs"></div>');c.prepend(UC.cv);c.insertAdjacentHTML('beforeend',`<div class="ucad" hidden></div><div class="ucsk"><b id="uct"></b><i style="background:${ikiRenk()[0][0]}"></i><span>${esc(ucKs(M.h))}</span><strong id="ucs"></strong><span>${esc(ucKs(M.d))}</span><i style="background:${ikiRenk()[1][0]}"></i></div><div class="ucbn" role="status" hidden></div>`);UC.oln=M.ol.length;UC.sn=0;UC.sdk=M.dk;ucSahne()}
