@@ -18,7 +18,7 @@ const BLM=[['ana','Ana',[['','Genel','ana'],['mes','Mesajlar','mek'],['tak','Tak
 const ALTS={ana:'as',kadro:'kas',taktik:'tks',transfer:'ts',lig:'ls'},ILK={taktik:'kadro',transfer:'ara'};
 const altY=b=>{const v=UI[ALTS[b]]||'';return v===ILK[b]?'':v};
 const bekler=p=>(p.tk||p.is||p.odt)&&!p.ok,anlS=()=>Object.keys(G.anlasma).filter(i=>G.oy[i]);
-const rozS=(b,k)=>G.dst?0:b==='ana'&&k==='mes'?G.posta.filter(bekler).length:b==='kadro'&&k==='oda'?G.posta.filter(p=>p.odt&&!p.ok).length:b==='transfer'&&k==='gorus'?anlS().length+G.posta.filter(p=>p.tk&&!p.ok).length:0;
+const rozS=(b,k)=>G.dst?0:b==='ana'&&k==='mes'?G.posta.filter(p=>bekler(p)&&!p.tk).length+tkGr().length:b==='kadro'&&k==='oda'?G.posta.filter(p=>p.odt&&!p.ok).length:b==='transfer'&&k==='gorus'?anlS().length+tkGr().length:0;
 const roz=n=>n?`<i>${n}</i>`:'',navR=b=>b==='ana'?rozS('ana','mes'):b==='transfer'?anlS().length:0;
 const altL=b=>{const B=BLM.find(x=>x[0]===b);return B?B[2].filter(x=>!G.dst||x[0]!=='rakip'):[]};
 const altD=(b,uz)=>altL(b).map(([k,ad,i,u])=>`<button data-a="git:${b}:${k}" ${u&&!uz?`aria-label="${u}"`:''} ${k===altY(b)?'aria-current="page"':''}>${IKON[i]}<span>${uz&&u||ad}</span>${roz(rozS(b,k))}</button>`).join('');
@@ -30,7 +30,7 @@ const navC=S=>`<nav aria-label="Bölümler"><div>${S.map(([k,ad,i,n])=>`<button 
 const YK=['ek','as','kas','tks','ts','ls','tur','av','bz','rsk','kls','pls'];let YOL=[],HN=0;
 try{HN=(history.state&&history.state.kn)||0}catch(e){}
 const itele=()=>{try{history.pushState({kn:HN+1},'');HN++}catch(e){}},koru=()=>{if(!HN)itele()};
-function gitS(b,a=''){kapat();if(b==='kulup'){b='ana';a='kulup'}if(UI.ek!==b||ALTS[b]&&altY(b)!==a){const o={y:scrollY};for(const k of YK)o[k]=UI[k];YOL.push(o);if(YOL.length>40)YOL.shift();itele()}UI.ek=b;if(ALTS[b])UI[ALTS[b]]=a||ILK[b]||'';UI.tduz=0;UI.trz=null;ciz();scrollTo(0,0)}
+function gitS(b,a=''){kapat();if(b==='kulup'){b='ana';a='kulup'}if(UI.ek!==b||ALTS[b]&&altY(b)!==a){const o={y:scrollY};for(const k of YK)o[k]=UI[k];YOL.push(o);if(YOL.length>40)YOL.shift();itele()}UI.ek=b;if(ALTS[b])UI[ALTS[b]]=a||ILK[b]||'';UI.tduz=0;UI.yds=0;UI.trz=null;ciz();scrollTo(0,0)}
 function geriGit(){const o=YOL.pop();if(!o)return 0;for(const k of YK)UI[k]=o[k];ciz();scrollTo(0,o.y);return 1}
 const basaDon=()=>{UI.ek='ana';UI.as='';YOL=[]};
 /* telefonun geri hareketi: önce pencereyi kapatır, sonra önceki sayfaya döner; maçtan çıkarmaz */
@@ -47,7 +47,7 @@ const ils=(a,b,y,d='')=>`<button class="ils" data-a="${a}"><i class="${d}"></i><
 const macKal=()=>benimMac()?gunNo(G.kp.gd)-gunNo(G.gun||G.kp.gd):0;
 /* yapılacaklar: [önem, başlık, açıklama, işlem] */
 function isler(){const L=[],e=(r,b,y,a)=>L.push([r,b,y,a]),k=G.kulup,t=G.tk[k],bm=benimMac(),xi=benim11(),kl=macKal(),ad=l=>l.slice(0,3).map(kisa).join(', ')+(l.length>3?` ve ${l.length-3} kişi daha`:'');
- for(const p of G.posta)if(bekler(p))e(2,p.b,p.tk?'Teklife cevap ver':p.is?'Başka bir kulüp seni istiyor':'Cevabını bekliyor','mes:'+p.id);
+ for(const g of tkGr())e(2,tkB1(g),tkB2(g),'tkl:'+g[0].i);for(const p of G.posta)if(bekler(p)&&!p.tk)e(2,p.b,p.is?'Başka bir kulüp seni istiyor':'Cevabını bekliyor','mes:'+p.id);
  if(oda().sr)e(2,'Basın seni bekliyor','Gazetecilerin bir sorusu var','bsn');
  for(const i of anlS())e(2,G.oy[i].n+' imza bekliyor',G.anlasma[i].kira?'Kiralamayı tamamla':'Kulübüyle anlaştın, sıra oyuncuda','oyuncu:'+i);
  if(bm){if(xi.some(p=>!p))e(2,'Sahaya çıkacak 11 oyuncun yok','Dokun, altyapıdan tamamlayalım','eksik');
@@ -80,10 +80,10 @@ function kupalarC(){const c=kupaSec();return `<div class="dar">${secB('tns',[['K
 
 /* ---- mesajlar ---- */
 const mesS=p=>ils('mes:'+p.id,esc(p.b),esc(p.ok&&p.son?p.son:p.m),bekler(p)?'ac':!p.gr&&p.s===G.sezon&&p.h>=G.hafta-1?'yn':'');
-function mesC(){const b=G.posta.filter(bekler),d=G.posta.filter(p=>!bekler(p)),n=UI.phep?60:12;return `<div class="tekk">${b.length?`<section><h2>Cevap bekleyenler</h2>${b.map(mesS).join('')}</section>`:''}<section><h2>Mesajlar</h2>${d.slice(0,n).map(mesS).join('')||'<p class="sol">Mesaj yok.</p>'}${d.length>n?'<button class="dg tam" data-a="phep">Eskileri göster</button>':''}</section></div>`}
+function mesC(){const b=G.posta.filter(p=>bekler(p)&&!p.tk),tg=tkGr(),d=G.posta.filter(p=>!bekler(p)),n=UI.phep?60:12;return `<div class="tekk">${b.length+tg.length?`<section><h2>Cevap bekleyenler</h2>${tg.map(tkSt).join('')}${b.map(mesS).join('')}</section>`:''}<section><h2>Mesajlar</h2>${d.slice(0,n).map(mesS).join('')||'<p class="sol">Mesaj yok.</p>'}${d.length>n?'<button class="dg tam" data-a="phep">Eskileri göster</button>':''}</section></div>`}
 const GTY={lig:'Ayrıntıya',transfer:'Transfere',kadro:'Kadroya',kulup:'Kulübe',taktik:'Taktiğe'};
-const mesD=p=>p.ok&&p.son?`<p><b>${esc(p.son)}</b></p>`:p.tk?tkD(p):p.odt?odtD(p):p.is?`<div class="sira"><button class="dg ana" data-a="iskabul:${p.id}">${UI.is===p.id?'Eminim, geçiyorum':'Kabul et'}</button><button class="dg" data-a="isret:${p.id}">Reddet</button><button class="dg" data-a="takim:${p.is.k}">Takıma bak</button></div>`:p.o&&G.oy[p.o]?`<button class="dg ana" data-a="oyuncu:${p.o}">Oyuncuya git</button>`:p.y?`<button class="dg ana" data-a="pgit:${p.y},${p.g||''}">${GTY[p.y]} git</button>`:'';
-function mesAc(id){const p=G.posta.find(q=>q.id===+id);if(!p)return;if(!p.gr){p.gr=1;kaydet()}UI.mes=p.id;ac(`<h2 style="padding-right:44px">${esc(p.b)}</h2><p>${esc(p.m)}</p>${mesD(p)}`)}
+const mesD=p=>p.ok&&p.son?`<p><b>${esc(p.son)}</b></p>`:p.odt?odtD(p):p.is?`<div class="sira"><button class="dg ana" data-a="iskabul:${p.id}">${UI.is===p.id?'Eminim, geçiyorum':'Kabul et'}</button><button class="dg" data-a="isret:${p.id}">Reddet</button><button class="dg" data-a="takim:${p.is.k}">Takıma bak</button></div>`:p.o&&G.oy[p.o]?`<button class="dg ana" data-a="oyuncu:${p.o}">Oyuncuya git</button>`:p.y?`<button class="dg ana" data-a="pgit:${p.y},${p.g||''}">${GTY[p.y]} git</button>`:'';
+function mesAc(id){const p=G.posta.find(q=>q.id===+id);if(!p)return;if(p.tk&&!p.ok&&G.oy[p.tk.p])return E.tkl(p.tk.p);if(!p.gr){p.gr=1;kaydet()}UI.mes=p.id;ac(`<h2 style="padding-right:44px">${esc(p.b)}</h2><p>${esc(p.m)}</p>${mesD(p)}`)}
 
 /* ---- kulüp ve kariyer ---- */
 function kulupC(){const t=G.tk[G.kulup],K=G.kariyer,s=UI.kls||'k',bil=l=>`<div class="bil">${l.map(([b,a,c])=>`<div><b class="${c||''}">${b}</b>${a}</div>`).join('')}</div>`,ust=secB('kls',[['k','Kulüp'],['e','Ekip'],['t','Tesisler'],['h','Kariyerim']],s),alt_=`<section><h2>Kayıt</h2><p class="sol">Oyun her adımda bu cihaza kaydedilir${bulut?', hesabına da yedeklenir':''}.</p><div class="sira">${cvKayC()}<button class="dg" data-a="menu">Ana menüye dön</button></div></section>`;

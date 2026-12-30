@@ -43,4 +43,4 @@ function antDegis(e){let m=/^an-(\d)$/.exec(e.target.id);if(m){G.ant.g[+m[1]]=e.
 if(typeof EE!=='undefined')Object.assign(EE,{
 prg(i){G.ant.g=[...PRG[i][1]];son()},tyk(v){const [i,j]=v.split(',').map(Number);G.oy[i].tyk=j;son()},
 ay(v){const [y,a]=(UI.ay||G.gun.slice(0,7)).split('-').map(Number),d=new Date(y,a-1+ +v,1);UI.ay=Diso(d).slice(0,7);UI.tgun='';ciz()},tgun(v){UI.tgun=v;ciz()},
-gunbir(){gunBir();UI.ay=UI.tgun='';son()},gunmac(){const n=gunTamam();UI.ay=UI.tgun='';son();if(n)bildir(`${n} gün geçti. Takımın kondisyonu ortalama %${takKon()}.`)},antgit(){gitS('kadro','ant')}});
+gunbir(){gunBir();UI.ay=UI.tgun='';son()},gunmac(){gunTamam();UI.ay=UI.tgun='';son()},antgit(){gitS('kadro','ant')}});
