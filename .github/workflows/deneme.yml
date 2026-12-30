@@ -1,0 +1,35 @@
+name: Deneme
+on:
+  push:
+    branches: [android]
+    paths: ['deneme.sh','.github/workflows/deneme.yml']
+permissions:
+  contents: write
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hizlandirma
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Siteden indir
+        run: |
+          for i in $(seq 1 30); do curl -sfL -o kulube.apk https://estuen.github.io/kulube.apk && curl -sf https://estuen.github.io/.well-known/assetlinks.json && break; sleep 10; done
+          mkdir -p /tmp/d; curl -sI https://estuen.github.io/kulube.apk > /tmp/d/baslik.txt; sha256sum kulube.apk >> /tmp/d/baslik.txt
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash deneme.sh
+      - name: Sonucu dala koy
+        if: always()
+        run: |
+          cd /tmp/d && git init -q -b android-deneme && git add -A
+          git -c user.name=estuen -c user.email=estuen@users.noreply.github.com commit -qm "Deneme sonucu"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-deneme
