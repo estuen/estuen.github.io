@@ -1,0 +1,40 @@
+// KULÜBE internetsiz oynama (ana ekrana ekleme) ve kariyer taşıma.
+// self.CVS yalnız açık yayında dolu (araclar/yayin.sh yazar); boşsa bu dosya hiçbir şey göstermez.
+// iPhone'da ana ekrandaki oyun Safari'nin kaydını göremez, kariyer kodla taşınır. Kod: 'KLB' + Z (gzip) ya da D (düz) + base64.
+const CVR=typeof self.CVS==='string',CV={hazir:0,yeni:0,sor:null,kod:'',gel:null,r:null,git:0},CVK=['kulube.v1','kulube.mac','kulube.dost'];
+const kurulu=()=>navigator.standalone===true||!!(self.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const iosMu=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(CVR&&'serviceWorker'in navigator){const S=navigator.serviceWorker,eski=!!S.controller;
+ S.register('sw.js').then(r=>{CV.r=r},e=>console.warn('İnternetsiz kayıt olmadı',e));S.ready.then(()=>{CV.hazir=1;cvYaz()});
+ S.addEventListener('controllerchange',()=>{CV.hazir=1;cvYaz();if(!eski||CV.yeni)return;CV.yeni=1;if(performance.now()<20000&&!G&&!UI.ykar&&$('#pencere').hidden&&document.activeElement.tagName!=='INPUT')location.reload();else bildir('Yeni sürüm indi, bir dahaki açılışta gelecek.')});
+ /* ana ekrandaki oyun kapanmadan bekletilir: uzun aradan dönünce yenisine bak */
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){CV.git=Date.now();return}if(Date.now()-CV.git<6e5)return;if(CV.yeni&&!M&&$('#pencere').hidden){if(G)kaydet();return location.reload()}if(CV.r)CV.r.update().catch(()=>{})});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();CV.sor=e;cvYaz()});if(kurulu()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+const cvDur=()=>!('serviceWorker'in navigator)?`Bu tarayıcı oyunu telefona indiremiyor. Linki ${iosMu?'Safari':'Chrome'}'de aç.`:CV.hazir?'Oyun bu cihaza indi, internetsiz açılır.':'Oyun iniyor, internet açık kalsın.';
+function cvYaz(){const d=$('#cv-d');if(d){d.textContent=cvDur();d.className=CV.hazir?'iyi':'orta'}const b=$('#cv-kur');if(b)b.hidden=!CV.sor}
+const cvAd=e=>`${esc(e.tk[e.kulup].ad)}, ${e.sezon}-${String(e.sezon+1).slice(2)}, ${Math.min(e.hafta+1,(e.lig.length-1)*2)}. hafta`;
+
+/* ---- kod yapma ve açma ---- */
+const cvB=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},cvU=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+const cvBoru=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+async function cvPaket(){const o={v:1};for(const k of CVK){const s=localStorage.getItem(k);if(s)o[k]=s}const u=new TextEncoder().encode(JSON.stringify(o));return self.CompressionStream?'KLBZ'+cvB(await cvBoru(u,new CompressionStream('gzip'))):'KLBD'+cvB(u)}
+async function cvOku(k){const m=/^KLB([ZD])([\w+/]+=*)$/.exec(String(k).replace(/\s+/g,''));if(!m)throw Error('Bu bir kariyer kodu değil. Eski oyunda "Kariyerimi kopyala" deyip tekrar dene.');if(m[1]==='Z'&&!self.DecompressionStream)throw Error('Bu tarayıcı kodu açamıyor.');
+ let o,e;try{let u=cvU(m[2]);if(m[1]==='Z')u=await cvBoru(u,new DecompressionStream('gzip'));o=JSON.parse(new TextDecoder().decode(u));e=JSON.parse(o[CVK[0]]);if(CVK.some(q=>o[q]&&(typeof o[q]!=='string'||/<|\\u003c/i.test(o[q])))||!Array.isArray(e.lig)||!e.oy||!e.tk[e.kulup]||!(e.sezon>2000)||!(e.hafta>=0))throw 0;if(o[CVK[2]]&&!JSON.parse(o[CVK[2]]).u)throw 0}catch(x){throw Error('Kod eksik ya da bozuk. Kopyalamayı baştan yap.')}return{o,e}}
+function cvKoy(){const g=CV.gel,y=CVK.map(k=>localStorage.getItem(k)),yaz=f=>CVK.forEach((k,i)=>{const s=f(k,i);if(s)localStorage.setItem(k,s);else localStorage.removeItem(k)});CV.gel=null;kapat();
+ try{yaz(()=>null);yaz((k,i)=>g.o[k]||(i===2?y[2]:null));E.devam();bildir('Kariyerin geldi, kaldığın yerden devam.')}catch(x){console.warn(x);G=null;M=null;yaz(()=>null);yaz((k,i)=>y[i]);ciz();bildir('Kariyer açılamadı. Buradaki kaydın duruyor.')}}
+async function cvGel(k){try{const g=CV.gel=await cvOku(k),b=yerel();if(!b)return cvKoy();ac(`<h2>Bu kariyer gelsin mi?</h2><p><b>Gelen:</b> ${cvAd(g.e)}</p><p><b>Buradaki:</b> ${cvAd(b)}</p><p class="orta">Gelen kariyer buradakinin yerine geçer, buradaki silinir.</p><div class="sira"><button class="dg ana" data-a="cvkoy">Evet, getir</button><button class="dg" data-a="kapat">Vazgeç</button></div>`)}catch(x){bildir(x.message)}}
+
+/* ---- pencereler ---- */
+const cvKop=()=>'<button class="dg ana" id="cv-k" data-a="cvkop" disabled>Hazırlanıyor…</button>';
+function cvHaz(){CV.kod='';cvPaket().then(k=>{CV.kod=k;const b=$('#cv-k');if(b){b.disabled=false;b.textContent='Kariyerimi kopyala'}},x=>{console.warn(x);const b=$('#cv-k');if(b)b.textContent='Kopyalanamadı'})}
+function kurAc(){if(G&&!G.dst)kaydet();const e=yerel(),A=iosMu?[...(e?[`Kariyerini kopyala: ${cvAd(e)}.<div>${cvKop()}</div>`]:[]),'Safari\'de Paylaş düğmesine bas (içinden yukarı ok çıkan kare).','Listeden "Ana Ekrana Ekle"yi seç, sonra "Ekle" de.',`Ana ekrandaki Kulübe simgesini internet varken aç.${e?' "Kariyerimi taşı" deyip yapıştır.':''}`]:['Aşağıdaki düğmeye bas. Düğme yoksa tarayıcının menüsünden "Ana ekrana ekle"yi ya da "Yükle"yi seç.<div><button class="dg ana" id="cv-kur" data-a="cvkur">Cihaza kur</button></div>','Kulübe simgesini internet varken bir kere aç. Kariyerin kendiliğinden gelir.'];
+ ac(`<h2>İnternetsiz oyna</h2><p id="cv-d"></p><ol class="adm">${A.map(x=>`<li>${x}</li>`).join('')}</ol><p class="sol">${iosMu&&e?'Sonra hep simgeden oyna. Kariyerin orada ilerler, Safari\'deki olduğu yerde kalır.':'Sonra uçak modunda bile simgeden açılır.'}</p>`);cvYaz();if(iosMu&&e)cvHaz()}
+function tasiAc(){if(G&&!G.dst)kaydet();const e=yerel(),k=e?`<h3>Buradan götür</h3><p>${cvAd(e)}. Kopyala, öbür cihazda ya da simgeli oyunda yapıştır.</p>${cvKop()}`:'',y=`<h3>Buraya getir</h3><p>${kurulu()&&iosMu?'Safari\'deki oyunda "Kariyerimi kopyala" dedikten sonra buraya yapıştır.':'Öbür oyunda "Kariyerimi kopyala" dedikten sonra buraya yapıştır.'}</p><button class="dg ${e?'':'ana'}" data-a="cvyap">Yapıştır</button><details class="ip" style="margin-top:10px"><summary>Düğme çalışmıyor mu?</summary><p class="sol">Kutuya basılı tutup "Yapıştır" de, sonra "Getir"e bas.</p><textarea id="cv-y" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Kariyer kodu" style="width:100%"></textarea><button class="dg" style="margin-top:8px" data-a="cvget">Getir</button></details>`;
+ ac(`<h2>Kariyerimi taşı</h2>${kurulu()?y+k:k+y}<p class="sol kucuk" style="margin-top:14px">Arkadaşlarla kurduğun takım da birlikte gelir.</p>`);if(e)cvHaz()}
+/* açılış ekranı ve Kulüp sayfasındaki düğmeler */
+const cvAcC=()=>!CVR?'':kurulu()?'<button class="dg ik" data-a="cvtasi">Kariyerimi taşı<small>Safari\'deki ya da başka cihazdaki kariyerini getir</small></button>'.replace('Safari\'deki ya da başka',iosMu?'Safari\'deki ya da başka':'Başka'):'<button class="dg ik" data-a="cvac">İnternetsiz oyna<small>Ana ekrana ekle, uygulama gibi açılsın</small></button>';
+const cvKayC=()=>!CVR?'':`${kurulu()?'':'<button class="dg" data-a="cvac">İnternetsiz oyna</button>'}<button class="dg" data-a="cvtasi">Kariyerimi taşı</button>`;
+Object.assign(EE,{cvac(){kurAc()},cvtasi(){tasiAc()},cvkoy(){if(CV.gel)cvKoy()},cvget(){cvGel($('#cv-y').value)},
+cvkur(){const s=CV.sor;if(!s)return;CV.sor=null;s.prompt();cvYaz()},
+cvyap(){const n=navigator.clipboard;if(!n||!n.readText)return bildir('Aşağıdaki kutuyu açıp oraya yapıştır.');n.readText().then(cvGel,()=>bildir('Yapıştırma izni çıkmadı. Aşağıdaki kutuyu kullan.'))},
+cvkop(){if(!CV.kod)return;const ok=()=>bildir('Kariyerin kopyalandı.'),y=()=>{const t=document.createElement('textarea');t.value=CV.kod;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);let o=false;try{o=document.execCommand('copy')}catch(e){}t.remove();o?ok():bildir('Kopyalanamadı, tekrar dene.')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CV.kod).then(ok,y);else y()}});
