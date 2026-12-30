@@ -318,3 +318,39 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .ekm{margin:-4px 0 10px}.ekm .suz{margin:6px 0 0}.ekm .alan{color:var(--ink)}
 .ist{list-style:none;margin:4px 0 8px;padding:0;font-size:15px}.ist li{display:flex;gap:8px;padding:3px 0;line-height:1.35}.ist i{font-style:normal;font-weight:700;flex:none;width:16px}
 .ekm>summary::before{content:"+"!important}.ekm[open]>summary::before{content:"-"!important}
+/* yan çevrilmiş telefon: menü solda dar şerit, saha ekran boyuna sığar */
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:999px){
+:root{--yv:100vh;--ab:0px}
+.oyun{display:grid;grid-template:auto 1fr/62px minmax(0,1fr);min-height:100%}
+.oyun .ust{grid-column:2;grid-row:1;position:relative}.oyun nav{grid-column:1;grid-row:1/3;position:static;padding:0;border:0;border-right:1px solid var(--ciz)}.oyun main{grid-column:2;grid-row:2;width:100%;padding:8px 10px 20px}
+.oyun nav>div{position:sticky;top:0;height:var(--yv);flex-direction:column;padding:4px 0;margin:0}
+.oyun nav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:0 2px;font-size:12px;line-height:1.1;border:0;border-left:3px solid transparent}.oyun nav button[aria-current]{border-color:var(--k1);background:var(--yuz)}.oyun nav button .ik{margin:0}.oyun nav i{top:3px;right:4px;margin:0}
+.ustic{padding:4px 12px;gap:10px;min-height:46px}.ust .arma{width:28px;height:32px}.usa{display:flex;align-items:baseline;gap:10px;min-width:0}.ust h1{font-size:20px}.ust p{font-size:13px;margin:0;white-space:nowrap}.ust .dg{min-height:38px;padding:4px 14px;font-size:15px}
+.smg{margin-bottom:8px;padding:3px}.smg button{flex-direction:row;min-height:40px;gap:6px;padding:0 2px}.smg .ik{width:18px;height:18px;flex:none}.smg i{left:auto;right:3px;margin:0}
+.afo button{padding:12px 10px}.afo .arma{width:52px;height:60px;margin-bottom:4px}.afo i.kd{top:42px;width:36px;height:36px;font-size:16px}
+/* taktik: saha solda tam boy, faz düğmeleri yanında, ayarlar sağda kayar */
+.oyun main>.iki{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.oyun main>.iki>.thk:first-child{position:sticky;top:6px;display:flex;align-items:flex-start;gap:8px;padding:8px}
+.oyun main>.iki>.thk~*{min-width:0}.oyun main>.iki>.tgiz+*{grid-column:1/-1}
+.tl .sg,.dar .sg,.gns .sg{flex-wrap:nowrap}.tl .sg button,.dar .sg button,.gns .sg button{font:600 16px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;padding:4px 3px;min-width:0}.thi .iks .dg{padding:4px 6px;font-size:15px;line-height:1.15}.thi .dar .sg{flex-wrap:wrap}.thi .dar .sg button{flex:1 1 40%}
+.oyun main>.iki.thi{grid-template-columns:auto minmax(0,1fr)}
+.thk>.saha{order:1;flex:none;margin:0;width:calc(var(--yv)*.75 - 21px)}.thk>.saha.yari{width:min(300px,42vw);aspect-ratio:1/1}
+.oyun main>.iki>.thk>:not(.saha){order:2;width:84px;flex:none;margin:0}
+.thi>.thk>.sg,.thi>.thk>.cft .sg{flex-direction:column;flex-wrap:nowrap}.thi>.thk>.sg button,.thi>.thk>.cft .sg button{flex:none;width:100%;min-height:44px;padding:4px 2px;font:600 15px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.thi>.thk>.cft{display:block}.thi>.thk>.cft .sg+.sg{margin-top:8px}.thi>.thk>p{font-size:13px;text-align:left!important}
+.thi .tka{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.thi .tka select{grid-column:1/-1}.thi .tka .dg{padding:4px 6px;font-size:15px}
+.thk .yer{width:58px;font-size:11px}.thk .yer span{width:28px;height:28px;margin-bottom:1px;font-size:13px}
+/* maç: skor, saha ve düğmeler tek ekranda; anlatım kendi içinde kayar */
+.canli{height:var(--yv);min-height:0;overflow:hidden}
+.skor{flex:none}.skor>div{padding:4px 8px;font-size:20px;min-height:40px}.skor .kd.uzn{font-size:17px}.skor .orta2{display:flex;align-items:center;justify-content:center;gap:10px;min-width:120px;padding:4px 12px}.skor .orta2 b{font-size:28px}.skor .orta2 span{font-size:14px}
+.canli main{min-height:0;padding:8px 10px!important;max-width:none}.canli main>.iki{height:100%;gap:10px;grid-template-columns:auto minmax(0,1fr)}.canli main>.iki>div{min-height:0;min-width:0}.canli main>.iki>div+div{overflow:auto}
+.canli .cs{width:min(56vw,calc((var(--yv) - 114px - var(--ab))*1.75))}.canli .nk{width:20px;height:20px;margin:-10px;font-size:11px;border-width:1.5px}.canli .anl{max-height:none}
+#ms{flex-wrap:nowrap}#ms button{font:600 15px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;padding:4px 2px;min-width:0}
+.kum{position:static;flex:none;padding:6px 10px calc(6px + var(--ab))}.kumg .dg{flex-direction:row;gap:6px;min-height:44px;padding:2px 6px}.kumg .ik{width:18px;height:18px;flex:none}.kumg i{left:auto;right:3px;margin:0}
+/* pencere ve bildirim */
+#pencere{padding:6px;place-items:center}.kut{width:min(860px,100%);padding:14px 16px}
+#bildirim,#pencere:not([hidden])~#bildirim{top:8px;bottom:auto;padding:8px 14px}
+.acic{padding-top:14px}.acilis h1{font-size:48px}.acilis h2{margin-top:12px}.kls{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:10px 0 16px}.kls button{min-height:100px;padding:8px 6px;font-size:14px}.acb{padding:8px 0}
+}
+@supports(height:100dvh){@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:999px){:root{--yv:100dvh}}}
+@supports(padding:env(safe-area-inset-bottom)){@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:999px){:root{--ab:env(safe-area-inset-bottom)}.oyun nav,.oyun nav>div{padding-bottom:0}.oyun main{padding-bottom:calc(20px + var(--ab))}#pencere{padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + var(--ab)) calc(6px + env(safe-area-inset-left))}#bildirim{bottom:auto}}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:700px){.oyun{grid-template-columns:54px minmax(0,1fr)}.oyun nav button{font-size:11px}.smg .ik{display:none}.kumg .dg{font-size:13px;padding:2px 3px;gap:4px}.thk>.saha{width:calc(var(--yv)*.7 - 20px)}.thk>.saha.yari{width:min(260px,40vw)}.oyun main>.iki>.thk>:not(.saha){width:70px}.thi>.thk>.sg button,.thi>.thk>.cft .sg button{font-size:14px}#ms{padding:2px}#ms button{font-size:13px;letter-spacing:-.2px;padding:4px 0}.thi .iks{grid-template-columns:minmax(0,1fr)}.thi .pn.sec,.thi .pn{padding:10px}.tl{gap:7px 10px}.tl .sg button{font-size:14px;padding:4px 1px}.tlb small{font-size:13px}}
