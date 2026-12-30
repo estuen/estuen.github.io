@@ -18,6 +18,7 @@ jobs:
       - name: Siteden indir
         run: |
           for i in $(seq 1 30); do curl -sfL -o kulube.apk https://estuen.github.io/kulube.apk && curl -sf https://estuen.github.io/.well-known/assetlinks.json && break; sleep 10; done
+          for i in $(seq 1 40); do curl -s "https://estuen.github.io/stil.css?z=$RANDOM" | grep -q 'acilis .tns button' && break; sleep 8; done
           mkdir -p /tmp/d; curl -sI https://estuen.github.io/kulube.apk > /tmp/d/baslik.txt; sha256sum kulube.apk >> /tmp/d/baslik.txt
       - uses: reactivecircus/android-emulator-runner@v2
         with:
