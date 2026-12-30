@@ -395,8 +395,8 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:999px){.yds.alt{display:none}.yds.yan{display:block;margin:0 0 8px}.dgr,.dgy{min-height:42px}}
 /* ================= üç boyutlu maç ================= */
 .cs.uc{background:#10141a;aspect-ratio:4/3}.cs.uc>svg,.cs.uc>.nk,.cs.uc>.tp{display:none}.ucv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
-.ucd{position:absolute;top:6px;right:6px;z-index:6;display:flex;flex-direction:column;gap:5px}.ucd button,.ucge{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:rgba(12,14,16,.5);color:#fff;font:700 15px/1 "Barlow Condensed","Arial Narrow",sans-serif}.cs .ucd .ik{position:static;top:auto;left:auto;width:19px;height:19px}
-.cs:not(.uc) .ucd{flex-direction:row}.ucge{display:none;position:absolute;right:6px;bottom:38px;z-index:6;width:auto;padding:0 14px;background:rgba(12,14,16,.72)}.hko .ucge{display:block}
+.ucd{position:absolute;top:6px;right:6px;z-index:6;display:flex;flex-direction:column;gap:5px}.ucd button{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:rgba(12,14,16,.5);color:#fff;font:700 15px/1 "Barlow Condensed","Arial Narrow",sans-serif}.cs .ucd .ik{position:static;top:auto;left:auto;width:19px;height:19px}
+.cs:not(.uc) .ucd{flex-direction:row}
 /* yayın tabelası */
 .ucsk{position:absolute;top:8px;left:8px;z-index:6;display:flex;align-items:stretch;height:26px;border-radius:4px;overflow:hidden;background:#f4f5f6;color:#14171b;font:700 16px/26px "Barlow Condensed","Arial Narrow",sans-serif;pointer-events:none;box-shadow:0 1px 5px #0006}.ucsk b{min-width:50px;padding:0 7px;background:#14171b;color:#fff;text-align:center;font-weight:600}.ucsk i{width:5px}.ucsk span{padding:0 7px}.ucsk strong{padding:0 8px;background:#14171b;color:#fff;white-space:nowrap}
 .ucbn{position:absolute;left:8px;bottom:8px;z-index:5;max-width:calc(100% - 60px);padding:5px 10px;border-left:5px solid #fff;border-radius:3px;background:rgba(12,14,16,.82);color:#fff;font-weight:600;font-size:15px;line-height:1.3;pointer-events:none}
@@ -423,3 +423,25 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .lbes{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:4px;padding:10px 6px;border-bottom:1px solid var(--ciz)}.lbes span{display:flex;align-items:center;gap:8px;min-width:0}.lbes span:first-child{justify-content:flex-start}.lbes span:last-child{justify-content:flex-end}.lbes b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbes .arma{flex:none;margin:0}.lbes em{text-align:center;font-style:normal}.lbes.ben{background:var(--yuz);border-radius:8px}
 .lbl summary{cursor:pointer;font-weight:600;min-height:32px}.lbd{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.2;color:var(--sol);min-height:44px}
 @media(max-width:640px){.lbyp{padding:10px 12px;top:62px}.lbyp .bil{margin:6px 0}.lbyp p{margin:6px 2px}}@media(max-height:500px){.lbyp{position:static}}
+/* bekleme ekranı ve sahne şeridi */
+.sim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 16px;background:#10161b;color:#eef1f3;animation:smac .3s ease-out}
+.cs.uc .sim{padding:40px 54px 12px 16px}
+.simu .ucbn,.simu .ucad,.simu .ucsk b,.simu [data-a=uck]{display:none!important}
+.smd{font-size:44px;line-height:.9}
+.smg_{position:relative;flex:0 1 76px;min-height:38px}
+.cs .smg_ svg{position:absolute;width:100%;height:100%}
+.smg_ i{position:absolute;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #10161b}
+.smg_ i.kirmizi{border-radius:1px;width:7px;background:#f0281e}
+.smg_ u{position:absolute;top:0;bottom:0;width:1px;background:#ffffff40}
+.sms div{display:grid;grid-template-columns:52px 1fr 52px;align-items:baseline;font-size:15px;line-height:1.45}
+.sms span{text-align:center;color:#aeb6bd}.sms b:last-child{text-align:right}
+.sms b:first-child{border-left:4px solid var(--r1);padding-left:7px}.sms b:last-child{border-right:4px solid var(--r2);padding-right:7px}
+.sim p{margin:0;font-size:15px;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sht{position:absolute;left:0;top:44px;z-index:7;padding:6px 16px 7px 12px;border-left:6px solid var(--r);border-radius:0 6px 6px 0;background:rgba(12,14,16,.86);color:#fff;pointer-events:none;animation:sht 2.6s ease-out forwards}
+.cs:not(.uc) .sht{top:8px}
+.canli.tam.uc3 .sht{top:calc(44px + var(--ut,0px));left:env(safe-area-inset-left)}
+.canli.tam.uc3 .sim{padding-top:calc(40px + var(--ut,0px));padding-left:calc(20px + env(safe-area-inset-left));padding-right:calc(60px + env(safe-area-inset-right))}
+.sht b{display:block;font:700 21px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.sht span{font-size:14px;line-height:1.2}
+@keyframes smac{from{opacity:0}}
+@keyframes sht{0%{transform:translateX(-100%)}10%,85%{transform:none;opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sim{animation:none}}

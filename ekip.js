@@ -5,7 +5,7 @@ const EKE={yh:s=>[`Takım taktiğe %${Math.abs(s-2)*12} daha ${s<2?'yavaş':'ça
 /* etkisiz ilk cümle yazılmaz */
 const ekpY=(r,s)=>{const l=EKE[r](s).filter(Boolean);return (s===2&&r!=='gz'?[l[1]||'Ortalama bir uzman']:l).join(', ').replace(/^./,c=>c.toLocaleUpperCase('tr'))+'.'};
 const ekpTo=(r,e=0)=>tohum([...G.kulup+r].reduce((a,c)=>a*31+c.charCodeAt(0)|0,G.sezon*911+e*53)),ekpEn=()=>Math.round(kis((G.tk[G.kulup].rep-56)/4.5,2,5));
-function ekpKisi(q,s){const u=ulkesi(G.kulup),[a,b]=u==='Türkiye'||!YAD[u]?[AD,SOY]:YAD[u].map(x=>x.split(',')),z=l=>l[Math.floor(q()*l.length)];return{n:z(a)+' '+z(b),y:G.sezon-34-Math.floor(q()*24),s,m:yuv(EKM[s]*(.85+q()*.3))}}
+function ekpKisi(q,s){const u=ulA(ulkesi(G.kulup)),[a,b]=u==='Türkiye'||!YAD[u]?[AD,SOY]:YAD[u].map(x=>x.split(',')),z=l=>l[Math.floor(q()*l.length)];return{n:z(a)+' '+z(b),y:G.sezon-34-Math.floor(q()*24),s,m:yuv(EKM[s]*(.85+q()*.3))}}
 function ekpKur(){const o=G.ekp={k:G.kulup},b=kis((G.tk[G.kulup].rep-61)/6.5,1,3);for(const r in EKR){const q=ekpTo(r);o[r]=ekpKisi(q,Math.round(kis(b+q()*1.2-.6,1,3)))}return o}
 const ekpL=()=>G.ekp&&G.ekp.k===G.kulup?G.ekp:ekpKur();
 /* yıldız farkı: 0 = eski hesap */

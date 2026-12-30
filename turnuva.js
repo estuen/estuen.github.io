@@ -25,7 +25,7 @@ const altK=k=>ALT_LIG.find(x=>x[0]===k);
 function tkB(k){if(DT[k])return DT[k];if(G&&G.tk[k])return G.tk[k];const a=altK(k);if(ZK[k])return ZK[k];if(a)return{ad:a[1],r1:a[2],r2:a[3],rep:64.5,kap:a[4],stat:a[1]+' Stadyumu',kad:2,alt:1};const v=KTK[k],n=+String(k).slice(1)||0;if(!v)return{ad:k||'?',r1:'#777777',r2:'#ffffff',rep:50,kap:3000,stat:'',alt:1};
  const R=['#c4161c','#0a4ea2','#0f8a43','#111111','#e4b400','#6b1f3a','#1a8aa8'];return{ad:v[0],r1:R[n%7],r2:n%3?'#ffffff':R[(n+3)%7],rep:[0,0,63,56,50,46][v[1]]+(n*7%5)-2,kap:[0,0,12000,7000,3000,2000][v[1]],stat:'İlçe Stadyumu',kad:v[1],alt:1}}
 const gucT=k=>tkB(k).rep;
-const kademe=k=>G.lig.includes(k)?1:G.alt.includes(k)?2:(KTK[k]||[0,2])[1];
+const kademe=k=>{const u=UST[G.ulke];return G.lig.includes(k)?u?2:1:u&&G.dl[u].l.includes(k)?1:G.alt.includes(k)?u?3:2:(KTK[k]||[0,2])[1]};
 function ulkeP(u){const x=G.uk[u]||[0,0,0,0,5],b=G.kp?(G.kp.baz[u]||0)+(G.kp.ulk[u]||0)/x[4]:0;return{u,y:x.slice(0,4),b,t:topla(x.slice(0,4),v=>v)+b}}
 const ulkeSira=()=>Object.keys(G.uk).map(ulkeP).sort((a,b)=>b.t-a.t);
 const katsayi=k=>Math.max((G.ks[k]||0)+((G.kp&&G.kp.kul[k])||0),.2*ulkeP(ulkesi(k)).t);
@@ -38,12 +38,12 @@ function kupaKur(b){ // b: {s:{ülke:[lig sırası]}, kz:{ülke:kupa galibi}, el
  const lpu=new Set(AVR.flatMap(c=>AV0[c].p.flat()).map(ulkesi));for(const u of ULKE0)if(!lpu.has(u[0]))baz[u[0]]=s===2026?u[5]:(G.uk[u[0]][3]||1)*(.85+rnd()*.3);
  const K=G.kp={s,i:0,c:'',bm:null,gd:s===2026?'2026-08-08':kay('2026-07-14'),T,lp:{CL:[],EL:[],ECL:[]},yb:{},yen:{CL:[],EL:[],ECL:[]},kul:{},ulk:{},baz,gec:[],av:[]};
  if(s===2026)for(const c of AVR){T[c].p=AV0[c].p.map(p=>[...p]);T[c].m=AV0[c].m.map(w=>w.map(m=>[m[0],m[1],m[2],null,null]));K.lp[c]=T[c].p.flat().filter(yerli)}
- else{baz[G.ulke]=0;avrupaKatil(b)}
- G.ulke==='Türkiye'?kupaTR(b):kupaUlusal((b&&b.s[G.ulke])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep));olS=0;G.gun=K.gd;return onceki}
-function kupaTR(b){const K=G.kp,T=K.T,s=G.sezon;T.K={k:{},g:{}};const S=(b&&b.s&&b.s['Türkiye'])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep);
+ else{if(avrU(G.ulke))baz[G.ulke]=0;avrupaKatil(b)}
+ trU(G.ulke)?kupaTR(b):kupaUlusal((b&&b.s[G.ulke])||[...G.lig].sort((x,y)=>G.tk[y].rep-G.tk[x].rep));olS=0;G.gun=K.gd;return onceki}
+function kupaTR(b){const K=G.kp,T=K.T,s=G.sezon,tr=G.ulke==='Türkiye',L1=tr?G.lig:G.dl['Türkiye'].l,L2=tr?G.alt:G.lig;T.K={k:{},g:{}};const S=(b&&b.s&&b.s['Türkiye'])||[...L1].sort((x,y)=>G.tk[y].rep-G.tk[x].rep);
  // Türkiye Kupası 3. tur
  if(s===2026){K.sr=[...ZTK0.sira];T.K.k.T3=ZTK0.r3.map(e=>esle(...e));K.bek={T4:[...ZTK0.sira.slice(5,9),...ZTK0.sira.slice(15),...ZTK0.n4],T5:ZTK0.sira.slice(0,5)}}
- else{const L=S.filter(k=>G.lig.includes(k)),y=L.length>15?L.splice(15):G.lig.filter(k=>!L.includes(k)),bir=[...G.alt,...Object.keys(KTK).filter(k=>k[0]==='T'&&/^T\d/.test(k)&&KTK[k][1]===2)],kr=[...bir].sort(()=>rnd()-.5),alt=Object.keys(KTK).filter(k=>KTK[k][1]>2);
+ else{const L=S.filter(k=>L1.includes(k)),y=L.length>15?L.splice(15):L1.filter(k=>!L.includes(k)),kr=[...L2].sort(()=>rnd()-.5),alt=[...Object.keys(KTK),...Object.keys(KULUP)].filter(k=>!L1.includes(k)&&!L2.includes(k));
   K.sr=[...L,...y];K.bek={T4:[...L.slice(5,9),...y,...kr.slice(0,11)],T5:L.slice(0,5)};T.K.k.T3=kuraK([...L.slice(9),...kr.slice(11,20),...alt])}}
 const esle=(a,b)=>({a,b,s:[]});
 /* seribaşı: güçlü yarı ile zayıf yarı eşleşir, ev sahibi kurayla */
@@ -60,19 +60,19 @@ function dagit(sira,kupa,el,ecl,r){const q=kontenjan(r),o=[],v=new Set,ek=(k,x,n
  if(ecl&&yerli(ecl)&&!v.has(ecl)&&sira.indexOf(ecl)>=cl)ek(ecl,['EL','L'],'Konferans Ligi şampiyonu');
  for(let i=0;i<sira.length&&hak.length;i++)if(!v.has(sira[i]))ek(sira[i],hak.shift(),(i+1)+'. sıra');return o}
 function avrupaKatil(b){const K=G.kp,r=ulkeSira().findIndex(x=>x.u===G.ulke)+1,say={},s=b.s||{},kz=b.kz||{};
- for(const c of AVR){say[c]={};for(const k of AV0[c].p.flat()){const u=k[0]==='Y'?YK_VERI[+k.slice(1)][1]:'Türkiye';if(u!==G.ulke)say[c][u]=(say[c][u]||0)+1}K.yb[c]=[]}
- const by={};for(const k of YD())(by[ulkesi(k)]||(by[ulkesi(k)]=[])).push(k);
+ for(const c of AVR){say[c]={};for(const k of AV0[c].p.flat()){const u=/^Y\d/.test(k)?YK_VERI[+k.slice(1)][1]:'Türkiye';if(u!==G.ulke)say[c][u]=(say[c][u]||0)+1}K.yb[c]=[]}
+ const by={};for(const k of YDA())(by[ulkesi(k)]||(by[ulkesi(k)]=[])).push(k);
  for(const u in by){let l=by[u].map(k=>[k,G.tk[k].rep+gauss()*4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(s[u]){const q=s[u].filter(k=>l.includes(k)),n=say.CL[u]||0,w=q.indexOf(kz[u]);if(w>n)q.splice(n,0,...q.splice(w,1));l=q.concat(l.filter(k=>!q.includes(k)))}let i=0;for(const c of AVR)for(let z=say[c][u]||0;z>0&&i<l.length;z--)K.yb[c].push(l[i++])}
  const al=(k,c)=>{if(!k||yerli(k)||K.yb[c].includes(k)||(c==='EL'&&K.yb.CL.includes(k)))return;for(const x of AVR)K.yb[x]=K.yb[x].filter(y=>y!==k);K.yb[c].push(k)};al(b.el,'CL');al(b.ecl,'EL');
- K.av=dagit((s[G.ulke]||[]).filter(k=>G.lig.includes(k)),kz[G.ulke],b.el,b.ecl,r);
+ K.av=!avrU(G.ulke)?[]:dagit((s[G.ulke]||[]).filter(k=>G.lig.includes(k)),kz[G.ulke],b.el,b.ecl,r);
  for(const [k,c,t] of K.av)t==='L'?lpEk(c,k):onEle(c,t,k)}
 const lpEk=(c,k)=>{if(!G.kp.lp[c].includes(k))G.kp.lp[c].push(k)};
 const ONG={CL:{O2:[68,73],O3:[70,76],OP:[72,78]},EL:{O2:[65,70],O3:[67,73],OP:[69,75]},ECL:{O2:[56,66],O3:[62,69],OP:[65,73]}};
-function onEle(c,t,k){const K=G.kp,[a,z]=ONG[c][t],kul=new Set(AVR.flatMap(x=>Object.values(K.T[x].k).flat().flatMap(e=>[e.a,e.b]))),l=YD().filter(y=>!kul.has(y)&&!K.yb.CL.slice(0,24).includes(y));let f=l.filter(y=>G.tk[y].rep>=a-1&&G.tk[y].rep<=z);if(!f.length)f=l.sort((p,q)=>Math.abs(G.tk[p].rep-a)-Math.abs(G.tk[q].rep-a)).slice(0,3);const r=sec(f);(K.T[c].k[t]||(K.T[c].k[t]=[])).push(rnd()<.5?esle(k,r):esle(r,k))}
+function onEle(c,t,k){const K=G.kp,[a,z]=ONG[c][t],kul=new Set(AVR.flatMap(x=>Object.values(K.T[x].k).flat().flatMap(e=>[e.a,e.b]))),l=YDA().filter(y=>!kul.has(y)&&!K.yb.CL.slice(0,24).includes(y));let f=l.filter(y=>G.tk[y].rep>=a-1&&G.tk[y].rep<=z);if(!f.length)f=l.sort((p,q)=>Math.abs(G.tk[p].rep-a)-Math.abs(G.tk[q].rep-a)).slice(0,3);const r=sec(f);(K.T[c].k[t]||(K.T[c].k[t]=[])).push(rnd()<.5?esle(k,r):esle(r,k))}
 /* lig aşaması kurası: gerçek 2026-27 eşleşme şablonuna torba içinde yerleştirme */
 function lpKura(c){const K=G.kp,ele=new Set(K.yen[c]),v=new Set(c==='CL'?[]:AVR.slice(0,AVR.indexOf(c)).flatMap(x=>K.T[x].p.flat())),tr=K.lp[c].filter(k=>!v.has(k)),gec=[...new Set((K.kaz||{})[c]||[])].filter(k=>!v.has(k));
  let l=[...new Set([...tr,...gec,...K.yb[c].filter(k=>!ele.has(k)&&!v.has(k)).sort((a,b)=>G.tk[b].rep-G.tk[a].rep)])].slice(0,36);
- if(l.length<36){const ds=new Set([...l,...ele]);l=l.concat(YD().filter(k=>!ds.has(k)&&!v.has(k)&&(c==='ECL'||!AVR.slice(AVR.indexOf(c)+1).some(x=>K.yb[x].includes(k)&&G.tk[k].rep<68))).sort((a,b)=>G.tk[b].rep-G.tk[a].rep).slice(0,36-l.length))}
+ if(l.length<36){const ds=new Set([...l,...ele]);l=l.concat(YDA().filter(k=>!ds.has(k)&&!v.has(k)&&(c==='ECL'||!AVR.slice(AVR.indexOf(c)+1).some(x=>K.yb[x].includes(k)&&G.tk[k].rep<68))).sort((a,b)=>G.tk[b].rep-G.tk[a].rep).slice(0,36-l.length))}
  const ks=Object.fromEntries(l.map(k=>[k,katsayi(k)])),sm=(G.muze[0]||{})[c];l.sort((a,b)=>(b===sm)-(a===sm)||ks[b]-ks[a]);
  const S=AV0[c].p,nT=S[0].length,P=S.map((_,i)=>l.slice(i*nT,i*nT+nT).sort(()=>rnd()-.5)),yer={};S.forEach((p,i)=>p.forEach((k,j)=>yer[k]=[i,j]));
  const Q=AV0[c].m.flat().map(m=>[yer[m[0]],yer[m[1]]]),mal=()=>{let z=0;const o={};for(const [a,b] of Q){const x=P[a[0]][a[1]],y=P[b[0]][b[1]],ux=U[x],uy=U[y];if(ux===uy)z+=20;for(const q of[x+uy,y+ux])if((o[q]=(o[q]||0)+1)>2)z+=2}return z},U=Object.fromEntries(l.map(k=>[k,ulkesi(k)]));

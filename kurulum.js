@@ -18,15 +18,15 @@ let cvG=0;async function cvGun(o={}){if(!CVR)return 0;if(cvG)return 1;let v;try{
  const r=CV.r||await S.getRegistration().catch(()=>null);if(r)r.update().catch(()=>{});setTimeout(async()=>{if(b)return;try{if(r)await r.unregister()}catch(x){}y()},25000);return 1}
 const cvDur=()=>!('serviceWorker'in navigator)?`Bu tarayıcı oyunu telefona indiremiyor. Linki ${iosMu?'Safari':'Chrome'}'de aç.`:CV.hazir?'Oyun bu cihaza indi, internetsiz açılır.':'Oyun iniyor, internet açık kalsın.';
 function cvYaz(){const d=$('#cv-d');if(d){d.textContent=cvDur();d.className=CV.hazir?'iyi':'orta'}const b=$('#cv-kur');if(b)b.hidden=!CV.sor}
-const cvAd=e=>`${esc(e.tk[e.kulup].ad)}, ${e.sezon}-${String(e.sezon+1).slice(2)}, ${Math.min(e.hafta+1,(e.lig.length-1)*2)}. hafta`;
+const cvAd=e=>`${esc(e.tk[e.kulup].ad)}, ${e.sezon}-${String(e.sezon+1).slice(2)}, ${Math.min(e.hafta+1,e.fik.length)}. hafta`;
 
 /* ---- kod yapma ve açma ---- */
 const cvB=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},cvU=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 const cvBoru=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
-async function cvPaket(){const o={v:1};for(const k of CVK){const s=localStorage.getItem(k);if(s)o[k]=s}const u=new TextEncoder().encode(JSON.stringify(o));return self.CompressionStream?'KLBZ'+cvB(await cvBoru(u,new CompressionStream('gzip'))):'KLBD'+cvB(u)}
+async function cvPaket(){kayYaz();const o={v:1};for(const k of CVK){const s=localStorage.getItem(k);if(s)o[k]=s}const u=new TextEncoder().encode(JSON.stringify(o));return self.CompressionStream?'KLBZ'+cvB(await cvBoru(u,new CompressionStream('gzip'))):'KLBD'+cvB(u)}
 async function cvOku(k){const m=/^KLB([ZD])([\w+/]+=*)$/.exec(String(k).replace(/\s+/g,''));if(!m)throw Error('Bu bir kariyer kodu değil. Eski oyunda "Kariyerimi kopyala" deyip tekrar dene.');if(m[1]==='Z'&&!self.DecompressionStream)throw Error('Bu tarayıcı kodu açamıyor.');
  let o,e;try{let u=cvU(m[2]);if(m[1]==='Z')u=await cvBoru(u,new DecompressionStream('gzip'));o=JSON.parse(new TextDecoder().decode(u));e=JSON.parse(o[CVK[0]]);if(CVK.some(q=>o[q]&&(typeof o[q]!=='string'||/<|\\u003c/i.test(o[q])))||!Array.isArray(e.lig)||!e.oy||!e.tk[e.kulup]||!(e.sezon>2000)||!(e.hafta>=0))throw 0;if(o[CVK[2]]&&!JSON.parse(o[CVK[2]]).u)throw 0}catch(x){throw Error('Kod eksik ya da bozuk. Kopyalamayı baştan yap.')}return{o,e}}
-function cvKoy(){const g=CV.gel,y=CVK.map(k=>localStorage.getItem(k)),yaz=f=>CVK.forEach((k,i)=>{const s=f(k,i);if(s)localStorage.setItem(k,s);else localStorage.removeItem(k)});CV.gel=null;kapat();
+function cvKoy(){kayYaz();const g=CV.gel,y=CVK.map(k=>localStorage.getItem(k)),yaz=f=>CVK.forEach((k,i)=>{const s=f(k,i);if(s)localStorage.setItem(k,s);else localStorage.removeItem(k)});CV.gel=null;kapat();
  try{yaz(()=>null);yaz((k,i)=>g.o[k]||(i===2?y[2]:null));E.devam();bildir('Kariyerin geldi, kaldığın yerden devam.')}catch(x){console.warn(x);G=null;M=null;yaz(()=>null);yaz((k,i)=>y[i]);ciz();bildir('Kariyer açılamadı. Buradaki kaydın duruyor.')}}
 async function cvGel(k){try{const g=CV.gel=await cvOku(k),b=yerel();if(!b)return cvKoy();ac(`<h2>Bu kariyer gelsin mi?</h2><p><b>Gelen:</b> ${cvAd(g.e)}</p><p><b>Buradaki:</b> ${cvAd(b)}</p><p class="orta">Gelen kariyer buradakinin yerine geçer, buradaki silinir.</p><div class="sira"><button class="dg ana" data-a="cvkoy">Evet, getir</button><button class="dg" data-a="kapat">Vazgeç</button></div>`)}catch(x){bildir(x.message)}}
 
