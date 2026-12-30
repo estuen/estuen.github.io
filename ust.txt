@@ -1,0 +1,6 @@
+    topResumedActivity=ActivityRecord{d0054e8 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t8}
+    topResumedActivity=ActivityRecord{d0054e8 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t8}
+    topResumedActivity=ActivityRecord{d0054e8 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t8}
+    topResumedActivity=ActivityRecord{d0054e8 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t8}
+    topResumedActivity=ActivityRecord{f1b2c99 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t9}
+    topResumedActivity=ActivityRecord{f1b2c99 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t9}
