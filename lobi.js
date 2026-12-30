@@ -42,7 +42,7 @@ function lbGel(m){if(!LB)return;m=dsBak(m,-4);const u=m.u,s=lbNow();if(typeof u!
   if(ds.length){LB.dg=1;lbSenk(ds)}return}
  if(m.t==='k'&&LB.yon){for(const k of m.s||[])if(LB.D[k]!==undefined)LB.kr.add(k);return}
  if(m.t==='c'&&LB.yon&&!LB.uyku&&typeof m.i==='string'){if(LB.dur>s)return;const a=u+m.i;let c=LB.yc&&LB.yc[a];if(c===undefined){c=lbIs(u,m.y,m.v)||'';LB.yc=LB.yc||{};LB.yc[a]=c;const k=Object.keys(LB.yc);if(k.length>500)for(const q of k.slice(0,250))delete LB.yc[q]}LB.ag.yolla({t:'r',u:LB.u,h:u,i:m.i,m:c});return}
- if(m.t==='r'&&m.h===LB.u){const i=LB.bk.findIndex(b=>b.i===m.i);if(i>=0){LB.bk.splice(i,1);if(m.m)bildir(m.m);LB.dg=1}}}
+ if(m.t==='r'&&m.h===LB.u){const i=LB.bk.findIndex(b=>b.i===m.i);if(i>=0){LB.bk.splice(i,1);if(m.m===LBE)lbEski();else if(m.m)bildir(m.m);LB.dg=1}}}
 /* gelen bölüm biçimce doğru mu */
 function lbUy(k,v){const say=x=>Number.isInteger(x),A=Array.isArray(v);if('oprtm'.includes(k)?!A:!v||typeof v!=='object'||A)return 0;
  if(k==='a')return v.b>=50&&v.b<=5000&&say(v.n)&&v.n>=14&&v.n<=20&&v.s>=5&&v.h>=300&&['L','E'].includes(v.f);
@@ -79,8 +79,13 @@ const lbTurAd=n=>n===4?'Çeyrek final':n===2?'Yarı final':'Final';
 function lbFik(){const d=LB.D,n=d.o.length,S=d.q.S,q=[...S],o=[];if(d.a.f==='L'){if(n%2)q.push(-1);const N=q.length,dv=n===2?3:n<=4?2:1;let w=0;for(let z=0;z<dv;z++)for(let i=0;i<N-1;i++){const m=[];for(let j=0;j<N/2;j++){const a=q[j],b=q[N-1-j];if(a>=0&&b>=0)m.push((z+(j?0:i))%2?[b,a]:[a,b])}o.push({ad:n===2?`${w+1}. maç`:`${w+1}. hafta`,m});w++;q.splice(1,0,q.pop())}d.q={S,tur:o}}
  else{const B=n>4?8:n>2?4:2,by=B-n,y=[];for(let i=0;i<B/2;i++)y.push([q.shift(),null]);for(let i=by;i<B/2;i++)y[i][1]=q.shift();if(B===8&&by===2)[y[1],y[2]]=[y[2],y[1]];d.q={S,y,tur:[lbTurE(y)]}}}
 const lbTurE=y=>({ad:lbTurAd(y.length),m:y.filter(x=>x[1]!==null),bay:y.filter(x=>x[1]===null).map(x=>x[0])});
+const LBE='Oyun sürümünüz farklı. Eski olan kendini yeniliyor, bekleyin.';
+/* odaya sürüm yüzünden giremeyen: eskiyse kendini yeniler, yeniyse karşının yenilenmesini bekleyip tekrar dener */
+function lbEski(){const l=LB;cvGun({don:{y:'kat',kod:l.kod,f:l.k},izin:()=>LB===l&&lbBen()<0}).then(r=>{if(r===1||LB!==l)return;bildir('Odayı kuranın oyunu eski, yenilenmesi bekleniyor. Olmazsa uygulamayı kapatıp açsın.');setTimeout(()=>{if(LB===l)l.gi=0},7000)})}
+/* güncelleme yenilemesinden sonra kaldığı odaya döner */
+function lbGeri(){let o=null;try{o=JSON.parse(sessionStorage.getItem('kulube.don'));sessionStorage.removeItem('kulube.don')}catch(e){}if(!o||G)return 0;dsGir();ciz();if(o.y==='don'&&lbOku())E.lbdon();else if(o.y==='kat'&&lbKulV(o.f)&&G.dst.ad){UI.lbf=o.f;lbGir(o.kod,0)}return 1}
 function lbIs(u,y,v){const d=LB.D,F=d.f,i=lbI(u),s=lbNow();
- if(y==='gir'){const a=dsTem(v&&v.a),k=v&&v.k;if(!a||!lbKulV(k))return'Bilgilerin eksik.';if(v.vs!==lbSur())return'Oyun sürümünüz farklı. İkiniz de sayfayı yenileyip tekrar girin.';if(i>=0){if(d.o[i].g){delete d.o[i].g;lbYaz('o')}return''}if(F.f!=='bek')return'Oyun başlamış. İzleyici olarak girdin.';if(d.o.length>=8)return'Oda dolu.';if(d.o.some(x=>x.k===k))return'Bu formayı başkası aldı, başka bir forma seç.';d.o.push({u,a:d.o.some(x=>x.a===a)?a.slice(0,15)+' '+(d.o.length+1):a,k});lbYaz('o');return''}
+ if(y==='gir'){const a=dsTem(v&&v.a),k=v&&v.k;if(!a||!lbKulV(k))return'Bilgilerin eksik.';if(v.vs!==lbSur()){if(u!==LB.u&&F.f==='bek')cvGun({don:{y:'don',kod:LB.kod,f:LB.k},izin:()=>LB&&lbF()==='bek'});return LBE}if(i>=0){if(d.o[i].g){delete d.o[i].g;lbYaz('o')}return''}if(F.f!=='bek')return'Oyun başlamış. İzleyici olarak girdin.';if(d.o.length>=8)return'Oda dolu.';if(d.o.some(x=>x.k===k))return'Bu formayı başkası aldı, başka bir forma seç.';d.o.push({u,a:d.o.some(x=>x.a===a)?a.slice(0,15)+' '+(d.o.length+1):a,k});lbYaz('o');return''}
  if(i<0)return'';
  if(y==='ayr'){if(F.f==='bek')d.o.splice(i,1);else d.o[i].g=1;lbYaz('o');return''}
  if(y==='sec'){if(F.f!=='dr'||lbSira(d.p.length)!==i)return'Sıra sende değil.';const p=G.oy[v],n=lbNeden(i,p);if(n)return n;lbAl(i,p.i);return''}

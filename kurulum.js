@@ -8,8 +8,14 @@ if(CVR&&'serviceWorker'in navigator){const S=navigator.serviceWorker,eski=!!S.co
  S.register('sw.js').then(r=>{CV.r=r},e=>console.warn('İnternetsiz kayıt olmadı',e));S.ready.then(()=>{CV.hazir=1;cvYaz()});
  S.addEventListener('controllerchange',()=>{CV.hazir=1;cvYaz();if(!eski||CV.yeni)return;CV.yeni=1;if(performance.now()<20000&&!G&&!UI.ykar&&$('#pencere').hidden&&document.activeElement.tagName!=='INPUT')location.reload();else bildir('Yeni sürüm indi, bir dahaki açılışta gelecek.')});
  /* ana ekrandaki oyun kapanmadan bekletilir: uzun aradan dönünce yenisine bak */
- document.addEventListener('visibilitychange',()=>{if(document.hidden){CV.git=Date.now();return}if(Date.now()-CV.git<6e5)return;if(CV.yeni&&!M&&$('#pencere').hidden){if(G)kaydet();return location.reload()}if(CV.r)CV.r.update().catch(()=>{})});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){CV.git=Date.now();return}if(Date.now()-CV.git<6e4)return;if(CV.yeni&&!M&&$('#pencere').hidden){if(G)kaydet();return location.reload()}if(CV.r)CV.r.update().catch(()=>{})});
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();CV.sor=e;cvYaz()});if(kurulu()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+/* yeni sürüm varsa beklemeden indir ve oyunu yenile. o.izin: yenilemeden hemen önce sorulur, o.don: açılınca dönülecek oda. 1 yenileniyor, 0 güncel, -1 bakılamadı */
+let cvG=0;async function cvGun(o={}){if(!CVR)return 0;if(cvG)return 1;let v;try{const r=await fetch('sw.js',{cache:'no-store'});v=(/const V='(\w+)'/.exec(await r.text())||[])[1]}catch(e){return -1}
+ if(!v)return -1;if(v===CVS)return 0;let e=null;try{e=JSON.parse(sessionStorage.getItem('kulube.gun'))}catch(x){}if(e&&e.v===v&&Date.now()-e.z<3e5||o.izin&&!o.izin())return -1;cvG=1;
+ try{sessionStorage.setItem('kulube.gun',JSON.stringify({v,z:Date.now()}));if(o.don)sessionStorage.setItem('kulube.don',JSON.stringify(o.don))}catch(x){}ac('<h2>Oyun güncelleniyor</h2><p>Yeni sürüm iniyor, birkaç saniye sürer. Kaydın yerinde.</p>');
+ let b=0;const y=()=>{if(b)return;b=1;if(G&&!(M&&M.lb))kaydet();location.reload()},S=navigator.serviceWorker;if(!S||!S.controller||CV.yeni){y();return 1}S.addEventListener('controllerchange',y);
+ const r=CV.r||await S.getRegistration().catch(()=>null);if(r)r.update().catch(()=>{});setTimeout(async()=>{if(b)return;try{if(r)await r.unregister()}catch(x){}y()},25000);return 1}
 const cvDur=()=>!('serviceWorker'in navigator)?`Bu tarayıcı oyunu telefona indiremiyor. Linki ${iosMu?'Safari':'Chrome'}'de aç.`:CV.hazir?'Oyun bu cihaza indi, internetsiz açılır.':'Oyun iniyor, internet açık kalsın.';
 function cvYaz(){const d=$('#cv-d');if(d){d.textContent=cvDur();d.className=CV.hazir?'iyi':'orta'}const b=$('#cv-kur');if(b)b.hidden=!CV.sor}
 const cvAd=e=>`${esc(e.tk[e.kulup].ad)}, ${e.sezon}-${String(e.sezon+1).slice(2)}, ${Math.min(e.hafta+1,(e.lig.length-1)*2)}. hafta`;
@@ -34,7 +40,7 @@ function tasiAc(){if(G&&!G.dst)kaydet();const e=yerel(),k=e?`<h3>Buradan götür
 /* açılış ekranı ve Kulüp sayfasındaki düğmeler */
 const cvAcC=()=>!CVR?'':kurulu()?'<button class="dg ik" data-a="cvtasi">Kariyerimi taşı<small>Safari\'deki ya da başka cihazdaki kariyerini getir</small></button>'.replace('Safari\'deki ya da başka',iosMu?'Safari\'deki ya da başka':'Başka'):'<button class="dg ik" data-a="cvac">İnternetsiz oyna<small>Ana ekrana ekle, uygulama gibi açılsın</small></button>';
 const cvKayC=()=>!CVR?'':`${kurulu()?'':'<button class="dg" data-a="cvac">İnternetsiz oyna</button>'}<button class="dg" data-a="cvtasi">Kariyerimi taşı</button>`;
-Object.assign(EE,{cvac(){kurAc()},cvtasi(){tasiAc()},cvkoy(){if(CV.gel)cvKoy()},cvget(){cvGel($('#cv-y').value)},
+Object.assign(EE,{cvgun(){bildir('Bakılıyor…');cvGun({ses:1}).then(r=>{if(r===0)bildir('Oyun güncel.');else if(r<0)bildir('Şu an bakılamadı, biraz sonra tekrar dene.')})},cvac(){kurAc()},cvtasi(){tasiAc()},cvkoy(){if(CV.gel)cvKoy()},cvget(){cvGel($('#cv-y').value)},
 cvkur(){const s=CV.sor;if(!s)return;CV.sor=null;s.prompt();cvYaz()},
 cvyap(){const n=navigator.clipboard;if(!n||!n.readText)return bildir('Aşağıdaki kutuyu açıp oraya yapıştır.');n.readText().then(cvGel,()=>bildir('Yapıştırma izni çıkmadı. Aşağıdaki kutuyu kullan.'))},
 cvkop(){if(!CV.kod)return;const ok=()=>bildir('Kariyerin kopyalandı.'),y=()=>{const t=document.createElement('textarea');t.value=CV.kod;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);let o=false;try{o=document.execCommand('copy')}catch(e){}t.remove();o?ok():bildir('Kopyalanamadı, tekrar dene.')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CV.kod).then(ok,y);else y()}});
