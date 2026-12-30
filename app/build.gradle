@@ -1,0 +1,11 @@
+plugins{id 'com.android.application'}
+android{
+ namespace 'io.github.estuen.kulube'
+ compileSdk 35
+ defaultConfig{applicationId 'io.github.estuen.kulube';minSdk 24;targetSdk 35;versionCode 1;versionName '1.0'}
+ buildTypes{release{minifyEnabled true;shrinkResources false;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')}}
+ dependenciesInfo{includeInApk false;includeInBundle false}
+ compileOptions{sourceCompatibility JavaVersion.VERSION_1_8;targetCompatibility JavaVersion.VERSION_1_8}
+ lint{checkReleaseBuilds false}
+}
+dependencies{implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'}

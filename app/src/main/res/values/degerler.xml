@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="ana">#a90432</color>
+  <string name="asset_statements">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://estuen.github.io\"}}]</string>
+  <style name="Kulube" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@drawable/acilis</item><item name="android:statusBarColor">@color/ana</item><item name="android:navigationBarColor">@color/ana</item></style>
+</resources>
