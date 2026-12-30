@@ -63,8 +63,8 @@ const hkBit=()=>{clearTimeout(HKA.t);HKA.h=null;const c=$('#cs');if(c){c.classLi
 /* bitince ne yapılacaksa hemen yap */
 const hkGec=()=>{const d=HKA.h&&HKA.d;hkBit();if(d)d()};
 /* hangi olay canlandırılsın: hız 1'de bütün önemli şutlar, 2'de goller ve büyük fırsatlar, 3'te yalnız goller */
-const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||hiz===1||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
-function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();HKA.h=h;HKA.d=son;c.classList.add('hko');c.style.setProperty('--hs',ms*.8+'ms');$('#gl').hidden=true;
+const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||hiz===1&&(!ucVar()||o.x>=.07)||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
+function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();if(ucVar())return ucOyna(h,ms,son);HKA.h=h;HKA.d=son;c.classList.add('hko');c.style.setProperty('--hs',ms*.8+'ms');$('#gl').hidden=true;
  const R=ikiRenk()[h.i],X=(x,y)=>[h.i?97-y*.94:3+y*.94,h.i?100-x:x];c.insertAdjacentHTML('beforeend',`<svg class="hkz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg><div class="hky" role="status" style="--r:${R[0]}"></div>`);const yol=[],pl=c.querySelector('.hkz polyline'),yz=c.querySelector('.hky');let j=0;
  const adim=()=>{if(HKA.h!==h||!M||!document.body.contains(c))return;if(j>=h.a.length){HKA.t=setTimeout(hkGec,ms*.5);return}const [t,yer,x,y,yazi]=h.a[j],[L,T]=X(x,y),nx=h.a[j+1];
   M.s.forEach((s,q)=>s.xi.forEach(o=>{const e=document.getElementById('n'+q+'-'+o.i);if(!e)return;const at=q===h.i,b=at?y:100-y;let p=bolYerG(s,o,at?'h':'s',b);const ben_=(t?1-h.i:h.i)===q&&o.i===yer,sn=nx&&(nx[0]?1-h.i:h.i)===q&&o.i===nx[1];if(o.s!=='GK'||ben_){if(ben_)p=at?[x,y]:[100-x,100-y];else if(sn){const k=at?[nx[2],nx[3]]:[100-nx[2],100-nx[3]];p=[p[0]+(k[0]-p[0])*.7,p[1]+(k[1]-p[1])*.7]}else if(!at){const k=[100-x,100-y],u=hkUz(p,k);if(u<16){const g=.3;p=[p[0]+(k[0]-p[0])*g,p[1]+(k[1]-p[1])*g]}}}

@@ -393,3 +393,14 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .okt .klb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.okt .klb .arma.mini{width:14px;height:16px;margin-right:5px;vertical-align:-3px}.oka>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hzf button{font-size:15px}.hos{text-align:center}.hos .frma{width:110px;height:104px;margin:6px auto 10px}.hos p{margin:6px 0 12px}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:999px){.yds.alt{display:none}.yds.yan{display:block;margin:0 0 8px}.dgr,.dgy{min-height:42px}}
+/* ================= üç boyutlu maç ================= */
+.cs.uc{background:#10141a;aspect-ratio:4/3}.cs.uc>svg,.cs.uc>.nk,.cs.uc>.tp{display:none}.ucv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.ucd{position:absolute;top:6px;right:6px;z-index:6;display:flex;gap:5px}.ucd button{min-height:36px;padding:0 10px;border-radius:7px;background:rgba(12,14,16,.62);color:#fff;font:600 14px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.ucge{display:none}.hko .ucge{display:block}.ucad{position:absolute;left:0;top:0;z-index:3;padding:1px 6px 2px;border-radius:4px;font:600 13px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;pointer-events:none}
+.ucs{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;background:#0c0e10;opacity:0;pointer-events:none}.ucs.ac{animation:ucs .38s ease-out}@keyframes ucs{0%{opacity:1}30%{opacity:1}100%{opacity:0}}
+.cs.uc .gl{z-index:5;pointer-events:none}
+@media(min-width:641px){.cs.uc{aspect-ratio:16/9}}
+@supports not (aspect-ratio:1/1){.cs.uc::before{padding-top:75%}}
+/* büyük görünüm: skor ve düğmeler kalır, anlatım gizlenir */
+.canli.tam{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--bg);height:auto;overflow:hidden}.canli.tam main{padding:0!important;min-height:0;position:relative}.canli.tam main>.iki{display:block;height:100%}.canli.tam main>.iki>div:first-child{position:absolute;top:0;right:0;bottom:0;left:0}.canli.tam .cs{width:100%;height:100%;aspect-ratio:auto;border-radius:0}.canli.tam .cs::before{display:none}
+.canli.tam main>.iki>div+div{position:absolute;left:8px;right:8px;top:48px;z-index:7;overflow:visible;pointer-events:none}.canli.tam #cvm{pointer-events:auto;max-width:420px}.canli.tam #ms,.canli.tam #mi{display:none}.canli.tam .cs:not(.uc){aspect-ratio:105/60;height:auto;top:50%;transform:translateY(-50%)}
