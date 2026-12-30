@@ -402,6 +402,7 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .ucbn{position:absolute;left:8px;bottom:8px;z-index:5;max-width:calc(100% - 60px);padding:5px 10px;border-left:5px solid #fff;border-radius:3px;background:rgba(12,14,16,.82);color:#fff;font-weight:600;font-size:15px;line-height:1.3;pointer-events:none}
 .canli.uc3 .skor{display:none}.canli.uc3 main{padding-top:calc(8px + var(--ut,0px))!important}.canli.tam.uc3 main{padding-top:0!important}.canli.tam.uc3 .ucsk{top:calc(8px + var(--ut,0px))}.canli.tam.uc3 .ucd{top:calc(6px + var(--ut,0px))}
 @supports(padding:env(safe-area-inset-left)){.canli.tam.uc3 .ucsk,.canli.tam.uc3 .ucbn{left:calc(8px + env(safe-area-inset-left))}.canli.tam.uc3 .ucd{right:calc(6px + env(safe-area-inset-right))}}
+.uckt{position:absolute;z-index:3;transform:translate(-50%,-100%);border-radius:2px;box-shadow:0 0 0 1px #0003;pointer-events:none}
 .ucad{position:absolute;left:0;top:0;z-index:3;padding:1px 6px 2px;border-radius:4px;font:600 13px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;pointer-events:none}
 .ucs{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;background:#0c0e10;opacity:0;pointer-events:none}.ucs.ac{animation:ucs .38s ease-out}@keyframes ucs{0%{opacity:1}30%{opacity:1}100%{opacity:0}}
 .cs.uc .gl{z-index:5;pointer-events:none}
@@ -410,3 +411,4 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 /* büyük görünüm: skor ve düğmeler kalır, anlatım gizlenir */
 .canli.tam{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--bg);height:auto;overflow:hidden}.canli.tam main{padding:0!important;min-height:0;position:relative}.canli.tam main>.iki{display:block;height:100%}.canli.tam main>.iki>div:first-child{position:absolute;top:0;right:0;bottom:0;left:0}.canli.tam .cs{width:100%;height:100%;aspect-ratio:auto;border-radius:0}.canli.tam .cs::before{display:none}
 .canli.tam main>.iki>div+div{position:absolute;left:8px;right:52px;top:calc(42px + var(--ut,0px));z-index:7;overflow:visible;pointer-events:none}.canli.tam #cvm{pointer-events:auto;max-width:420px}.canli.tam #ms,.canli.tam #mi{display:none}.canli.tam .cs:not(.uc){aspect-ratio:105/60;height:auto;top:50%;transform:translateY(-50%)}
+.cs.uc .hky:empty{display:none}
