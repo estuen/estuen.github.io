@@ -65,7 +65,7 @@ const hkBit=()=>{clearTimeout(HKA.t);HKA.h=null;const c=$('#cs');if(c){c.classLi
 /* bitince ne yapılacaksa hemen yap */
 const hkGec=()=>{const d=HKA.h&&HKA.d;hkBit();if(d)d()};
 /* hangi olay canlandırılsın: hız 1'de bütün önemli şutlar, 2'de goller ve büyük fırsatlar, 3'te yalnız goller */
-const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||hiz===1&&(!ucVar()||o.x>=.07)||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
+const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||hiz===1&&(!ucVar()&&!M.lb||o.x>=.07)||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
 function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();if(ucVar())return ucOyna(h,ms,son);HKA.h=h;HKA.d=son;c.classList.add('hko');c.style.setProperty('--hs',ms*.8+'ms');$('#gl').hidden=true;
  const R=ikiRenk()[h.i],X=(x,y)=>[h.i?97-y*.94:3+y*.94,h.i?100-x:x];c.insertAdjacentHTML('beforeend',`<svg class="hkz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg><div class="hky" role="status" style="--r:${R[0]}"></div>`);const yol=[],pl=c.querySelector('.hkz polyline'),yz=c.querySelector('.hky');let j=0;
  const adim=()=>{if(HKA.h!==h||!M||!document.body.contains(c))return;if(j>=h.a.length){HKA.t=setTimeout(hkGec,ms*.5);return}const [t,yer,x,y,yazi]=h.a[j],[L,T]=X(x,y),nx=h.a[j+1];
@@ -74,7 +74,7 @@ function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();if(ucV
   $('#tp').style.left=kis(L,1,99)+'%';$('#tp').style.top=kis(T,3,97)+'%';yol.push(L.toFixed(1)+','+T.toFixed(1));pl.setAttribute('points',yol.join(' '));yz.textContent=yazi;j++;HKA.t=setTimeout(adim,ms)};adim()}
 const bolYerG=(s,o,f,b)=>s.B&&bolYer(s,o.i,f,b)||(f==='s'&&o.sxy)||o.xy||[D[s.d][o.i][1],D[s.d][o.i][2]];
 /* anlatım satırı */
-const hkSat=(o,n)=>{const h=o.h;if(!h)return'';const y=o.tip==='gol'&&h.a.length>3?hkYaz(h):'';return `${y?`<small>${esc(y)}.</small>`:''}${h.n?`<small class="hkd">${esc(h.n)}</small>`:''}`},hkDug=(o,n)=>o.h?`<button class="hkb" data-a="hkac:${n}" aria-label="${o.dk}. dakikadaki pozisyonu sahada izle">İzle</button>`:'';
+const hkSat=(o,n)=>{const h=o.h;if(!h)return'';const y=o.tip==='gol'&&h.a.length>3?hkYaz(h):'';return `${y?`<small>${esc(y)}.</small>`:''}${h.n?`<small class="hkd">${esc(h.n)}</small>`:''}`},hkDug=(o,n)=>o.h&&(!M.lb||M.bitti)?`<button class="hkb" data-a="hkac:${n}" aria-label="${o.dk}. dakikadaki pozisyonu sahada izle">İzle</button>`:'';
 /* maç raporu: goller nasıl geldi */
 const hkRap=(M,j)=>M.ol.filter(o=>o.tip==='gol'&&o.h).slice(0,9).map(o=>[o.dk,o.i===j?1:0,o.h.a[o.h.a.length-2][4].replace(/ (vurdu|kafayı vurdu)$/,''),hkYaz(o.h),o.h.n]),hkRapC=d=>d.gl&&d.gl.length?`<h3>Goller nasıl geldi</h3><ul class="hkl">${d.gl.map(g=>`<li class="${g[1]?'iyi':'kotu'}"><b>${g[0]}' ${esc(g[2])}${g[1]?'':` (${esc(tAd(d.k))})`}</b><span>${esc(g[3])}.</span>${g[4]?`<small>${esc(g[4])}</small>`:''}</li>`).join('')}</ul>`:'';
 Object.assign(EE,{hkac(n){const o=M&&M.ol[+n];if(!o||!o.h)return;clearTimeout(zaman);durdu=true;hkBit();guncelle();const c=$('#cs').getBoundingClientRect();if(c.top<0||c.bottom>innerHeight)scrollTo(0,0);hkOyna(o.h,hkMs[1],()=>guncelle())}});

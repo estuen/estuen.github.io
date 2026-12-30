@@ -174,7 +174,7 @@ function dakika0(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
  const sn=M.ol.length;if(rnd()<c)sut(M,i);
  else if(rnd()<.38*(1+(r.tak.pres-1)*.2)*yok(r.fl,1))faul(M,1-i);
  if(rnd()<.0035)sakat(M,ri(0,1));
- if(!M.dst)sprDk(M);for(const q of [0,1])if(M.dst)yzDeg(M,q);else if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
+ if(!M.dst)sprDk(M);for(const q of [0,1])if(M.dst){if(!M.lb||M.s[q].oto)yzDeg(M,q)}else if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
  if(M.ol.length===sn)hkBos(M,i);plKur(M);
  if(M.dk===45)olay(M,'devre',-1,'İlk yarı sona erdi.');
  if(M.dk===90&&!M.uzt)olay(M,'uzatma',-1,`Uzatma: ${M.uz} dakika.`);
