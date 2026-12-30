@@ -88,7 +88,7 @@ function ucStil(q){const t=M.s[q].tak,v=k=>yok(t[k],TAK0[k]),p=v('pas'),o=v('oyu
 
 /* ---- hareket ---- */
 function ucYuru(p,dt){let ax,az,iv;const ox=p.vx,oz_=p.vz;if(p.hd&&p.hd.T>UC.S){const k=Math.max(p.hd.T-UC.S,dt),dx=p.hd.x-p.x,dz=p.hd.z-p.z,d=Math.hypot(dx,dz),s=Math.min(d/k,p.hd.v||10.5);ax=d>.02?dx/d*s:0;az=d>.02?dz/d*s:0;iv=26}else{if(p.hd)p.hd=null;const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz),s=d<.35?0:Math.min(p.vm||7,.35+d*1.15);ax=d>.02?dx/d*s:0;az=d>.02?dz/d*s:0;if(p.fx||p.fz){ax+=p.fx;az+=p.fz;const u=Math.hypot(ax,az),m=Math.max(p.vm||7,3);if(u>m){ax*=m/u;az*=m/u}}iv=p.v>5?7.5:9.5}
- if(p.a==='uc'&&p.at>.45||p.a==='kay'&&p.at>.4||p.a==='diz'){ax=az=0;iv=p.a==='diz'?5:9}if(p.a==='dus'||p.a==='yat'){ax=az=0;iv=6}
+ if(p.a==='uc'&&p.at>.45||p.a==='kay'&&p.at>.4||p.a==='diz'){ax=az=0;iv=p.a==='diz'?5:9}if(p.a==='dus'||p.a==='yat'){ax=az=0;iv=6}if(p.a&&p.at<.55&&/^(vur|plase|vole|degaj)$/.test(p.a)){const u=Math.hypot(ax,az);if(u>2.6){ax*=2.6/u;az*=2.6/u}}
  const ex=ax-p.vx,ez=az-p.vz,e=Math.hypot(ex,ez),m=Math.min(e,iv*dt);if(e>.001){p.vx+=ex/e*m;p.vz+=ez/e*m}p.x+=p.vx*dt;p.z+=p.vz*dt;p.v=Math.hypot(p.vx,p.vz);p.ph+=p.v*dt*6.283/UCM.adim(p.v);
  let h=p.h;const kl=p.a==='uc'||p.a==='kay'||p.a==='tut'||p.a==='dus'||p.a==='yat',B=UC.B,tb=B?Math.atan2(B.x-p.x,B.z-p.z):h;if(p.bk){h=Math.atan2(p.bk.x-p.x,p.bk.z-p.z)}else if(!kl){if(p.jk&&p.v<5)h=tb;else if(p.v>(p.gk?4:1.1))h=Math.atan2(p.vx,p.vz);else h=tb}
  /* dönüş hızı sınırlı: koşarken geniş, dururken çabuk */
