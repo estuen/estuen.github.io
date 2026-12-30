@@ -39,18 +39,18 @@ mev(v){const [i,f,m]=v.split(','),sv=f==='s',l=(sv?sdizi():dizi()).map(a=>[...a]
 bz(v){const e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);UI.bz=+v;UI.tduz=0;ciz();kaydir(e)},
 hzr(i){const f=faz(),z=bzs()-1,m=(f==='h'?dizi():sdizi()).map(x=>x[0]),h=HZR[f][z][+i],e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);geriKoy();bolYaz(f,z,h[2](otoB(f,z),m).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]));son();kaydir(e)},
 bolsil(){geriKoy();bolYaz(faz(),bzs()-1,null);son()},rkp(){UI.rkp=UI.rkp===0?1:0;ciz()},
-geri(){const g=UI.geri&&JSON.parse(UI.geri);UI.geri='';if(!g||g.k!==G.kulup)return ciz();G.tak=g.t;if(g.u)G.ant.uy=g.u;son()},
+geri(){const g=UI.geri&&JSON.parse(UI.geri);UI.geri='';if(!g||g.k!==G.kulup)return ciz();G.tak=g.t;son()},
 bolgit(v){const [f,z]=v.split(',');UI.faz=f;UI.bz=+z;gitS('taktik','bolge')},
-stn(i){UI.st=+i;ciz()},stek(k){const L=G.tak.set||(G.tak.set=[]);if(L.length>=5)return;L.push({k,y:setOto(k),s:1});UI.st=L.length-1;uyDus('huc',2);son();scrollTo(0,0)},stx(i){G.tak.set.splice(+i,1);UI.st=0;son()},sto(i){const S=G.tak.set[+i];S.y=setOto(S.k);son()},sts(v){const [i,s]=v.split(',').map(Number);G.tak.set[i].s=s;son()},
+stn(i){UI.st=+i;ciz()},stek(k){const L=G.tak.set||(G.tak.set=[]);if(L.length>=5)return;uyEs0();L.push({k,y:setOto(k),s:1});UI.st=L.length-1;son();scrollTo(0,0)},stx(i){G.tak.set.splice(+i,1);UI.st=0;son()},sto(i){const S=G.tak.set[+i];S.y=setOto(S.k);son()},sts(v){const [i,s]=v.split(',').map(Number);G.tak.set[i].s=s;son()},
 dt(v){UI.dtp=v;ciz()},utf(i){utG().f=+i;son()},utoto(){geriKoy();const U=utG();U.y=utOto(xiDolu());U.b=null;son()},utsil(){geriKoy();utG().b=null;son()},khd(k){G.tak.kh=k;son()},korsil(){geriKoy();G.tak[UI.dtp==='s'?'ks':'ka']=null;son()}});
 function kaydir(e){const s=$('.saha'),y=[...document.querySelectorAll('.yer')];if(!s||e.length!==y.length)return;const n=y.map(x=>[x.style.left,x.style.top]),K=(x,k)=>{x.style.left=k[0];x.style.top=k[1]};y.forEach((x,i)=>K(x,e[i]));s.getBoundingClientRect();s.classList.add('ak');y.forEach((x,i)=>K(x,n[i]));setTimeout(()=>s.classList.remove('ak'),500)}
-function thDegis(e){const n=/^ut-(\d)$/.exec(e.target.id);if(n){geriKoy();const U=utG(),k=+n[1],v=+e.target.value,e0=U.y[k],j=U.y.indexOf(v);if(j>=0)U.y[j]=e0;U.y[k]=v;if(U.b){const q=U.b[v];U.b[v]=U.b[e0];U.b[e0]=q}uyDus('dur',1);son();return 1}
+function thDegis(e){const n=/^ut-(\d)$/.exec(e.target.id);if(n){geriKoy();const U=utG(),k=+n[1],v=+e.target.value,e0=U.y[k],j=U.y.indexOf(v);if(j>=0)U.y[j]=e0;U.y[k]=v;if(U.b){const q=U.b[v];U.b[v]=U.b[e0];U.b[e0]=q}son();return 1}
  const m=/^st-(\d)-(\d)$/.exec(e.target.id);if(!m)return antDegis(e);const S=G.tak.set[+m[1]],r=+m[2],v=+e.target.value,j=S.y.indexOf(v);if(j>=0)S.y[j]=S.y[r];S.y[r]=v;son();return 1}
 let ths=null;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-tt]');if(!b||e.button)return;ths={b,id:e.pointerId,x0:e.clientX,y0:e.clientY,r:b.parentNode.getBoundingClientRect(),v:b.dataset.tt.split(',')}});
 document.addEventListener('pointermove',e=>{const t=ths;if(!t||e.pointerId!==t.id)return;if(!t.o){if(Math.hypot(e.clientX-t.x0,e.clientY-t.y0)<7)return;t.o=1;t.b.classList.add('sur')}t.x=kis((e.clientX-t.r.left)/t.r.width*100,5,95);t.t=kis((e.clientY-t.r.top)/t.r.height*100,5,94);t.b.style.left=t.x+'%';t.b.style.top=t.t+'%'});
 function thBit(e){const t=ths;if(!t||e.pointerId!==t.id)return;ths=null;if(!t.o)return;if(e.type==='pointercancel')return ciz();UI.srt=Date.now();const v=t.v,i=+v[v.length-1],x=Math.round(t.x);geriKoy();
- if(v[0]==='kt'){const U=utG(),B=utTah(U,xiDolu()).map(q=>q&&[...q]);B[i]=[x,Math.round(100-(t.t-3)/94*56)];U.b=B;uyDus('dur',1.5)}
- else if(v[0][0]==='k'){const f=v[0][1],k=f==='a'?'ka':'ks',xi=benim11(),X=xi.map((p,j)=>p&&{p,i:j,s:dizi()[j][0]}).filter(Boolean),B=(G.tak[k]||korOto(X,f==='a'?(gorevli('kor')||{}).i:0,f==='s')).map(q=>q&&[...q]);B[i]=[x,Math.round(f==='a'?100-(t.t-3)/94*56:(97-t.t)/94*56)];G.tak[k]=B;uyDus('dur',1.5)}
+ if(v[0]==='kt'){const U=utG(),B=utTah(U,xiDolu()).map(q=>q&&[...q]);B[i]=[x,Math.round(100-(t.t-3)/94*56)];U.b=B}
+ else if(v[0][0]==='k'){const f=v[0][1],k=f==='a'?'ka':'ks',xi=benim11(),X=xi.map((p,j)=>p&&{p,i:j,s:dizi()[j][0]}).filter(Boolean),B=(G.tak[k]||korOto(X,f==='a'?(gorevli('kor')||{}).i:0,f==='s')).map(q=>q&&[...q]);B[i]=[x,Math.round(f==='a'?100-(t.t-3)/94*56:(97-t.t)/94*56)];G.tak[k]=B}
  else{const z=+v[1],B=tahta(v[0],z).map(q=>[...q]);B[i]=[x,Math.round(kis((94-t.t)/.92,3,97))];bolYaz(v[0],z,B)}son()}
 document.addEventListener('pointerup',thBit);document.addEventListener('pointercancel',thBit);

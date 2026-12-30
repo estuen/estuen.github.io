@@ -109,8 +109,17 @@ function utSec(M,s,r){const U=s.ut;if(!U||!U.f||!s.B||rnd()>UTP[U.f])return null
 function onMac(){const m=benimMac();if(G.dst||!m||benim11().some(p=>!p))return null;return m.c==='LIG'?macKur(m.h,m.d):kupaMac(m)}
 
 /* ---- düzenleme ---- */
-const uyDus=(k,x)=>{if(G.ant)G.ant.uy[k]=kis(G.ant.uy[k]-x,20,100)},bolU=(f,z)=>f==='s'?'sav':z===2?'huc':'cik';
-function bolYaz(f,z,b){const e=tahta(f,z),x=topla(e.map((q,i)=>b?mtr(q,b[i]):0),v=>v);if(!G.tak.bol)G.tak.bol={h:[null,null,null],s:[null,null,null]};G.tak.bol[f][z]=b;uyDus(bolU(f,z),kis(x*.12,0,10))}
-function geriKoy(){UI.geri=JSON.stringify({k:G.kulup,t:G.tak,u:G.ant&&G.ant.uy})}
+const bolU=(f,z)=>f==='s'?'sav':z===2?'huc':'cik';
+/* uyum kaybı son maçtaki düzene (G.ant.es) olan uzaklıktan hesaplanır: oyuncuyu eski yerine koyunca uyum da aynen geri gelir */
+const uyAl=()=>JSON.parse(JSON.stringify({u:G.ant.uy,b:G.tak.bol||null,ka:G.tak.ka||null,ks:G.tak.ks||null,ut:G.tak.ut||null,st:(G.tak.set||[]).map(s=>s.k)}));
+const uyEs=()=>{if(G.ant&&!G.dst)G.ant.es=uyAl()},uyEs0=()=>{if(G.ant&&!G.ant.es)uyEs()};
+function uyHes(){const A=G.ant,E=A&&A.es,T=G.tak;if(!E||G.dst)return;const p={cik:0,huc:0,sav:0,dur:0},fk=(a,b)=>topla(a.map((q,i)=>q&&b[i]?mtr(q,b[i]):0),x=>x);
+ for(const f of['h','s'])for(const z of[0,1,2]){const b=bolV(f,z);if(b)p[bolU(f,z)]+=kis(fk(b,E.b&&E.b[f]&&E.b[f][z]||otoB(f,z))*.12,0,10)}
+ if(T.ka||T.ks||T.ut){const X=xiDolu(),kt=(gorevli('kor')||{}).i;for(const [k,f] of[['ka','a'],['ks','s']])if(T[k])p.dur+=kis(fk(T[k],E[k]||korOto(X,f==='a'?kt:0,f==='s'))*.12,0,6);
+  if(T.ut){const e=E.ut||{y:utOto(X)};p.dur+=T.ut.y.filter((v,i)=>v!==e.y[i]).length;if(T.ut.b)p.dur+=kis(fk(T.ut.b,e.b||utYer(X,T.ut.y))*.12,0,6)}}
+ p.huc+=(T.set||[]).filter(s=>!E.st.includes(s.k)).length*2;
+ for(const k in p)A.uy[k]=+kis(E.u[k]-Math.min(p[k],20),Math.min(20,E.u[k]),100).toFixed(2)}
+function bolYaz(f,z,b){if(!G.tak.bol)G.tak.bol={h:[null,null,null],s:[null,null,null]};G.tak.bol[f][z]=b}
+function geriKoy(){uyEs0();UI.geri=JSON.stringify({k:G.kulup,t:G.tak,u:G.ant&&G.ant.uy})}
 /* diziliş değişince yer numaraları kayar: tahtalar otomatiğe döner, setler yeniden eşlenir */
 function tahtaSil(yalnizS){if(G.tak.bol)G.tak.bol=yalnizS?{h:G.tak.bol.h,s:[null,null,null]}:null;if(!yalnizS){G.tak.ka=G.tak.ks=null;if(G.tak.ut){G.tak.ut.b=null;G.tak.ut.y=utOto(xiDolu())}if(G.tak.set)G.tak.set.forEach(S=>S.y=setOto(S.k))}}

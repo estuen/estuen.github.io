@@ -1,0 +1,45 @@
+// KULÜBE oyunun akışı: mesaj kutusu, gün gün ilerleme, göreve başlarken ve maçtan önce yapılacaklar, takımın bütün fikstürü.
+const genis=()=>innerWidth>=1000;
+
+/* ---- hazırlık: yeni görevde bir kez yapılanlar G.hz içinde, onaylanan kadro G.on içinde ---- */
+const HZL=[['hed','Sezon hedeflerine bak','git:kulup'],['tak','Oyun talimatlarını belirle','git:taktik:talimat'],['ant','Antrenman programını seç','git:kadro:ant']];
+const kadIz=()=>{const K=kadYer();return K.x.join()+'|'+[...K.y].sort((a,b)=>a-b).join()};
+const kadOnay=()=>G.on===kadIz(),hzEk=()=>G.hz?HZL.filter(x=>!G.hz[x[0]]):[];
+const hazirMi=()=>!hzEk().length&&kadOnay();
+const hzGor=()=>{if(!G.hz)return;const a=altY(UI.ek)||'',k=UI.ek==='kulup'&&!a?'hed':UI.ek==='taktik'&&a==='talimat'?'tak':UI.ek==='kadro'&&a==='ant'?'ant':'';if(k&&!G.hz[k]){G.hz[k]=1;if(!hzEk().length)delete G.hz;kaydet()}};
+const onayC=()=>{const K=kadYer(),x=K.x.filter(Boolean).length,y=K.y.filter(Boolean).length,o=kadOnay();return `<div class="ony ${o?'ok':''}"><span><b>${o?'Kadro onaylı':'Kadro onay bekliyor'}</b><small>İlk 11: ${x}/11, yedek: ${y}/10</small></span>${o?'':'<button class="dg ana" data-a="kadon">Kadroyu onayla</button>'}</div>`};
+/* onaylanmamış kadroyla maça çıkınca bir kez sorulur */
+function macSor(h){const K=kadYer(),S=dizi(),X=K.x.map((i,j)=>[G.oy[i],S[j][0]]).sort((a,b)=>SIRA.indexOf(a[1])-SIRA.indexOf(b[1])),e=hzEk();ac(`<h2 style="padding-right:44px">Bu kadroyla mı çıkalım?</h2>${e.length?`<p class="orta">Bakılmadı: ${e.map(x=>x[1].toLocaleLowerCase('tr')).join(', ')}.</p>`:''}<div class="iki kds"><div><h3>İlk 11</h3><table>${X.map(([p,m])=>`<tr><td><i class="mvp ${MGR[m]}">${MK[m]}</i></td><td class="ad"><b>${p?esc(kisa(p)):'Boş'}</b></td><td>${p?gucR(p.ca):''}</td><td>${p?'%'+Math.round(p.kon):''}</td></tr>`).join('')}</table></div><div><h3>Yedekler</h3><table>${K.y.map(i=>G.oy[i]).filter(Boolean).map(p=>`<tr><td>${mvR(p)}</td><td class="ad"><b>${esc(kisa(p))}</b></td><td>${gucR(p.ca)}</td><td>%${Math.round(p.kon)}</td></tr>`).join('')}</table></div></div><div class="iks" style="margin-top:12px"><button class="dg" data-a="git:taktik">Kadroya git</button><button class="dg ana" data-a="kadcik:${h?1:0}">Böyle çık</button></div>`)}
+
+/* ---- ilerleme: her gün işlenir, yeni mesaj gelince ya da maç gününde durur ---- */
+const ilerle=c=>{const b=benimMac(),B=(a,y,k='')=>`<button class="dg ${c} ${k}" data-a="${a}">${y}</button>`;return !b?B('sezon','Sezonu kapat'):G.gun<G.kp.gd?B('devgun','Devam et'):B('mac','Maça çık')};
+function devGun(){const n=G.sonId,t0=G.gun;let g=0;while(G.gun<G.kp.gd){if(!gunBir())break;g++;if(G.posta.some(p=>p.id>=n&&!p.gr))break}if(G.gun>=G.kp.gd)macMes();UI.ay=UI.tgun='';const y=G.posta.filter(p=>p.id>=n);if(y.length){UI.mes=genis()?y[0].id:0;if(UI.ek!=='mes')gitS('mes');else son();scrollTo(0,0);kaydet()}else son();return g}
+/* maç günü mesajı: rakip, saat, eksikler */
+function macMes(){const b=benimMac(),a=G.sezon+'.'+G.kp.i;if(!b||G.mg===a)return;G.mg=a;const r=b.h===G.kulup?b.d:b.h,ek=kadro(G.kulup).filter(p=>!uygun(p));postaAt(`Maç günü: ${tAd(r)}`,`${TN[b.c]}, ${b.tar?'tarafsız saha':b.h===G.kulup?'kendi evimizde':'deplasmanda'}${b.sa?`, saat ${b.sa}`:''}. ${ek.length?`Oynayamayacaklar: ${ek.map(kisa).join(', ')}.`:'Sakat ya da cezalı oyuncumuz yok.'}`,{tur:'mac',y:'analiz'})}
+/* oynanan maçın mesajı */
+function sonMes(x){const i=x.s.findIndex(s=>s.ben);if(i<0)return;const b=x.s[i],r=x.s[1-i],a=x.sk[i],c=x.sk[1-i],gl=s=>x.ol.filter(o=>o.tip==='gol'&&o.i===s).map(o=>{const q=x.s.flatMap(s=>s.xi.concat(s.cik)).find(q=>q.p.i===o.p);return q?`${kisa(q.p)} ${o.dk}'`:''}).filter(Boolean).join(', '),T=(b.is.top+r.is.top)||1,s=[x.pen?`Penaltılar ${x.pen[i]}-${x.pen[1-i]}.`:'',gl(i)?`Gollerimiz: ${gl(i)}.`:'',gl(1-i)?`Yediklerimiz: ${gl(1-i)}.`:'',`Topa sahip olma %${Math.round(b.is.top/T*100)}, şut ${b.is.sut}-${r.is.sut}, gol beklentisi ${b.is.xg.toFixed(2).replace('.',',')}-${r.is.xg.toFixed(2).replace('.',',')}.`,x.yildiz?`Maçın adamı ${x.yildiz.p.n}.`:''];
+ postaAt(`${a>c?'Kazandık':a<c?'Kaybettik':'Berabere kaldık'}: ${tAd(b.k)} ${a}-${c} ${tAd(r.k)}`,s.filter(Boolean).join(' '),{tur:'mac',gr:1,y:'analiz',g:'mac'})}
+
+/* ---- mesaj kutusu ---- */
+const mesT=p=>p.tur||(p.tk||p.y==='transfer'||/^Gözlemci/.test(p.b)?'tra':p.odt||p.o||p.y==='kadro'?'kad':p.is||p.y==='kulup'?'yon':p.y==='lig'?'mac':'diger');
+const MTU=[['','Hepsi'],['yeni','Okunmamış'],['mac','Maç'],['kad','Takım'],['tra','Transfer'],['yon','Kulüp']],MSM={mac:'lig',tra:'transfer',kad:'kadro',yon:'kulup',diger:'mek'};
+const mesTar=p=>p.g_?tar(isoD(p.g_),{day:'numeric',month:'short'}):(p.h+1)+'. hafta';
+const mesYeni=p=>bekler(p)||!p.gr&&!p.ok;
+function mesL(){const f=UI.mf||'';return G.posta.filter(p=>!f||(f==='yeni'?mesYeni(p):mesT(p)===f))}
+const mesOku=p=>{if(!p.gr){p.gr=1;kaydet()}};
+/* bekleyen işler ayrı kutuda: teklifler, basın, söz isteyen oyuncular. Okundu yapmak onları silmez */
+function mesC(){const L=mesL(),I=isler().filter(x=>x[0]>1&&x[3].slice(0,4)!=='mes:'),yn=G.posta.filter(p=>!p.gr).length;if(genis()&&!L.some(p=>p.id===UI.mes))UI.mes=L.length?L[0].id:0;const s=genis()?L.find(p=>p.id===UI.mes):null;if(s)mesOku(s);
+ const st=p=>`<button class="mst ${mesYeni(p)&&p!==s?'yn':''} ${p.ok?'es':''}" data-a="mes:${p.id}" ${p===s?'aria-current="true"':''}>${blS(MSM[mesT(p)])}<span><b>${esc(p.b)}</b><small>${esc(p.ok&&p.son?p.son:p.m)}</small></span><em>${mesTar(p)}${bekler(p)?'<i>Cevap bekliyor</i>':''}</em></button>`;
+ return `<div class="msk"><div class="msu"><div class="tns">${MTU.map(([k,a])=>{const n=k==='yeni'?G.posta.filter(mesYeni).length:0;return `<button data-a="mfil:${k}" aria-pressed="${(UI.mf||'')===k}">${a}${n?` ${n}`:''}</button>`}).join('')}</div><button class="dg" data-a="mesok" ${yn?'':'disabled'}>Hepsini okundu yap</button></div>
+ <div class="msg2"><div class="msl">${I.map(x=>`<button class="mst yn is" data-a="${x[3]}">${blS('mes')}<span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><em><i>Cevap bekliyor</i></em></button>`).join('')}${L.map(st).join('')||'<p class="sol" style="padding:16px">Burada mesaj yok.</p>'}</div>${genis()?`<article class="msm">${s?`<header>${blS(MSM[mesT(s)])}<div><h2>${esc(s.b)}</h2><p class="sol">${mesTar(s)}</p></div></header><p>${esc(s.m)}</p>${s.tk&&!s.ok&&G.oy[s.tk.p]?`<button class="dg ana" data-a="tkl:${s.tk.p}">Teklifi aç</button>`:mesD(s)}`:'<p class="sol">Okumak için soldan bir mesaj seç.</p>'}</article>`:''}</div></div>`}
+function mesAc(id){const p=G.posta.find(q=>q.id===id);if(!p)return;if(p.tk&&!p.ok&&G.oy[p.tk.p]&&!genis())return E.tkl(p.tk.p);if(!genis())return mesAc0(id);UI.mes=id;if(UI.ek!=='mes'){mesOku(p);UI.mf='';gitS('mes');return}const l=document.querySelector('.msl'),y=l?l.scrollTop:0;ciz();const n=document.querySelector('.msl');if(n)n.scrollTop=y}
+
+/* ---- fikstür: takımımın bütün kulvarları ya da ligin haftaları ---- */
+function fikC(){const s=UI.fkt||'b',ust=secB('fkt',[['b','Takımım'],['h','Haftalar']],s);if(s==='h')return ust+EK.sl('fikstur');
+ const k=G.kulup,R=macList(),kv=UI.fkk||'',v=[...new Set(R.map(r=>r[1].c))],L=R.filter(r=>!kv||r[1].c===kv),bm=benimMac(),o={G:0,B:0,M:0,a:0,y:0};let ay='';
+ const f=r=>{const m=r[2],s=r[3],e=m&&m.h===k;return s?e?[s[0],s[1]]:[s[1],s[0]]:null};for(const r of L){const x=f(r);if(!x)continue;o[x[0]>x[1]?'G':x[0]<x[1]?'M':'B']++;o.a+=x[0];o.y+=x[1]}
+ const sat=r=>{const [d,e,m]=r,ev=m&&m.h===k,q=m?ev?m.d:m.h:'',x=f(r),a=d.slice(0,7),bas=a!==ay?(ay=a,`<tr class="bas"><th colspan="6">${tar(isoD(d),{month:'long',year:'numeric'})}</th></tr>`):'',sr=bm&&bm.t===d&&!x;return `${bas}<tr ${q?`data-a="takim:${q}"`:''} class="${sr?'ben':''}"><td>${tar(isoD(d),{day:'numeric',weekday:'short'})}</td><td class="sl gz">${TN[e.c]}</td><td class="sl gz">${esc(evAd(e))}</td><td>${!m?'':m.tar?'Trf':ev?'Ev':'Dep'}</td><td class="sl ad">${q?`${arma(q,1)}<b>${esc(tAd(q))}</b><span class="mv tk1"> ${e.c==='LIG'?'':TN[e.c]}</span>`:'<span class="sol">Kurayla belli olacak</span>'}</td><td>${x?`<b class="snc ${x[0]>x[1]?'G':x[0]<x[1]?'M':'B'}">${x[0]} - ${x[1]}</b>`:sr?'<b>Sıradaki</b>':m&&m.sa||''}</td></tr>`};
+ return ust+`<div class="fkb"><h2>${G.sezon}-${String(G.sezon+1).slice(2)} fikstürü</h2>${v.length>1?`<select id="fkk" aria-label="Kulvar">${opt([['','Bütün maçlar'],...v.map(c=>[c,TN[c]])],kv)}</select>`:''}<p class="sol">${o.G} galibiyet, ${o.B} beraberlik, ${o.M} yenilgi. ${o.a} gol attık, ${o.y} yedik.</p></div><table class="fkl"><thead><tr><th>Tarih</th><th class="sl gz">Kulvar</th><th class="sl gz">Tur</th><th>Yer</th><th class="sl">Rakip</th><th>Sonuç</th></tr></thead><tbody>${L.map(sat).join('')}</tbody></table>`}
+document.addEventListener('change',e=>{if(e.target.id==='fkk'){UI.fkk=e.target.value;ciz()}});
+Object.assign(EE,{fkt(v){UI.fkt=v;ciz()},mfil(v){UI.mf=v;UI.mes=0;ciz()},mesok(){for(const p of G.posta)p.gr=1;son()},devgun(){devGun()},
+ kadon(){if(benim11().some(p=>!p))return eksikAc();G.on=kadIz();const t=document.querySelector('.ktb'),s=t?t.scrollTop:0;son();const n=document.querySelector('.ktb');if(n)n.scrollTop=s},kadcik(h){G.on=kadIz();kapat();macBasla(+h)}});

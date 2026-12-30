@@ -1,0 +1,34 @@
+// KULÜBE kadro kurma: ilk 11, on kişilik yedek kulübesi ve kadro dışı. İki oyuncuya sırayla dokununca ya da birini öbürünün üstüne sürükleyince yer değiştirirler.
+/* yer adları: x0-x10 sahada, y0-y9 yedekte, d kadro dışı */
+const kadYer=()=>({x:benim11().map(p=>p?p.i:0),y:yedS().map(p=>p?p.i:0)});
+const kadNer=(K,i)=>{let j=K.x.indexOf(i);if(j>=0)return'x'+j;j=K.y.indexOf(i);return j>=0?'y'+j:'d'};
+/* i numaralı oyuncu h yerine geçer, oradaki onun yerine gelir */
+function kadKoy(i,h){i=+i;const K=kadYer(),e=kadNer(K,i),p=G.oy[i];if(e===h||h==='d'&&e==='d')return'';const al=q=>q==='d'?0:K[q[0]][+q.slice(1)];const o=al(h);
+ if(!p||!uygun(p))return p?`${kisa(p)} ${p.sak?'sakat':'cezalı'}, bu maçta oynayamaz.`:'';if(e[0]==='x'&&!o)return'Sahadaki yer boş kalamaz. Yerine geçecek oyuncuyu seç.';if(o&&e[0]==='x'&&!uygun(G.oy[o]))return`${kisa(G.oy[o])} bu maçta oynayamaz.`;
+ const ko=(q,v)=>{if(q!=='d')K[q[0]][+q.slice(1)]=v};ko(h,i);ko(e,o);G.tak.xi=K.x;if(!G.dst)G.tak.yed=K.y.map(v=>v||-1);return''}
+function kadDeg(a,b){const h=kadNer(kadYer(),+b),K=kadNer(kadYer(),+a);if(h==='d'&&K==='d')return 0;return kadKoy(h==='d'?+b:+a,h==='d'?K:h)}
+const kadUyg=()=>kadro(G.kulup).filter(p=>!uygun(p));
+/* bilgisayarda tahtanın yanındaki kadro tablosu */
+function kadTab(){const K=kadYer(),f=faz(),S=f==='s'?sdizi():dizi(),v=new Set(K.x.concat(K.y)),L=kadro(G.kulup),dis=L.filter(p=>!v.has(p.i)).sort((a,b)=>uygun(b)-uygun(a)||SIRA.indexOf(a.pos[0])-SIRA.indexOf(b.pos[0])||b.ca-a.ca),sc=UI.yds,g=(p,h)=>h[0]==='x'?f==='s'?gucS(p,+h.slice(1)):gucH(p,+h.slice(1)):p.ca;
+ const s=(p,h,et)=>p?`<tr data-a="yds:${p.i}" data-kd="${h==='d'?'d':h},${p.i}" class="${sc===p.i?'sc':''} ${uygun(p)?'':'yok'}"><td><i class="ky ${h[0]}">${et}</i></td><td class="ad"><b>${esc(kisa(p))}</b>${durum(p)}</td><td>${mvR(p)}</td><td>${gucR(g(p,h))}</td><td class="${p.kon<70?'kotu':p.kon<85?'orta':''}">%${Math.round(p.kon)}</td><td class="${p.mor<45?'kotu':p.mor<62?'orta':''}">%${Math.round(p.mor)}</td><td>${p.frm.length?ortN(p).toFixed(1).replace('.',','):'-'}</td></tr>`:`<tr ${sc?`data-a="ykoy:${h}"`:''} data-kd="${h},0" class="bs"><td><i class="ky ${h[0]}">${et}</i></td><td class="ad sol">Boş yer</td><td colspan="5"></td></tr>`;
+ const X=K.x.map((i,j)=>[i,j]).sort((a,b)=>SIRA.indexOf(S[a[1]][0])-SIRA.indexOf(S[b[1]][0])),bs=(t,n)=>`<tr class="bas"><th colspan="7">${t} <span>${n}</span></th></tr>`;
+ return `<div class="ktb"><table><thead><tr><th></th><th>Oyuncu</th><th>Mevki</th><th>Güç</th><th>Kon</th><th>Moral</th><th>Form</th></tr></thead><tbody>${bs('İlk 11',K.x.filter(Boolean).length)}${X.map(([i,j])=>s(G.oy[i],'x'+j,MK[S[j][0]])).join('')}${bs('Yedekler',K.y.filter(Boolean).length+'/10')}${K.y.map((i,j)=>s(G.oy[i],'y'+j,'Y'+(j+1))).join('')}${bs('Kadro dışı',dis.length)}${dis.map(p=>s(p,'d','-')).join('')}</tbody></table></div>`}
+const kadUst=()=>{const y=G.oy[UI.yds];return `<div class="kdu">${y?`<p><b>${esc(kisa(y))}</b> seçili. Yer değiştireceği oyuncuya dokun.</p><button class="bag" data-a="oyuncu:${y.i}">Profili</button><button class="bag" data-a="yds:${y.i}">Bırak</button>`:'<p class="sol">Oyuncuyu sahaya sürükle ya da sırayla iki oyuncuya dokun, yer değiştirsinler.</p>'}</div>`};
+/* telefonda sahanın altındaki şerit: önce yedekler, sonra kadro dışı */
+function yedC(c){const y=G.oy[UI.yds],K=kadYer(),v=new Set(K.x.concat(K.y)),L=kadro(G.kulup).filter(p=>uygun(p)&&!v.has(p.i)).sort((a,b)=>b.ca-a.ca),k=p=>`<button data-a="yds:${p.i}" aria-pressed="${UI.yds===p.i}"><b>${esc(kisa(p))}</b><span><i class="mvp ${MGR[p.pos[0]]}">${MK[p.pos[0]]}</i>${gucR(p.ca)}</span><small class="${p.kon<75?'orta':'sol'}">%${Math.round(p.kon)}</small></button>`;
+ return `<div class="yds ${c}">${y?`<p><b>${esc(kisa(y))}</b> seçili. Yer değiştireceği oyuncuya dokun.</p>`:''}<h4>Yedekler <span>${K.y.filter(Boolean).length}/10</span></h4><div>${K.y.map((i,j)=>i?k(G.oy[i]):`<button class="bs" data-a="ykoy:y${j}" ${y?'':'disabled'}><b>Boş yer</b></button>`).join('')}</div>${L.length?`<h4>Kadro dışı <span>${L.length}</span></h4><div>${L.map(k).join('')}</div>`:''}</div>`}
+/* diziliş değişince aynı on bir yeni yerlerine oturur */
+function on1Otur(d){const l=benim11().filter(Boolean),S=D[d],o=Array(11).fill(0),k=new Set,c=[];S.forEach((x,i)=>l.forEach(p=>c.push([alisk(p,x[0])*100+(p.pos[0]===x[0]?1:0),i,p.i])));c.sort((a,b)=>b[0]-a[0]);for(const [,i,p] of c)if(!o[i]&&!k.has(p)){o[i]=p;k.add(p)}return o}
+const kadSon=y=>{UI.yds=0;UI.onm_=null;kaydet();const t=document.querySelector('.ktb'),s=t?t.scrollTop:0;son();const n=document.querySelector('.ktb');if(n)n.scrollTop=s;if(y)bildir(y)};
+Object.assign(EE,{
+yds(i){i=+i;if(Date.now()-(UI.srt||0)<350)return;if(UI.yds&&UI.yds!==i){const a=UI.yds,y=kadDeg(a,i);if(y!==0)return kadSon(y);UI.yds=i}else UI.yds=UI.yds===i?0:i;const e=[...document.querySelectorAll('.yds>div')].map(d=>d.scrollLeft),t=document.querySelector('.ktb'),s=t?t.scrollTop:0;ciz();document.querySelectorAll('.yds>div').forEach((d,j)=>d.scrollLeft=e[j]||0);const n=document.querySelector('.ktb');if(n)n.scrollTop=s},
+ykoy(h){if(!UI.yds)return;kadSon(kadKoy(UI.yds,h))},
+yedoto(){G.tak.yed=null;kadSon()},
+koy(v){const [i,p]=v.split(',').map(Number);const y=kadKoy(p,'x'+i);kapat();kadSon(y)}});
+/* tablodan sahaya, sahadan tabloya sürükleme (fare ve kalem) */
+let kds=null;
+document.addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch'||UI.tduz||UI.ek!=='taktik'||(UI.tks||'kadro')!=='kadro'||M)return;const r=e.target.closest('[data-kd]'),y=r?0:e.target.closest('.saha .yer[data-yer]');if(!r&&!y)return;const i=r?+r.dataset.kd.split(',')[1]:(benim11()[+y.dataset.yer]||{}).i;if(!i)return;kds={i,x:e.clientX,y:e.clientY,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{const k=kds;if(!k||e.pointerId!==k.id)return;if(!k.g){if(Math.hypot(e.clientX-k.x,e.clientY-k.y)<6)return;const p=G.oy[k.i];k.g=document.createElement('div');k.g.className='kdg';k.g.innerHTML=`${mvR(p)}${esc(kisa(p))}`;document.body.append(k.g);document.body.classList.add('sry')}k.g.style.left=e.clientX+'px';k.g.style.top=e.clientY+'px';const h=kdHed(e);if(k.h!==h){if(k.h)k.h.classList.remove('ust_');k.h=h;if(h)h.classList.add('ust_')}e.preventDefault()});
+const kdHed=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&(t.closest('[data-kd]')||t.closest('.saha .yer[data-yer]'))};
+function kdBit(e){const k=kds;if(!k||e.pointerId!==k.id)return;kds=null;if(!k.g)return;k.g.remove();document.body.classList.remove('sry');if(k.h)k.h.classList.remove('ust_');UI.srt=Date.now();if(e.type==='pointercancel'||!k.h)return;const h=k.h.dataset.yer!=null?'x'+k.h.dataset.yer:k.h.dataset.kd.split(',')[0];if(h==='d'){const o=+k.h.dataset.kd.split(',')[1],y=o?kadDeg(k.i,o):'';kadSon(y||'')}else kadSon(kadKoy(k.i,h))}
+document.addEventListener('pointerup',kdBit);document.addEventListener('pointercancel',kdBit);

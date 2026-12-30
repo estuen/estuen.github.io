@@ -59,7 +59,7 @@ const TARZ=[
 ['Kanat oyunu','Bekler ve kanatlarla genişler, ortalarla gol arar.','4-4-2','4-4-2',{ment:3,oyun:3,cik:1,pas:1,tempo:1,gen:2,yon:1,bit:1,kaz:1,pres:1,hat:1,sgen:1,kay:1,mar:1,mud:1}],
 ['Kaleyi kapat','Beşli savunmayla skoru korur.','4-1-4-1','5-4-1',{ment:0,oyun:2,cik:2,pas:2,tempo:0,gen:0,yon:1,bit:1,kaz:1,pres:0,hat:0,sgen:0,kay:0,mar:0,mud:1}],
 ['Dengeli','Bilinen düz ayarlar. Buradan kendi tarzını kur.','4-2-3-1','4-4-1-1',{...TAK0}]];
-function dizKur(d){G.tak.d=d;G.tak.oz=null;G.tak.rol=[];G.tak.tal={};if(G.tak.sd&&G.tak.sd.d)sdKur(G.tak.sd.d);else sdKur('');G.tak.xi=enIyi11(G.kulup,d).map(p=>p?p.i:0);tahtaSil()}
+function dizKur(d){G.tak.d=d;G.tak.oz=null;G.tak.rol=[];G.tak.tal={};if(G.tak.sd&&G.tak.sd.d)sdKur(G.tak.sd.d);else sdKur('');G.tak.xi=on1Otur(d);tahtaSil()}
 function tarzKur(i){const t=TARZ[i];G.tak.sd={d:t[3]};dizKur(t[2]);Object.assign(G.tak,t[4])}
 /* rakiplerin tarzı kulübe ve sezona göre sabittir */
 function yzTak(k,oyun){const s=[...k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,G.sezon*977),r=tohum(s),u=(a,b)=>{const x=r();return x<a?0:x<a+b?1:2};return{...TAK0,oyun,pres:u(.25,.45),hat:u(.27,.46),gen:u(.25,.45),kay:u(.25,.5),kaz:u(.22,.45),cik:u(.3,.4),sgen:u(.3,.4),mud:u(.25,.5)}}

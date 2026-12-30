@@ -13,7 +13,6 @@ function dgYer(v){const s=ben(),a=s.xi.find(x=>x.p.i===dg.o),b=s.xi.find(x=>x.p.
 
 /* ---- maç öncesi: yedekler sahanın altında, dokun ve sahada yerini göster ---- */
 const yedL=()=>{const v=new Set(benim11().map(p=>p&&p.i));return kadro(G.kulup).filter(p=>uygun(p)&&!v.has(p.i)).sort((a,b)=>b.ca-a.ca)};
-const yedC=c=>{const y=G.oy[UI.yds];return `<div class="yds ${c}">${y?`<p><b>${esc(kisa(y))}</b> kimin yerine girsin? Sahada dokun.</p>`:''}<div>${yedL().map(p=>`<button data-a="yds:${p.i}" aria-pressed="${UI.yds===p.i}"><b>${esc(kisa(p))}</b><span><i class="mvp ${MGR[p.pos[0]]}">${MK[p.pos[0]]}</i>${gucR(p.ca)}</span><small class="${p.kon<75?'orta':'sol'}">%${Math.round(p.kon)}</small></button>`).join('')}</div></div>`};
 const konM=p=>Math.min(100,p.kon+(G.dst?0:macKal())*4.4);
 function dinL(){const S=dizi(),xi=benim11(),L=yedL(),k=new Set,o=[];xi.map((p,j)=>[p,j]).filter(([p])=>p&&konM(p)<80).sort((a,b)=>a[0].kon-b[0].kon).forEach(([p,j])=>{const m=S[j][0],e=q=>q.ca*alisk(q,m)*(.74+.26*konM(q)/100),y=L.filter(q=>!k.has(q.i)&&konM(q)>konM(p)+7&&alisk(q,m)>=.88&&q.ca>=p.ca-10).sort((a,b)=>e(b)-e(a))[0];if(y){k.add(y.i);o.push([j,p,y])}});return o}
 
@@ -50,8 +49,7 @@ Object.assign(EE,{
 dc(i){dg.o=dg.o===+i?0:+i;dg.n='';ayniY(degAc);const q=document.querySelector('.dga'),f=document.querySelector('.dgf');if(q&&q.getBoundingClientRect().bottom>f.getBoundingClientRect().top)q.previousElementSibling.scrollIntoView({block:'start'})},dgi(i){dg.l=dg.l.filter(q=>q[0]!==dg.o);if(+i)dg.l.push([dg.o,+i]);dg.o=0;ayniY(degAc)},
 dgoner(){const n=dgOner(ben());dg.n=n?'':'Çıkarmaya değecek kadar yorgun oyuncu yok.';dg.o=0;ayniY(degAc)},
 degyap(){const i=M.s.indexOf(ben());if(M.lb){if(dg.l.length)lbEmir('d',dg.l);dg={o:0,l:[],n:''};return E.kapat()}for(const [c,g] of dg.l)degistir(M,i,c,g);dg={o:0,l:[],n:''};macSakla();kapat();guncelle()},
-yds(i){UI.yds=UI.yds===+i?0:+i;const e=document.querySelector('.yds>div'),x=e?e.scrollLeft:0;ciz();document.querySelectorAll('.yds>div').forEach(d=>d.scrollLeft=x)},
-dinlen(){const x=benim11().map(p=>p?p.i:0);for(const [j,,y] of dinL())x[j]=y.i;geriKoy();G.tak.xi=x;son()},
+dinlen(){geriKoy();for(const [j,,y] of dinL())kadKoy(y.i,'x'+j);son()},
 mkh(){UI.mkh=!UI.mkh;const A=ozAk();if(A&&A.m)ayniY(mtakAc);else ciz()},ozoto(){const A=ozAk();if(A)ayniY(()=>ozYaz(A,mkOto(A)))},
 tkl(i){UI.tkn={};UI.tkp=0;for(const m of G.posta)if(m.tk&&m.tk.p===+i)m.gr=1;tklAc(+i)},tkpz(i){UI.tkp=UI.tkp===+i?0:+i;const m=G.posta.find(x=>x.id===+i);ayniY(()=>tklAc(m.tk.p))},
 kabul(i){const m=G.posta.find(x=>x.id===+i),p=m.tk.p,b=m.tk.b,o=G.oy[p];let y=teklifCevap(+i,1);if(!G.oy[p]||G.oy[p].t!==G.kulup){tkKap(p);y=`${o.n} satıldı, bütçene ${para(b*.7)} eklendi.`}kapat();son();bildir(y)},
