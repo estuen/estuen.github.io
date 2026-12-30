@@ -45,7 +45,7 @@ const sansY=s=>s>=.7?'düzenli oynar':s>=.42?'sık sık oynar':s>=.2?'ara sıra 
 function oynaSans(p,k){if(G.lig.includes(k)){const o=kadro(k).filter(q=>q!==p&&q.pos.includes(p.pos[0])).map(q=>q.ca).sort((a,b)=>b-a),n={CB:2,CM:2}[p.pos[0]]||1;return kis(.75+(p.ca-yok(o[n-1],50))*.055,.06,.9)}return kis(.55+(p.ca-tkB(k).rep)*.045,.08,.92)}
 function kiraTalip(p){const r=tohum(p.i*31+G.hafta+G.sezon*50),g=yas(p)<=21?15:7,al=Object.keys(KTK).filter(k=>/^T\d/.test(k)),h=[...new Set([...G.lig,...G.alt,...(ulkesi(G.kulup)==='Türkiye'?al:[]),...YD()])].filter(k=>{const t=tkB(k);return k!==G.kulup&&p.ca>=t.rep-g&&p.ca<=t.rep+7&&(!G.tk[k]||kadro(k).length<38)}),o=[];
  const ic=h.filter(k=>ulkesi(k)===ulkesi(G.kulup)),L=[ic,ic,ic,h];for(const l of L){const m=l.filter(k=>!o.includes(k));if(m.length)o.push(m[Math.floor(r()*m.length)])}return o.map(k=>({k,s:oynaSans(p,k)})).sort((a,b)=>b.s-a.s)}
-function geriCagir(i){const p=G.oy[i];if(!p||p.ev!==G.kulup||!p.kir)return'Oyuncu kiralık değil.';if(!pencere())return'Kiralık oyuncular ancak transfer döneminde geri çağrılabilir.';p.t=G.kulup;p.kir=0;p.ev=null;p.sns=null;const v=new Set(kadro(p.t).filter(q=>q!==p).map(q=>q.no));if(v.has(p.no)){let n=2;while(v.has(n))n++;p.no=n}return''}
+function geriCagir(i){const p=G.oy[i];if(!p||p.ev!==G.kulup||!p.kir)return'Oyuncu kiralık değil.';if(!pencere())return'Kiralık oyuncular ancak transfer döneminde geri çağrılabilir.';karGel(p);p.t=G.kulup;p.kir=0;p.ev=null;p.sns=null;const v=new Set(kadro(p.t).filter(q=>q!==p).map(q=>q.no));if(v.has(p.no)){let n=2;while(v.has(n))n++;p.no=n}return''}
 
 /* ---- ekran ---- */
 const artY=p=>{const d=p.ca-yok(p.ilk,p.ca);return d>=.5?`<span class="iyi">+${d.toFixed(1).replace('.',',')}</span>`:'yeni'};

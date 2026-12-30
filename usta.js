@@ -17,11 +17,11 @@ const usSim=()=>usV(usIz(),usL()).v,usPl=t=>Math.round(usV(usIzP(t.t),usL()).v);
 function usOgren(z,k,mac){const L=usL(),r=usV(z,L);let e=r.b>=.9&&L[r.j];if(e){e.v=r.v;e.z=z}else{e={z,v:r.v,m:0};L.push(e);if(L.length>3){const d=L.slice(0,-1).sort((a,b)=>a.v-b.v)[0];L.splice(L.indexOf(d),1)}}e.v=+Math.min(100,e.v+(100-e.v)*k).toFixed(1);if(mac)e.m++}
 /* antrenmanda çalışılan: şimdiki taktik ya da seçilen plan */
 const usCal=()=>G.ant&&G.ant.usp&&(G.takt||[]).find(t=>t.ad===G.ant.usp)||null;
-function usGun(t){if(G.dst||!['cik','huc','sav'].includes(t))return;const p=usCal();usOgren(p?usIzP(p.t):usIz(),.03)}
+function usGun(t){if(G.dst||!['cik','huc','sav'].includes(t))return;const p=usCal();usOgren(p?usIzP(p.t):usIz(),.03*ekUsta())}
 function usHafta(){if(!G.us)return;const j=usV(usIz(),G.us).j,p=usCal(),q=p?usV(usIzP(p.t),G.us).j:-1;G.us.forEach((e,i)=>{if(i!==j&&i!==q&&e.v>30)e.v=+(e.v-.6).toFixed(1)})}
 /* maç: başlangıçtaki taktik çok, maç içinde geçilen taktik az öğrenilir */
 function usBas(u){u.us=usL().map(e=>({z:e.z,v:e.v}));u.uz0=usIz();u.uv0=u.uv=usV(u.uz0,u.us).v}
-function usMac(s){if(!s.us)return;usOgren(s.uz0,.15,1);if(s.xi.length>9&&s.xi.every(x=>x.xy)){const z=usIzM(s);if(usBen(z,s.uz0)<.9)usOgren(z,.05)}}
+function usMac(s){if(!s.us)return;usOgren(s.uz0,.15*ekUsta(),1);if(s.xi.length>9&&s.xi.every(x=>x.xy)){const z=usIzM(s);if(usBen(z,s.uz0)<.9)usOgren(z,.05)}}
 const usCar=v=>1+(v-US_ORTA)*USG;
 /* anGuc içinden: ustalık takımın üç gücüne de işler */
 function usGuc(s){if(!s.us)return;if(s.xi.every(x=>x.xy))s.uv=+usV(usIzM(s),s.us).v.toFixed(1);const c=usCar(s.uv);s.hu*=c;s.or*=c;s.sv*=c}

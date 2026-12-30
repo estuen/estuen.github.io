@@ -9,8 +9,8 @@ const gunEk=(s,n)=>{const d=isoD(s);d.setDate(d.getDate()+n);return Diso(d)},hGu
 function gunAnt(s,mac,once){if(mac)return'mac';const A=G.ant;if(once&&A.rs)return'din';if(A.hf&&benimMac()&&gunEk(s,1)===benimMac().t){const q=A.g[hGun(s)];return ANT[q][1]>.7?'dur':q}return A.g[hGun(s)]}
 /* bir gün ilerlet; maç gününe gelince durur */
 function gunBir(){const K=G.kp;if(G.gun>=K.gd)return 0;const e=G.gun;G.gun=gunEk(e,1);const mg=G.gun===K.gd&&!!benimMac(),t=gunAnt(G.gun,mg,e===K.sm),A=G.ant,S=ANT[t]||['',0,1.2,[]],f=(yok(K.ar,7)<=4?.7:1)/7/1.1;
- for(const p of kadro(G.kulup)){const y=yok(p.tyk,1),kn=p.kon;p.kon=+Math.min(100,p.kon+f*(24+(p.pos[0]==='GK'?20:oz(p,10)*.75))*S[2]*[1.15,1,.82][y]).toFixed(1);if(t==='din')p.mor=Math.min(100,p.mor+.4);
-  if(S[1]>.5&&!p.sak&&rnd()<.0005*S[1]*[.5,1,1.6][y]*(kn<75?1+(75-kn)/15:1)){p.sak=rnd()<.7?ri(1,2):ri(3,6);postaAt('Antrenmanda sakatlık: '+p.n,`${S[0]} çalışmasında sakatlandı, yaklaşık ${p.sak} hafta yok.${kn<75?' Yorgunken çalışıyordu, yükünü azaltmak bunu önler.':''}`,{o:p.i})}}
+ for(const p of kadro(G.kulup)){const y=yok(p.tyk,1),kn=p.kon;p.kon=+Math.min(100,p.kon+f*(24+(p.pos[0]==='GK'?20:oz(p,10)*.75))*S[2]*tesTop()*[1.15,1,.82][y]).toFixed(1);if(t==='din')p.mor=Math.min(100,p.mor+.4);
+  if(S[1]>.5&&!p.sak&&rnd()<.0005*ekRis()*S[1]*[.5,1,1.6][y]*(kn<75?1+(75-kn)/15:1)){p.sak=ekSak(rnd()<.7?ri(1,2):ri(3,6));postaAt('Antrenmanda sakatlık: '+p.n,`${S[0]} çalışmasında sakatlandı, yaklaşık ${p.sak} hafta yok.${kn<75?' Yorgunken çalışıyordu, yükünü azaltmak bunu önler.':''}`,{o:p.i})}}
  if(!mg){A.n++;A.yk+=S[1];if(S[1])A.sy[t]=(A.sy[t]||0)+1;if(S[4])A.uy[S[4]]=kis(A.uy[S[4]]+1+(100-A.uy[S[4]])*.09,0,100);usGun(t)}return 1}
 function gunTamam(){if(!G.ant)antKur();if(!G.gun||G.gun>G.kp.gd||gunNo(G.kp.gd)-gunNo(G.gun)>45)G.gun=G.kp.gd;let n=0;while(gunBir())n++;return n}
 /* haftalık gelişim ağırlıkları: ortalaması 1 */

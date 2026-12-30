@@ -1,0 +1,44 @@
+// KULÜBE kariyer: kupa dolabı, kulüp rekorları ve efsaneler, hepsi senin döneminden.
+// G.efs={kulüp:{oyuncu no:[ad,maç,gol,asist,kupa,ilk sezon,son sezon]}} biten sezonlar; G.rek={kulüp:{...}} rekorlar.
+const EFS=400,efP=e=>e[1]+e[2]*2+e[3]*1.5+e[4]*15,sezA=s=>`${s}-${String(s+1).slice(2)}`;
+/* eski kayıtlarda oyuncuların geçmişinden kurulur */
+function efsL(){if(G.efs)return G.efs;const F=G.efs={};for(const g of G.gecmis){const L=F[g.kulup]||(F[g.kulup]={});for(const p of Object.values(G.oy))for(const q of p.gec||[])if(q[0]===g.sezon&&q[1]===g.kulupAd)efsEk(L,p,q[2],q[3],q[4],karKupa(g.sezon,g.kulup).length,g.sezon)}for(const k in F)efsKirp(F[k]);return F}
+function efsEk(L,p,m,g,a,ku,s){const e=L[p.i]||(L[p.i]=[p.n,0,0,0,0,s,s]);e[1]+=m;e[2]+=g;e[3]+=a;if(m>4)e[4]+=ku;e[5]=Math.min(e[5],s);e[6]=Math.max(e[6],s)}
+function efsKirp(L){const l=Object.keys(L).sort((a,b)=>efP(L[b])-efP(L[a]));for(const i of l.slice(60))delete L[i]}
+/* oyuncunun bu sezon bizdeki maçı, golü, asisti; e0: gelmeden önceki sayıları */
+const karTop=p=>{const q=p.sk||{m:0,g:0,a:0};return[p.st.m+q.m,p.st.g+q.g,p.st.a+q.a]},karSt=p=>{const e=p.e0||[0,0,0];return karTop(p).map((x,i)=>Math.max(0,x-e[i]))},karGel=p=>{const t=karTop(p);if(t[0])p.e0=t;else delete p.e0};
+/* bizden ayrılan oyuncunun emeği o an yazılır */
+function karGit(p,k=G.kulup){if(G.dst||!G.kp)return;const [m,g,a]=karSt(p);if(m){const L=efsL()[k]||(G.efs[k]={});efsEk(L,p,m,g,a,0,G.sezon)}karGel(p)}
+const karKupa=(s,k)=>{const z=(G.muze||[]).find(q=>q.s===s);return z?['LIG','K',...AVR].filter(c=>z[c]===k):[]};
+/* bu sezon dahil liste */
+function efsSim(k){const L={},F=efsL()[k]||{};for(const i in F)L[i]=[...F[i]];if(k===G.kulup)for(const p of kadro(k)){const [m,g,a]=karSt(p);if(m)efsEk(L,p,m,g,a,0,G.sezon)}return Object.keys(L).map(i=>({i:+i,e:L[i]}))}
+const rekL=k=>{const R=G.rek||(G.rek={});if(!R[k]){const r=R[k]={n:0,cy:0,cg:0};for(const g of G.gecmis)if(g.kulup===k&&(!r.pu||g.puan>r.pu[0]))r.pu=[g.puan,g.sezon];for(const t of G.tr||[]){if(t[2]===k&&t[3]&&(!r.al||t[3]>r.al[1]))r.al=[t[0],t[3],t[4]];if(t[1]===k&&t[3]&&(!r.sa||t[3]>r.sa[1]))r.sa=[t[0],t[3],t[4]]}}return R[k]};
+/* maçtan sonra */
+function karMac(M,b){if(M.dst)return;const k=G.kulup,r=rekL(k),a=M.sk[b],y=M.sk[1-b],f=a-y,o=M.s[1-b].k,eski=r.n>14,kir=(B,m)=>eski&&postaAt('Kulüp rekoru: '+B,m,{y:'kulup',g:'h'});r.n++;
+ if(f>0&&(!r.fg||f>r.fg[0]||f===r.fg[0]&&a>r.fg[1])){if(r.fg&&f>r.fg[0]&&f>3)kir('en farklı galibiyet',`${tAd(o)} maçını ${a}-${y} kazandın. Senin döneminin en farklı galibiyeti.`);r.fg=[f,a,y,o,G.sezon]}
+ if(f<0&&(!r.fy||f<r.fy[0]))r.fy=[f,a,y,o,G.sezon];r.cg=f>0?r.cg+1:0;r.cy=f<0?0:r.cy+1;
+ for(const [c,q,ad] of [['cg','gs','galibiyet serisi'],['cy','ys','yenilmezlik serisi']])if(r[c]&&(!r[q]||r[c]>r[q][0])){if(r[q]&&r[c]===r[q][0]+1&&r[c]>(c==='cg'?5:9)&&!r[c+'h']){kir(ad,`Üst üste ${r[c]} maçtır ${c==='cg'?'kazanıyorsun':'yenilmiyorsun'}. Eski rekor ${r[q][0]} maçtı.`);r[c+'h']=1}r[q]=[r[c],G.sezon]}if(!r.cg)r.cgh=0;if(!r.cy)r.cyh=0;
+ for(const x of M.s[b].xi.concat(M.s[b].cik))if(x.g>1&&(!r.mg||x.g>r.mg[1])){if(r.mg&&x.g>2)kir('bir maçta en çok gol',`${x.p.n}, ${tAd(o)} maçında ${x.g} gol attı.`);r.mg=[x.p.n,x.g,o,G.sezon]}
+ if(!M.tar&&!b&&(!r.sey||M.sey>r.sey[0]))r.sey=[M.sey,o,G.sezon]}
+/* transfer: tasi() içinden, taşınmadan önce */
+function karTr(p,k,b){if(G.dst||!G.kp)return;if(p.t===G.kulup&&k!==p.t)karGit(p);else if(k===G.kulup)karGel(p);if(!b)return;const q=k===G.kulup?'al':p.t===G.kulup?'sa':0;if(!q)return;const r=rekL(G.kulup);if(!r[q]||b>r[q][1])r[q]=[p.n,yuv(b),G.sezon]}
+/* sezon sonu, istatistikler sıfırlanmadan önce: G.sezon hâlâ biten sezon */
+function karSezon(oz,k){const L=efsL()[k]||(G.efs[k]={}),r=rekL(k),ku=karKupa(oz.sezon,k),bi=[];for(const p of kadro(k)){const [m,g,a]=karSt(p);if(!m)continue;const e0=L[p.i]?efP(L[p.i]):0;efsEk(L,p,m,g,a,ku.length,oz.sezon);if(e0<EFS&&efP(L[p.i])>=EFS)bi.push(p.n);if(g&&(!r.sg||g>r.sg[1]))r.sg=[p.n,g,oz.sezon];if(!oz.ben||g>oz.ben[1])oz.ben=[p.n,g]}
+ if(!r.pu||oz.puan>r.pu[0])r.pu=[oz.puan,oz.sezon];oz.ku=ku;efsKirp(L);return bi}
+/* sezon ortasında ayrılınca o güne kadarki emek yazılır */
+function karAyril(k){if(!k||!G.kp||!G.tk[k])return;for(const p of kadro(k))karGit(p,k);if(G.efs&&G.efs[k])efsKirp(G.efs[k])}
+
+/* ---- ekran ---- */
+const KPR={LIG:['#f0b92e','#a87608'],K:['#d5dae0','#7d8792'],CL:['#c4d6f2','#4a6da8'],EL:['#f2a65a','#a85a12'],ECL:['#8fd3a4','#2f7d4b']};
+const kpS=c=>`<svg viewBox="0 0 48 60" aria-hidden="true"><path d="M12 6h24v14c0 9-5 15-12 15s-12-6-12-15z" fill="${KPR[c][0]}"/><path d="M24 6h12v14c0 9-5 15-12 15z" fill="${KPR[c][1]}" opacity=".35"/><path d="M12 10H5c0 9 3 13 9 14M36 10h7c0 9-3 13-9 14" fill="none" stroke="${KPR[c][0]}" stroke-width="3"/><path d="M21 34h6v10h-6z" fill="${KPR[c][1]}"/><path d="M13 44h22v8H13z" fill="${KPR[c][0]}"/><path d="M13 49h22v3H13z" fill="${KPR[c][1]}"/></svg>`;
+/* kazanılan kupalar: [tür, ad, sezonlar] */
+function karDolap(){const o={};for(const z of G.muze||[]){const g=G.gecmis.find(q=>q.sezon===z.s),k=g?g.kulup:z.s===G.sezon?G.kulup:'';for(const c of ['LIG','K',...AVR])if(k&&z[c]===k){const u=z.u||(g?'Türkiye':G.ulke)||'Türkiye',ad=c==='LIG'?UB[u].lig:c==='K'?UB[u].kupa:TN[c],q=o[c+ad]||(o[c+ad]=[c,ad,[]]);q[2].push(z.s)}}return Object.values(o)}
+function kariyerC(bil,alt_){const K=G.kariyer,k=G.kulup,D_=karDolap(),r=rekL(k),es=UI.efs||'p',L=efsSim(k),f={p:x=>efP(x.e),g:x=>x.e[2],m:x=>x.e[1]}[es],l=L.filter(x=>f(x)>0).sort((a,b)=>f(b)-f(a)||efP(b.e)-efP(a.e)).slice(0,10),n=topla(D_,x=>x[2].length),
+ R=[['En farklı galibiyet',r.fg&&`${r.fg[1]}-${r.fg[2]}`,r.fg&&`${tAd(r.fg[3])}, ${sezA(r.fg[4])}`],['En ağır yenilgi',r.fy&&`${r.fy[1]}-${r.fy[2]}`,r.fy&&`${tAd(r.fy[3])}, ${sezA(r.fy[4])}`],['Galibiyet serisi',r.gs&&r.gs[0]+' maç',r.gs&&sezA(r.gs[1])],['Yenilmezlik serisi',r.ys&&r.ys[0]+' maç',r.ys&&sezA(r.ys[1])],['Bir maçta en çok gol',r.mg&&r.mg[1]+' gol',r.mg&&`${r.mg[0]}, ${tAd(r.mg[2])} maçı`],['Bir sezonda en çok gol',r.sg&&r.sg[1]+' gol',r.sg&&`${r.sg[0]}, ${sezA(r.sg[2])}`],['En yüksek puan',r.pu&&r.pu[0]+' puan',r.pu&&sezA(r.pu[1])],['En pahalı alış',r.al&&para(r.al[1]),r.al&&`${r.al[0]}, ${sezA(r.al[2])}`],['En pahalı satış',r.sa&&para(r.sa[1]),r.sa&&`${r.sa[0]}, ${sezA(r.sa[2])}`],['Rekor seyirci',r.sey&&r.sey[0].toLocaleString('tr-TR'),r.sey&&`${tAd(r.sey[1])} maçı`]].filter(x=>x[1]);
+ return `<div class="iki"><div><section><h2>${esc(G.td)}</h2>${bil([[K.o,'Maç'],[K.g,'Galibiyet'],[K.b,'Beraberlik'],[K.m,'Mağlubiyet'],[n,'Kupa']])}</section>
+ <section><h2>Kupa dolabı</h2>${D_.length?`<div class="dlp">${D_.map(x=>`<div>${kpS(x[0])}<b>${x[2].length>1?x[2].length+' kez':'1 kez'}</b><span>${esc(x[1])}</span><small>${x[2].slice(0,3).map(sezA).join(', ')}${x[2].length>3?'...':''}</small></div>`).join('')}</div>`:`<div class="dlp bos">${['LIG','K','CL'].map(c=>`<div>${kpS(c)}</div>`).join('')}</div><p class="sol">Dolap henüz boş. Kazandığın kupalar buraya dizilir.</p>`}</section>
+ <section><h2>Sezonların</h2>${G.gecmis.length?`<table><thead><tr><th>Sezon</th><th>Sıra</th><th>Puan</th><th class="sl">Kazandığın</th></tr></thead>${G.gecmis.map(g=>{const q=karKupa(g.sezon,g.kulup);return `<tr><td>${sezA(g.sezon)}<br><span class="mv">${esc(g.kulupAd)}</span></td><td>${g.sira}.</td><td>${g.puan}</td><td class="sl" style="white-space:normal">${q.length?`<b>${q.map(c=>c==='LIG'?'Şampiyonluk':c==='K'?'Kupa':TN[c]).join(', ')}</b>`:'-'}</td></tr>`}).join('')}</table>`:'<p class="sol">Biten sezonların burada listelenir.</p>'}</section></div>
+ <div><section><h2>${esc(tAd(k))} efsaneleri</h2><p class="sol kucuk">Senin döneminde oynayanlar. Maç, gol, asist ve kupa toplayan efsane olur.</p>${secB('efs',[['p','Efsane'],['g','Gol'],['m','Maç']],es)}${l.length?`<table><thead><tr><th>Oyuncu</th><th>Maç</th><th>Gol</th><th>Asist</th></tr></thead>${l.map(({i,e})=>`<tr ${G.oy[i]?`data-a="oyuncu:${i}"`:''}><td class="ad"><b>${esc(e[0])}</b>${efP(e)>=EFS?' <span class="et ef">Efsane</span>':''}<br><span class="mv">${G.oy[i]&&G.oy[i].t===k?'Hâlâ bizde':'Ayrıldı'}${e[4]?`, ${e[4]} kupa`:''}${es==='p'&&efP(e)<EFS?`, efsaneliğe %${Math.round(efP(e)/EFS*100)}`:''}</span></td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('')}</table>`:'<p class="sol">Maç oynadıkça liste dolar.</p>'}</section>
+ ${R.length?`<section><h2>Kulüp rekorların</h2><table>${R.map(x=>`<tr><td style="white-space:normal">${x[0]}<br><span class="mv">${esc(x[2])}</span></td><td><b>${x[1]}</b></td></tr>`).join('')}</table></section>`:''}
+ ${G.muze.length?kat('muz','Bütün şampiyonlar',G.muze.map(z=>`<h3>${sezA(z.s)}</h3><table>${['LIG','K',...AVR].filter(c=>z[c]).map(c=>`<tr class="${z[c]===G.kulup?'ben':''}"><td>${c==='LIG'?UB[z.u||'Türkiye'].lig:c==='K'?UB[z.u||'Türkiye'].kupa:TN[c]}</td><td>${esc(tAd(z[c]))} ${arma(z[c],1)}</td></tr>`).join('')}</table>`).join('')):''}${alt_}</div></div>`}
+Object.assign(EE,{efs(v){UI.efs=v;ciz()}});
