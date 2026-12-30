@@ -34,27 +34,27 @@ const rolS=m=>RS[m]||RS[m==='RB'||m==='LB'?'FB':'WG'];
 function savUyum(p,m,r){const R=rolS(m)[r];if(!r||!R||(p.pos[0]==='GK')!==(m==='GK'))return 1;return kis(1+(topla(R[2],i=>p.oz[i])/R[2].length-((p.ca-50)*.25+11.5))*.012,.93,1.05)}
 /* takım talimatları: [anahtar, ad, seçenekler, başlangıç, açıklamalar] */
 const TAL={h:[
-['ment','Anlayış',MENT,2,['Neredeyse hiç çıkmayız.','Önce kalemizi koruruz.','Risk ve güvenlik dengede.','Daha çok oyuncuyla çıkarız, arkada boşluk olur.','Her şeyi öne yığarız, arkamız açılır.']],
-['oyun','Oyun tarzı',OYUN,0,['Fırsata göre oynarız.','Top bizde kalsın. Orta saha güçlenir.','Topu bırakır, boşluğa çıkarız. Hücuma çıkan rakibe karşı iyi.','Kanattan ortalarla geliriz.']],
-['cik','Kaleden çıkış',['Kısa','Karma','Uzun'],1,['Pası iyi takımda orta sahayı güçlendirir, önde basan rakibe karşı riskli.','Duruma göre.','Önde basan rakibin üstünden atlar ama topu kaybettirir.']],
-['pas','Pas',PAS,1,['Pası iyi takım ister.','Duruma göre.','Hızlı ya da kafası iyi santrfor ister.']],
-['tempo','Tempo',TEMPO,1,['Az pozisyon, az yorgunluk.','Normal hız.','İki kalede de pozisyon artar, takım yorulur.']],
-['gen','Hücum genişliği',GEN,1,['Ortadan geliriz.','Dengeli.','Kanat ve bek ister.']],
-['yon','Hücum yönü',['Soldan','Dengeli','Sağdan'],1,['Sol kanadımız rakibin sağından güçlüyse kazandırır.','İki kanat da kullanılır.','Sağ kanadımız rakibin solundan güçlüyse kazandırır.']],
-['bit','Son bölge',['Erken şut','Karma','Sabırlı'],1,['Daha çok ama daha zor şut. Geride bekleyen rakibe karşı iyi.','Duruma göre.','Az ama daha net pozisyon.']],
-['kaz','Topu kazanınca',['Topu tut','Karma','Hızlı çık'],1,['Önce topu sakla, sonra çık.','Duruma göre.','Dağınık yakalanan rakibi cezalandırır.']]],
+['ment','Anlayış',MENT,2,['Neredeyse hiç çıkmayız.','Önce kalemizi koruruz.','Risk ve güvenlik dengede.','Daha çok oyuncuyla çıkarız.','Her şeyi öne yığarız.']],
+['oyun','Oyun tarzı',OYUN,0,['Fırsata göre oynarız.','Top bizde kalsın.','Topu bırakır, boşluğa çıkarız.','Kanattan ortalarla geliriz.']],
+['cik','Kaleden çıkış',['Kısa','Karma','Uzun'],1,['Kaleci yakına oynar, geriden pasla çıkarız.','Duruma göre.','Kaleci topu ileriye vurur.']],
+['pas','Pas',PAS,1,['Yakındakine oynarız.','Duruma göre.','İleriye, uzağa oynarız.']],
+['tempo','Tempo',TEMPO,1,['Acele etmeyiz.','Normal hız.','Topu çabuk dolaştırırız.']],
+['gen','Hücum genişliği',GEN,1,['Ortadan geliriz.','Dengeli.','Çizgiye yayılırız.']],
+['yon','Hücum yönü',['Soldan','Dengeli','Sağdan'],1,['Ağırlık sol kanatta.','İki kanat da kullanılır.','Ağırlık sağ kanatta.']],
+['bit','Son bölge',['Erken şut','Karma','Sabırlı'],1,['Gördüğümüz yerden vururuz.','Duruma göre.','Net pozisyon ararız.']],
+['kaz','Topu kazanınca',['Topu tut','Karma','Hızlı çık'],1,['Önce topu sakla, sonra çık.','Duruma göre.','Topu kapar kapmaz ileri çıkarız.']]],
 s:[
-['pres','Pres',PRES,1,['Kendi yarımızda bekleriz.','Orta alanda karşılarız.','Kaleciye kadar basarız. Yorar, kart getirir.']],
-['hat','Savunma hattı',HAT,1,['Arkaya top atılmaz ama orta saha rakibe kalır.','Dengeli.','Orta sahayı sıkıştırır, yavaş savunmada tehlikeli.']],
-['sgen','Savunma genişliği',['Dar','Normal','Geniş'],1,['Ortadan gelen rakibe karşı iyi, kanatlar açılır.','Dengeli.','Kanattan gelen rakibe karşı iyi, orta açılır.']],
-['kay','Topu kaybedince',['Geri çekil','Karma','Hemen bas'],1,['Düzene hızlı döneriz.','Duruma göre.','Topu hemen geri isteriz. Yorar, hızlı çıkan rakip delebilir.']],
-['mar','Markaj',['Alan','Karma','Adam adama'],1,['Yer tutması iyi savunma ister.','Karışık.','Hızlı savunma ister, biraz yorar.']],
-['mud','Müdahale',['Temkinli','Normal','Sert'],1,['Az faul, az kart.','Normal.','Savunma sertleşir, faul ve kart artar.']]]};
+['pres','Pres',PRES,1,['Kendi yarımızda bekleriz.','Orta alanda karşılarız.','Kaleciye kadar basarız.']],
+['hat','Savunma hattı',HAT,1,['Kaleye yakın dururuz.','Dengeli.','Orta sahaya yakın dururuz.']],
+['sgen','Savunma genişliği',['Dar','Normal','Geniş'],1,['Savunma ortada toplanır.','Dengeli.','Savunma kenarlara açılır.']],
+['kay','Topu kaybedince',['Geri çekil','Karma','Hemen bas'],1,['Düzene hızlı döneriz.','Duruma göre.','Topu hemen geri isteriz.']],
+['mar','Markaj',['Alan','Karma','Adam adama'],1,['Herkes bölgesini tutar.','Karışık.','Herkes adamını tutar.']],
+['mud','Müdahale',['Temkinli','Normal','Sert'],1,['Ayakta kalırız.','Normal.','Kaymaktan çekinmeyiz.']]]};
 const TAK0={};for(const f in TAL)for(const t of TAL[f])TAK0[t[0]]=t[3];
 /* hazır tarzlar */
 const TARZ=[
 ['Önde baskı','Topu kaybettiği yerde geri almaya çalışan, yüksek tempolu takım.','4-3-3','4-3-3',{ment:3,oyun:0,cik:0,pas:1,tempo:2,gen:1,yon:1,bit:1,kaz:2,pres:2,hat:2,sgen:0,kay:2,mar:1,mud:2}],
-['Sabırlı pas','Topa sahip olan, rakibi yoran takım. Pas kalitesi ister.','3-2-4-1','4-4-2',{ment:2,oyun:1,cik:0,pas:0,tempo:0,gen:2,yon:1,bit:2,kaz:0,pres:1,hat:2,sgen:1,kay:2,mar:0,mud:1}],
+['Sabırlı pas','Topa sahip olan, rakibi yoran takım.','3-2-4-1','4-4-2',{ment:2,oyun:1,cik:0,pas:0,tempo:0,gen:2,yon:1,bit:2,kaz:0,pres:1,hat:2,sgen:1,kay:2,mar:0,mud:1}],
 ['Kontra atak','Geride bekler, topu kapınca hızlı çıkar.','4-2-3-1','4-5-1',{ment:1,oyun:2,cik:2,pas:2,tempo:2,gen:1,yon:1,bit:1,kaz:2,pres:0,hat:0,sgen:0,kay:0,mar:1,mud:1}],
 ['Kanat oyunu','Bekler ve kanatlarla genişler, ortalarla gol arar.','4-4-2','4-4-2',{ment:3,oyun:3,cik:1,pas:1,tempo:1,gen:2,yon:1,bit:1,kaz:1,pres:1,hat:1,sgen:1,kay:1,mar:1,mud:1}],
 ['Kaleyi kapat','Beşli savunmayla skoru korur.','4-1-4-1','5-4-1',{ment:0,oyun:2,cik:2,pas:2,tempo:0,gen:0,yon:1,bit:1,kaz:1,pres:0,hat:0,sgen:0,kay:0,mar:0,mud:1}],

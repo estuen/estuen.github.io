@@ -21,8 +21,11 @@ const bekler=p=>(p.tk||p.is||p.odt)&&!p.ok,anlS=()=>Object.keys(G.anlasma).filte
 const rozS=(b,k)=>G.dst?0:b==='ana'&&k==='mes'?G.posta.filter(p=>bekler(p)&&!p.tk).length+tkGr().length:b==='kadro'&&k==='oda'?G.posta.filter(p=>p.odt&&!p.ok).length:b==='transfer'&&k==='gorus'?anlS().length+tkGr().length:0;
 const roz=n=>n?`<i>${n}</i>`:'',navR=b=>b==='ana'?rozS('ana','mes'):b==='transfer'?anlS().length:0;
 const altL=b=>{const B=BLM.find(x=>x[0]===b);return B?B[2].filter(x=>!G.dst||x[0]!=='rakip'):[]};
-const altD=(b,uz)=>altL(b).map(([k,ad,i,u])=>`<button data-a="git:${b}:${k}" ${u&&!uz?`aria-label="${u}"`:''} ${k===altY(b)?'aria-current="page"':''}>${IKON[i]}<span>${uz&&u||ad}</span>${roz(rozS(b,k))}</button>`).join('');
-const smgC=b=>altL(b).length?`<div class="smg">${altD(b)}</div>`:'';
+/* telefonda dar menüye sığsın diye iki sayfa ana sayfasının altında durur; yan çevrilince ve bilgisayarda hepsi görünür */
+const GRP={bolge:['',['Tüm saha','Bölge bölge']],duran:['set',['Hücum setleri','Duran toplar']]};
+const altD=(b,uz)=>altL(b).map(([k,ad,i,u])=>`<button data-a="git:${b}:${k}" class="${GRP[k]?'gz':GRP[altY(b)]&&GRP[altY(b)][0]===k&&b==='taktik'?'ga':''}" ${u&&!uz?`aria-label="${u}"`:''} ${k===altY(b)?'aria-current="page"':''}>${IKON[i]}<span>${uz&&u||ad}</span>${roz(rozS(b,k))}</button>`).join('');
+const grpC=b=>{const a=altY(b),g=b==='taktik'&&Object.keys(GRP).find(k=>k===a||GRP[k][0]===a);return g?`<div class="sg gsg">${[GRP[g][0],g].map((k,i)=>`<button data-a="git:taktik:${k}" aria-pressed="${a===k}">${GRP[g][1][i]}</button>`).join('')}</div>`:''};
+const smgC=b=>altL(b).length?`<div class="smg">${altD(b)}</div>${grpC(b)}`:'';
 /* S: [bölüm, ad, simge, rozet] */
 const navC=S=>`<nav aria-label="Bölümler"><div>${S.map(([k,ad,i,n])=>`<button data-a="git:${k}" ${UI.ek===k?'aria-current="page"':''}>${IKON[i]}<span>${ad}</span>${roz(n)}</button>${UI.ek===k&&altL(k).length?`<div class="nas">${altD(k,1)}</div>`:''}`).join('')}</div></nav>`;
 
@@ -53,11 +56,11 @@ function isler(){const L=[],e=(r,b,y,a)=>L.push([r,b,y,a]),k=G.kulup,t=G.tk[k],b
  if(bm){if(xi.some(p=>!p))e(2,'Sahaya çıkacak 11 oyuncun yok','Dokun, altyapıdan tamamlayalım','eksik');
   const d=G.tak.xi.map((i,j)=>[G.oy[i],xi[j]]).filter(([p,q])=>p&&q&&p.t===k&&!uygun(p)),y=xi.filter(p=>p&&p.kon+kl*4.4<76);
   if(d.length===1)e(1,`${kisa(d[0][0])} ${d[0][0].sak?'sakat':'cezalı'}`,`Yerine ${kisa(d[0][1])} oynayacak`,'git:taktik');else if(d.length)e(1,`${d.length} oyuncun bu maçta yok`,ad(d.map(x=>x[0])),'git:taktik');
-  if(y.length)e(1,y.length>1?`${y.length} oyuncu maça yorgun çıkacak`:`${kisa(y[0])} maça yorgun çıkacak`,y.length>1?ad(y):'Dinlendirmeyi düşün','git:taktik');
-  const K=onMac();if(K){const r=K.s.find(s=>!s.ben),l=anCev(K.s.find(s=>s.ben),r),n=l.filter(x=>x[1]).length;if(n<l.length)e(1,'Rakibe hazırlan',`${tAd(r.k)} raporuna bak, okuma ${n}/${l.length}`,'git:taktik:rakip')}}
+  if(y.length)e(1,y.length>1?`${y.length} oyuncu maça yorgun çıkacak`:`${kisa(y[0])} maça yorgun çıkacak`,y.length>1?ad(y):`Kondisyonu %${Math.round(y[0].kon)}`,'git:taktik');
+  }
  if(pencere()&&pencereH()===1)e(1,'Transfer dönemi kapanıyor','Son 1 hafta','git:transfer');
  if(G.hafta>=penH()[1]){const s=kadro(k).filter(p=>p.sz===G.sezon+1&&!p.kir&&!p.on&&p.ca>=t.rep-4);if(s.length)e(1,s.length>1?`${s.length} önemli oyuncunun sözleşmesi bitiyor`:`${kisa(s[0])} sözleşmesinin sonunda`,'Yenilemezsen bedelsiz ayrılır','git:kadro:plan')}
- if(bm&&!xi.some(p=>!p)){const o=ekpOner();if(o.length)e(1,'Yardımcının önerisi var',`${kisa(o[0].p)} yerine ${kisa(o[0].q)}: ${o[0].y}`,'kulgit:e')}const eb=Object.keys(EKR).filter(r=>!ekpL()[r]);if(eb.length)e(1,`${EKR[eb[0]][0]} arıyoruz`,'Bu görev boş','kulgit:e');
+ const eb=Object.keys(EKR).filter(r=>!ekpL()[r]);if(eb.length)e(1,`${EKR[eb[0]][0]} arıyoruz`,'Bu görev boş','kulgit:e');
  if(t.kasa<0)e(1,'Kasa ekside',para(t.kasa),'git:ana:kulup');if(G.guven<25)e(1,'Koltuğun tehlikede',`Yönetim güveni %${Math.round(G.guven)}`,'git:ana:kulup');
  return L.sort((a,b)=>b[0]-a[0])}
 /* eksik kadroyu altyapıdan 11'e tamamlar; genç takımda uygun kimse yoksa yeni genç gelir */

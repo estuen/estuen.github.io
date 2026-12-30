@@ -1,8 +1,8 @@
 // KULÜBE taktik tahtası: topun bulunduğu bölgeye göre elle diziliş, hücum setleri, korner düzenleri.
 // G.tak.bol={h:[3 tahta],s:[3 tahta]}; tahta: 11 yer için [x,y], y=0 kendi kalemiz. Boş olan tahta otomatik kurulur.
 const BLG=[['1. bölge','kendi kalemizin önü'],['2. bölge','orta saha'],['3. bölge','rakip kalenin önü']];
-const BLY={h:['Kaleden çıkış. Boş adam bulursan baskıyı kırarsın, top kaybında arkada kimse kalmazsa yanarsın.','Topu ileri taşıma. Hatların arasına ve kanatlara adam koymak orta sahayı kazandırır.','Yerleşik hücum. Ceza sahasına çok adam sokarsan gol şansı artar ama kontraya açılırsın.'],
-s:['Rakip kalemize yüklenirken. Ceza sahasını kapat, ama ileride adam kalmazsa kontraya çıkamazsın.','Rakip orta sahada oyun kurarken. Orta mı kapanacak, kanat mı, sen seç.','Rakip kalesinden çıkarken. Önde basarsan çıkamazlar, arkan boş kalırsa uzun topla geçerler.']};
+const BLY={h:['Kaleden çıkarken.','Topu ileri taşırken.','Rakip ceza sahasına yerleşince.'],
+s:['Rakip kalemize yüklenirken.','Rakip orta sahada oyun kurarken.','Rakip kalesinden çıkarken.']};
 const OTO={h:[[8,.76],[12,.86],[34,.62]],s:[[1,.7],[6,1],[20,1]]},KLY={h:[5,13,24],s:[4,7,16]};
 function otoT(l,f,z,t){t=t||{};const [a,b]=OTO[f][z],v=k=>yok(t[k],1)-1,g=v(f==='h'?'gen':'sgen');
  return l.map(([m,x,y])=>{if(m==='GK')return[50,KLY[f][z]];let Y=a+y*b;if(f==='s')Y+=v('hat')*(z?4:2)+(z===2?v('pres')*5:0);else if(z===2&&(m==='RB'||m==='LB'))Y+=8;return[Math.round(kis(50+(x-50)*(1+g*.09),5,95)),Math.round(kis(Y,7,94))]})}
@@ -71,7 +71,6 @@ const SKL=['Az','Normal','Sık'];
 /* p: üç oyuncu, q: üç yer, tk: rakibin talimatları, u: hücum uyumu */
 function setHes(k,p,q,tk,u){const K=KLP[k],at=kis(topla([0,1,2],i=>topla(K[3][i],o=>oz(p[i],o))/K[3][i].length-((p[i].ca-50)*.25+10.2))*.018,-.09,.12),ye=(K[6](...q)-.62)*.3,ra=tk?K[7](o=>yok(tk[o],1)-1)*.05:0;const v=at+ye+ra;return{at,ye,ra,q:kis(1+(v>0?v*(.55+.45*u/100):v),.8,1.2)}}
 const setP=S=>{const xi=benim11();return S.y.map(i=>xi[i])},uyV=k=>G.ant?G.ant.uy[k]:50;
-function setKal(S,tk){const p=setP(S),b=tahta('h',2);return p.some(x=>!x)?null:setHes(S.k,p,S.y.map(i=>b[i]),tk,uyV('huc'))}
 /* bu kalıp için en uygun üçlü */
 function setOto(k){const xi=benim11(),b=tahta('h',2),l=[1,2,3,4,5,6,7,8,9,10].filter(i=>xi[i]&&xi[i].pos[0]!=='GK');let en=-9,y=[8,7,10];for(const a of l)for(const c of l)if(c!==a)for(const d of l)if(d!==a&&d!==c){const h=setHes(k,[xi[a],xi[c],xi[d]],[b[a],b[c],b[d]],null,100),v=h.at+h.ye;if(v>en){en=v;y=[a,c,d]}}return y}
 /* maçta sıradaki açık oyun atağı bir setle mi geldi */
