@@ -34,6 +34,8 @@ function hkKur(M,i,o){const h=hkRas(M,i),s=M.s[i],r=M.s[1-i],{x,as,ST,tur}=o,kl=
   else if(as){const t=[...hkTah(s,as,'h',2)],kn=Math.abs(t[0]-50)>22;if(o.kafa&&kn){t[1]=Math.max(t[1],84);t[0]=t[0]<50?Math.min(t[0],16):Math.max(t[0],84)}A.push([0,as.i,t[0],t[1],o.kafa?`${ad(as)} ortaladı`:kn?`${ad(as)} içeri çevirdi`:yok(r.tak.hat,1)>1?`${ad(as)} ${ks?'araya bıraktı':'savunmanın arkasına attı'}`:`${ad(as)} son pası verdi`])}
   else{const t=hkTah(s,x,'h',2);if(a!==x)A.push([0,x.i,t[0],Math.min(t[1],78),`${ad(x)} adamını geçti`])}
   const g=1-Math.min(1,o.xg/.28);V=o.kafa?[50+(V[0]-50)*.3,90]:ST&&ST.k==='uza'?[V[0],Math.min(V[1],78)]:[50+(V[0]-50)*(.35+.4*g),93-g*17]}
+ /* kalenin önündeki adam topu geriye taşımaz: ortadaki adımlar bir sonrakinden ileride olamaz */
+ if(!/pen|fr|kor|utac/.test(tur)){let y=ST&&(ST.k==='uza'||ST.k==='duv')?Math.min(80,V[1]+3):V[1]-3;for(let j=A.length-1;j>=0;j--){const q=A[j];if(q[0])break;if(Math.abs(q[2]-50)<25)q[3]=Math.min(q[3],y);y=Math.min(q[3]+4,y)}}
  A.push([0,x.i,V[0],V[1],o.kafa?`${ad(x)} kafayı vurdu`:`${ad(x)} vurdu`]);const yan=h()<.5?-1:1,E_={gol:[50+yan*4,100],kurt:[50+yan*3,97],direk:[50+yan*6,99],dis:[50+yan*14,100],blok:[50+(V[0]-50)*.6,Math.min(95,V[1]+4)]}[o.c];
  A.push([1,o.c==='kurt'&&kl?kl.i:-1,E_[0],E_[1],HKR[o.c].replace('{g}',kl?ad(kl):'Kaleci')]);
  return{i,a:A.map(q=>[q[0],q[1],Math.round(q[2]),Math.round(q[3]),q[4]]),n:hkNed(M,i,o,kap)}}
@@ -50,6 +52,13 @@ function hkNed(M,i,o,kap){const s=M.s[i],r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[k]),U
  const K=r.kp;if(s.ben&&K&&K.l!=null&&o.l!=null){if(o.l===K.l)e(.22,`${yan[o.l]==='Orta'?'Göbeği':yan[o.l]+' kanadını'} kapattılar, buradan iyi pozisyon zor.`,'');else if(o.l===2-K.l||K.l===1)e(.09,`${K.l===1?'Göbeği':yan[K.l]+' kanadını'} kapatınca burası boş kaldı.`,'')}
  if(s.ben&&s.be){if(s.be.hu>.02)e(s.be.hu+.03,'3. bölge dizilişin üstünlük kurdu.','');if(kap&&s.be.cm>.02)e(s.be.cm+.03,'Savunurken ileride bıraktığın adamlar hızlı çıkış getirdi.','')}if(r.ben&&r.be){if(r.be.rhu>.02)e(r.be.rhu+.03,'','1. bölge dizilişimiz açık verdi.');if(kap&&r.be.rcm>.02)e(r.be.rcm+.03,'','3. bölgede arkada az adam kalmıştı.')}
  return L.filter(x=>x[1]).sort((a,c)=>c[0]-a[0]).map(x=>x[1])[0]||''}
+/* ofsayt: savunma çizgisi ve atılan pasın türü belirler. Sonuca ve rnd'ye dokunmaz */
+function hkOfs(M,i){if(!M.sr&&!M.dst||M.bitti)return;const h=hkRas(M,i+4),s=M.s[i],r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[k]),U=k=>yok(r.tak[k],TAK0[k]);
+ const p=.043*[.5,1,1.75][U('hat')]*[.65,1,1.45][T('pas')]*(T('oyun')===2?1.3:T('oyun')===1?.75:1)*(T('kaz')===2?1.15:1)*(U('pres')===2?1.15:1);if(h()>=p)return;
+ const sah=s.xi.filter(x=>x.s!=='GK'),k=hkAg(h,sah,x=>({ST:8,RW:3,LW:3,AM:2}[x.s]||.05)*(22-oz(x.p,14))),b=hkBas(M,i,h,'acik',[k]),l=sah.filter(x=>x!==k),a=hkAg(h,l,x=>({AM:5,CM:4,DM:2.5,RW:2,LW:2,RB:1.5,LB:1.5,CB:1.2}[x.s]||.5)*(oz(x.p,2)+oz(x.p,13))),y=[72,64,55][U('hat')]+h()*5,t=hkTah(s,a,'h',1),z=hkTah(s,k,'h',2),kx=50+(z[0]-50)*.7,A=b.A;
+ s.is.ofs=yok(s.is.ofs,0)+1;if(b.a!==a)A.push([0,a.i,t[0],Math.min(t[1],y-13),`${kisa(a.p)} ${T('pas')===2?'arkaya uzun attı':'araya bıraktı'}`]);else A[A.length-1]=[0,a.i,A[A.length-1][2],Math.min(A[A.length-1][3],y-13),`${kisa(a.p)} araya bıraktı`];
+ A.push([0,k.i,kx,y+4,`${kisa(k.p)} erken çıktı`],[1,-1,kx,y+5,'Ofsayt']);const bn=M.dst?0:s.ben?1:2,on=U('hat')===2;
+ olay(M,'ofsayt',i,`${kisa(k.p)} ofsaytta kaldı.`,{h:{i,of:1,a:A.map(q=>[q[0],q[1],Math.round(q[2]),Math.round(q[3]),q[4]]),n:on?bn===1?'Savunmaları çok önde, arkaya atılan toplar ofsayta düşüyor.':bn===2?'Önde kurduğun savunma çizgisi işe yaradı.':'Önde duran savunma ofsayta düşürdü.':bn===1&&T('pas')===2?'Uzun toplarda forvetin erken çıkıyor.':''}})}
 /* sonuçsuz ataklar: maç başına birkaç tanesi anlatılır, nerede ve neden kesildiği bölge hesabından gelir */
 function hkBos(M,i){if(!M.sr&&!M.dst||M.bitti)return;const h=hkRas(M,i+2);if(h()>.085)return;const H=hkHes(M,i);if(!H)return;const s=M.s[i],r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[k]),U=k=>yok(r.tak[k],TAK0[k]),p=[H.cik.b.t,H.oyn.b.t,H.son.b.t],z=hkAg(h,[0,1,2],j=>Math.pow(1-p[j],3)*[.7,1,1.1][j]),B=hkBas(M,i,h,'acik',[]),b=M.dst?0:s.ben?1:2,ad=q=>kisa(q.p);let A=B.A,a=B.a,q0=B.p;
  if(z&&hkBl(q0[1])<z){const l=s.xi.filter(x=>x.s!=='GK'&&x!==a);a=hkAg(h,l,x=>{const t=hkTah(s,x,'h',z);return Math.exp(-hkUz(t,[q0[0],z===2?74:50])/9)*(oz(x.p,1)+2)});const t=hkTah(s,a,'h',z);q0=[t[0],Math.max(t[1],q0[1])];A.push([0,a.i,q0[0],q0[1],z===2?`${ad(a)} ceza sahasına yöneldi`:`${ad(a)} çıkış aradı`])}
@@ -65,10 +74,12 @@ const hkBit=()=>{clearTimeout(HKA.t);HKA.h=null;const c=$('#cs');if(c){c.classLi
 /* bitince ne yapılacaksa hemen yap */
 const hkGec=()=>{const d=HKA.h&&HKA.d;hkBit();if(d)d()};
 /* hangi olay canlandırılsın: hız 1'de bütün önemli şutlar, 2'de goller ve büyük fırsatlar, 3'te yalnız goller */
-const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||hiz===1&&(!ucVar()&&!M.lb||o.x>=.07)||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
-function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();if(ucVar())return ucOyna(h,ms,son);HKA.h=h;HKA.d=son;c.classList.add('hko');c.style.setProperty('--hs',ms*.8+'ms');$('#gl').hidden=true;
+const hkBul=y=>{const l=y.filter(o=>o.h&&o.tip!=='atak'&&(o.tip==='gol'||o.tip==='ofsayt'?o.tip==='gol'||hiz===1:hiz===1&&(!ucVar()&&!M.lb||o.x>=.07)||hiz===2&&o.x>=.2));return l.find(o=>o.tip==='gol')||l[0]};
+/* oyun durdurulmuş ya da pencere açık: pozisyon bekler (canlı odada maç beklemez) */
+const hkDon=()=>!!M&&!M.lb&&(durdu||!$('#pencere').hidden);
+function hkOyna(h,ms,son){hkBit();const c=$('#cs');if(!c||!M)return son();if(ucVar())return ucOyna(h,ms,son);HKA.h=h;HKA.d=son;HKA.c=!durdu;c.classList.add('hko');c.style.setProperty('--hs',ms*.8+'ms');$('#gl').hidden=true;
  const R=ikiRenk()[h.i],X=(x,y)=>[h.i?97-y*.94:3+y*.94,h.i?100-x:x];c.insertAdjacentHTML('beforeend',`<svg class="hkz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg><div class="hky" role="status" style="--r:${R[0]}"></div>`);const yol=[],pl=c.querySelector('.hkz polyline'),yz=c.querySelector('.hky');let j=0;
- const adim=()=>{if(HKA.h!==h||!M||!document.body.contains(c))return;if(j>=h.a.length){HKA.t=setTimeout(hkGec,ms*.5);return}const [t,yer,x,y,yazi]=h.a[j],[L,T]=X(x,y),nx=h.a[j+1];
+ const adim=()=>{if(HKA.h!==h||!M||!document.body.contains(c))return;if(HKA.c&&hkDon()){HKA.t=setTimeout(adim,200);return}if(j>=h.a.length){HKA.t=setTimeout(hkGec,ms*.5);return}const [t,yer,x,y,yazi]=h.a[j],[L,T]=X(x,y),nx=h.a[j+1];
   M.s.forEach((s,q)=>s.xi.forEach(o=>{const e=document.getElementById('n'+q+'-'+o.i);if(!e)return;const at=q===h.i,b=at?y:100-y;let p=bolYerG(s,o,at?'h':'s',b);const ben_=(t?1-h.i:h.i)===q&&o.i===yer,sn=nx&&(nx[0]?1-h.i:h.i)===q&&o.i===nx[1];if(o.s!=='GK'||ben_){if(ben_)p=at?[x,y]:[100-x,100-y];else if(sn){const k=at?[nx[2],nx[3]]:[100-nx[2],100-nx[3]];p=[p[0]+(k[0]-p[0])*.7,p[1]+(k[1]-p[1])*.7]}else if(!at){const k=[100-x,100-y],u=hkUz(p,k);if(u<16){const g=.3;p=[p[0]+(k[0]-p[0])*g,p[1]+(k[1]-p[1])*g]}}}
    const l=3+p[1]*.94,tp=p[0];e.style.left=kis(q?100-l:l,2,98)+'%';e.style.top=kis(q?100-tp:tp,4,96)+'%';e.classList.toggle('hkn',ben_)}));
   $('#tp').style.left=kis(L,1,99)+'%';$('#tp').style.top=kis(T,3,97)+'%';yol.push(L.toFixed(1)+','+T.toFixed(1));pl.setAttribute('points',yol.join(' '));yz.textContent=yazi;j++;HKA.t=setTimeout(adim,ms)};adim()}

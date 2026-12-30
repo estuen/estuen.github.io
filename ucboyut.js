@@ -92,8 +92,18 @@ const kf=(t,L)=>{if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<=L
 /* sıra: 0 eğilme 1 yatma 2 bel 3 bel dönüş 4 baş 5 sol kol ileri 6 sol kol yana 7 sol dirsek 8-10 sağ kol 11 sol but 12 sol but yana 13 sol diz 14 sağ but 15 yana 16 sağ diz 17 yerden yükseklik 18 leğen dönüşü 19-20 bilek */
 const AC=new Float32Array(21),AH=new Float32Array(21);
 const td=(t,a,b)=>kf(t,[[0,0],[a,1],[b,1],[1,0]]);
-const VUR={plase:1,vole:1,vur:1,pas:1,degaj:1};
+const VUR={plase:1,vole:1,vur:1,pas:1,degaj:1,topuk:1};
 const HAR={ /* süre, hedef açılar (t 0-1) */
+ bayrak:[2.8,(t,o)=>{const k=td(t,.1,.9);o[8]=3.05*k;o[9]=.05;o[10]=.04;o[5]=.1;o[4]=-.05}],
+ ileri:[1.5,(t,o,y,z)=>{const k=td(t,.15,.8),s=Math.sin(z*9);o[5]=o[8]=(1.35+.35*s)*k;o[6]=o[9]=.25*k;o[7]=o[10]=(.5-.4*s)*k;o[0]=.08*k}],
+ sakin:[1.7,(t,o,y,z)=>{const k=td(t,.15,.8),s=Math.sin(z*6);o[5]=o[8]=(.95+.18*s)*k;o[6]=o[9]=.4*k;o[7]=o[10]=.35*k}],
+ hadi:[1.5,(t,o,y,z)=>{const k=td(t,.12,.85),s=Math.sin(z*14);o[5]=o[8]=1.35*k;o[6]=o[9]=(.02+.2*s)*k;o[7]=o[10]=1.1*k;o[0]=.1*k}],
+ kapat:[9,(t,o,y,z)=>{const s=Math.sin(z*4+y);o[0]=.3;o[2]=.08;o[4]=-.3;o[5]=.35+.1*s;o[8]=.35-.1*s;o[6]=o[9]=1.05;o[7]=o[10]=.45;o[11]=o[14]=.5;o[12]=o[15]=.24;o[13]=o[16]=.9}],
+ omuz:[.6,(t,o,y)=>{const k=td(t,.3,.6);o[1]=.34*k*(y||1);o[0]=.14*k;o[3]=.25*k*(y||1);o[6]=o[9]=.35*k;o[7]=o[10]=1.35*k;o[12]=o[15]=.22*k;o[13]=o[16]=.55*k;o[11]=o[14]=.28*k}],
+ top:[1.5,(t,o)=>{const k=td(t,.15,.82);o[14]=.72*k;o[16]=.95*k;o[15]=.05;o[13]=.12;o[5]=o[8]=.12;o[6]=o[9]=.4*k;o[7]=o[10]=.5*k;o[4]=-.12*k;o[2]=-.05*k}],
+ topuk:[.55,(t,o)=>{o[14]=kf(t,[[0,0],[.35,.5],[.6,-.55],[1,0]]);o[16]=kf(t,[[0,.2],[.35,.3],[.6,1],[1,.2]]);o[0]=.12;o[13]=.3;o[6]=o[9]=.5;o[7]=o[10]=.6;o[3]=.15}],
+ yakala:[1.3,(t,o)=>{const k=td(t,.2,.55);o[5]=o[8]=2.9*k+.9*(1-k);o[6]=o[9]=.06;o[7]=o[10]=.3+.9*(1-k);o[14]=.95*k;o[16]=1.35*k;o[13]=.2;o[2]=-.12*k;o[17]=kf(t,[[0,0],[.3,.6],[.6,0],[1,0]])}],
+ kapan:[1.8,(t,o,y)=>{const k=td(t,.14,.72);o[1]=1.3*k*(y||1);o[0]=.35*k;o[2]=.35*k;o[5]=o[8]=1.7*k;o[6]=o[9]=.1;o[7]=o[10]=.7*k;o[11]=o[14]=.75*k;o[13]=o[16]=1.25*k}],
  kart:[2.2,(t,o)=>{const k=td(t,.12,.86);o[8]=3*k;o[9]=.08;o[10]=.12;o[5]=.1;o[4]=-.05}],
  yat:[4.4,(t,o,y,z)=>{const k=td(t,.07,.76),s=Math.sin(z*3.1);o[0]=1.45*k;o[2]=-.15*k;o[4]=-.3*k;o[5]=1.5*k;o[8]=1.2*k;o[6]=o[9]=.45;o[7]=1.5*k;o[10]=1.7*k;o[11]=(.5+.15*s)*k;o[14]=.2*k;o[13]=(1.5+.2*s)*k;o[16]=.6*k}],
  plase:[.8,(t,o)=>{o[0]=.06;o[1]=.1;o[3]=kf(t,[[0,0],[.35,-.45],[.6,.4],[1,.05]]);o[14]=kf(t,[[0,0],[.35,-.6],[.5,.5],[.7,.85],[1,.1]]);o[15]=kf(t,[[0,0],[.35,.35],[.7,.25],[1,0]]);o[16]=kf(t,[[0,.3],[.35,1],[.5,.15],[1,.25]]);o[11]=.08;o[13]=.3;o[5]=kf(t,[[0,0],[.35,.5],[.7,-.3],[1,0]]);o[6]=.7;o[9]=.6;o[7]=o[10]=.45}],
@@ -176,9 +186,9 @@ function durus(p,out,zaman){const v=Math.abs(p.v),A=Math.min(1,v/7.5),o=AC,vf=p.
   const wd=(1-Math.min(1,v/.9))*(jk?.3:1);if(wd>.02){const T=4,u=(zaman*(.8+p.no%5*.08)+p.no*1.37)%(2*T);klip(QB,'dur',u<T?u:2*T-u,0,p.no%2);for(let k=0;k<52;k+=4)qAra(QA,k,QB,k,wd)}}
  if(p.a&&HAR[p.a]){const H=HAR[p.a],t=Math.min(1,p.at/H[0]),kv=KD&&KH[p.a],kk=KD&&KK[p.a];let e=H[0]>5?Math.min(1,p.at/.25):Math.min(1,p.at/(VUR[p.a]?.12:.16))*Math.min(1,(H[0]-p.at)/.2);if(e>0){e=e*e*(3-2*e);let bs_=0;
    if(kv){klip(QB,kv[0],p.at-kv[1],0,0);bs_=kBos*kv[2]}else{AH.fill(0);H[1](t,AH,p.ay||0,zaman);AH[19]=AH[11]-AH[13]-AH[0];AH[20]=AH[14]-AH[16]-AH[0];AH[19]=AH[13]>.75?.45:Math.max(-.35,Math.min(.8,AH[19]));AH[20]=AH[16]>.75?.45:Math.max(-.35,Math.min(.8,AH[20]));bs_=AH[17];acidan(AH,QB);if(kk&&p.at>kk){const w=Math.min(1,(p.at-kk)/.35);klip(QD,'kalk',p.at-kk,0,0);for(let k=0;k<52;k+=4)qAra(QB,k,QD,k,w*w*(3-2*w));bs_*=1-w}}
-   const bacak=H[0]>5&&(p.a==='sev'||p.a==='uzul'||p.a==='ucak')?0:H[0]<5&&/^(itiraz|alkis|el|isaret|bel|gogus|elat)$/.test(p.a)?e*(1-A):p.a==='tut'||p.a==='hazir'||p.a==='kucak'?e*(1-A):e;for(let k=0;k<13;k++)qAra(QA,k*4,QB,k*4,k>6?bacak:e);o[17]+=(bs_-o[17])*bacak}}
+   const bacak=H[0]>5&&(p.a==='sev'||p.a==='uzul'||p.a==='ucak')?0:H[0]<5&&/^(itiraz|alkis|el|isaret|bel|gogus|elat|bayrak|ileri|sakin|hadi)$/.test(p.a)?e*(1-A):p.a==='tut'||p.a==='hazir'||p.a==='kapat'||p.a==='kucak'?e*(1-A):e;for(let k=0;k<13;k++)qAra(QA,k*4,QB,k*4,k>6?bacak:e);o[17]+=(bs_-o[17])*bacak}}
  const b=p.b*olc,sh=Math.sin(p.h)*b,ch=Math.cos(p.h)*b;MX[0]=ch;MX[1]=0;MX[2]=sh;MX[3]=0;MX[4]=0;MX[5]=b;MX[6]=0;MX[7]=0;MX[8]=-sh;MX[9]=0;MX[10]=ch;MX[11]=0;
- const bs=p.a&&(VUR[p.a]||/^(uc|yat|dus|kay|kafa)$/.test(p.a))?0:p.bs||0;if(bs){for(const [k,m] of [[4,.22],[8,.6]]){qAci(q0,0,0,bs*m,0);q1.set(QA.subarray(k,k+4));qCarp(QA,k,q0,0,q1,0)}}
+ const bs=p.a&&(VUR[p.a]||/^(uc|yat|dus|kay|kafa|kapan)$/.test(p.a))?0:p.bs||0;if(bs){for(const [k,m] of [[4,.22],[8,.6]]){qAci(q0,0,0,bs*m,0);q1.set(QA.subarray(k,k+4));qCarp(QA,k,q0,0,q1,0)}}
  kemik(GR[0],MX,0,0,0,QA,0);for(let k=1;k<13;k++){const q=EB[k];kemik(GR[k],GR[q],EK[k][0]-EK[q][0],EK[k][1]-EK[q][1],EK[k][2]-EK[q][2],QA,k*4)}
  /* en alttaki nokta yere değsin */
  const uc=(g)=>{const u=g[7]-.08*g[5];return Math.min(u+.15*g[6],u-.07*g[6])};

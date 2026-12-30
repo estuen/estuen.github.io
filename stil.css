@@ -402,6 +402,8 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 .ucbn{position:absolute;left:8px;bottom:8px;z-index:5;max-width:calc(100% - 60px);padding:5px 10px;border-left:5px solid #fff;border-radius:3px;background:rgba(12,14,16,.82);color:#fff;font-weight:600;font-size:15px;line-height:1.3;pointer-events:none}
 .canli.uc3 .skor{display:none}.canli.uc3 main{padding-top:calc(8px + var(--ut,0px))!important}.canli.tam.uc3 main{padding-top:0!important}.canli.tam.uc3 .ucsk{top:calc(8px + var(--ut,0px))}.canli.tam.uc3 .ucd{top:calc(6px + var(--ut,0px))}
 @supports(padding:env(safe-area-inset-left)){.canli.tam.uc3 .ucsk,.canli.tam.uc3 .ucbn{left:calc(8px + env(safe-area-inset-left))}.canli.tam.uc3 .ucd{right:calc(6px + env(safe-area-inset-right))}}
+.ucby{position:absolute;z-index:3;pointer-events:none;transform:translate(-10%,-90%);background:linear-gradient(#ffd60a,#ffd60a) 0 0/100% 62% no-repeat,linear-gradient(#e9ebee,#e9ebee) 0 0/8% 100% no-repeat}
+.cs.uc .ucof{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}.ucof polygon{fill:#4cc3ff;opacity:.9}.ucof polygon+polygon{fill:#ff4b3e}
 .uckt{position:absolute;z-index:3;transform:translate(-50%,-100%);border-radius:2px;box-shadow:0 0 0 1px #0003;pointer-events:none}
 .ucad{position:absolute;left:0;top:0;z-index:3;padding:1px 6px 2px;border-radius:4px;font:600 13px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;pointer-events:none}
 .ucs{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;background:#0c0e10;opacity:0;pointer-events:none}.ucs.ac{animation:ucs .38s ease-out}@keyframes ucs{0%{opacity:1}30%{opacity:1}100%{opacity:0}}
