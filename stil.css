@@ -312,3 +312,9 @@ input,select{border-color:var(--ciz);background:var(--yuz);border-radius:8px}
 /* yazılabilen filtre kutusu: sağdaki ok hazır değerleri açar */
 .ysc{position:relative}.ysc input{padding-right:46px}.suzg .suz .ysc select{position:absolute;top:0;right:0;width:42px;height:100%;min-height:0;margin:0;padding:0;border:0;border-left:1px solid var(--ciz);border-radius:0 8px 8px 0;background:none;color:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}.ysc option{color:var(--ink);background:var(--bg)}.ysc option:disabled{color:var(--sol)}
 .ysc::after{content:"";position:absolute;top:50%;right:16px;width:8px;height:8px;margin-top:-7px;border:solid var(--sol);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+/* transfer görüşmesi */
+.tav{border-left:4px solid var(--k1);background:var(--yuz);border-radius:8px;padding:10px 14px;margin-bottom:12px}.tav b{font-size:17px}.tav p{margin:2px 0 0;color:var(--sol);font-size:14px;line-height:1.4}
+.krt{border:2px solid var(--iyi);border-radius:10px;padding:12px 14px;margin-bottom:14px}.krt ul{margin:6px 0 10px;padding-left:20px;line-height:1.5}.krt .dg.tam{margin:0}
+.ekm{margin:-4px 0 10px}.ekm .suz{margin:6px 0 0}.ekm .alan{color:var(--ink)}
+.ist{list-style:none;margin:4px 0 8px;padding:0;font-size:15px}.ist li{display:flex;gap:8px;padding:3px 0;line-height:1.35}.ist i{font-style:normal;font-weight:700;flex:none;width:16px}
+.ekm>summary::before{content:"+"!important}.ekm[open]>summary::before{content:"-"!important}
