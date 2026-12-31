@@ -22,8 +22,8 @@ const ALT_LIG=[['BUR','Bursaspor','#0f8a43','#ffffff',43361],['BOD','Bodrumspor'
 const OZ=['Bitiricilik','Top kontrolü','Pas','Orta','Top sürme','Top kapma','Markaj','Kafa','Hız','Güç','Dayanıklılık','Karar','Soğukkanlılık','Vizyon','Yer tutma','Çalışkanlık'];
 const OZK=['Refleks','Elle kontrol','Hava topu','Birebir','Ayakla oyun','Yer tutma','Çıkış','İletişim'];
 const PROFIL={CB:[-6,-2,-1,-5,-4,3,3,3,-1,3,0,1,1,-3,3,0],RB:[-4,0,0,2,1,2,1,-1,2,-1,2,0,0,-1,1,2],LB:[-4,0,0,2,1,2,1,-1,2,-1,2,0,0,-1,1,2],DM:[-4,0,1,-2,-1,3,2,0,-1,2,2,2,1,0,3,2],CM:[-2,1,3,0,0,1,0,-1,0,0,2,2,1,2,1,2],AM:[1,3,2,1,3,-4,-5,-3,1,-2,0,1,2,3,0,0],RW:[1,2,0,3,3,-3,-5,-3,3,-2,1,0,1,1,-1,1],LW:[1,2,0,3,3,-3,-5,-3,3,-2,1,0,1,1,-1,1],ST:[4,1,-1,-3,1,-5,-6,2,2,2,0,0,3,-1,-1,0]};
-const MEVKI={GK:'Kaleci',RB:'Sağ bek',LB:'Sol bek',CB:'Stoper',DM:'Ön libero',CM:'Merkez orta saha',AM:'On numara',RW:'Sağ kanat',LW:'Sol kanat',ST:'Santrfor'};
-const MK={GK:'KL',RB:'SĞB',LB:'SLB',CB:'STP',DM:'ÖL',CM:'MO',AM:'OOS',RW:'SĞK',LW:'SLK',ST:'SF'};
+const MEVKI={GK:'Kaleci',RB:'Sağ bek',LB:'Sol bek',CB:'Stoper',DM:'Defansif orta saha',CM:'Merkez orta saha',AM:'On numara',RW:'Sağ kanat',LW:'Sol kanat',ST:'Santrfor'};
+const MK={GK:'KL',RB:'SĞB',LB:'SLB',CB:'STP',DM:'DOS',CM:'MO',AM:'OOS',RW:'SĞK',LW:'SLK',ST:'SF'};
 const SIRA=['GK','RB','CB','LB','DM','CM','AM','RW','LW','ST'];
 const D={ // diziliş: [mevki, x, y]  y=0 kendi kalesi
 '4-2-3-1':[['GK',50,4],['RB',86,26],['CB',63,19],['CB',37,19],['LB',14,26],['DM',62,41],['DM',38,41],['RW',84,66],['AM',50,63],['LW',16,66],['ST',50,86]],

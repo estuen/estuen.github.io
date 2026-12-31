@@ -27,7 +27,7 @@ CB:[['Stoper','Hattı korur, kademeye girer.',[6,14],1,1,1,1],['Öne çıkan','F
 FB:[['Bek','Kanadını tutar.',[5,14],1,1,1,1],['Kanada basan','Rakip kanadı önde karşılar.',[15,5,8],1.25,.97,1.01,1.08],['İçe kapanan','Stoperlere yanaşır, ortayı sıkıştırır.',[6,14],.8,1.03,.99,1]],
 DM:[['Ön libero','Savunmanın önünde bekler.',[14,5],1,1,1,1],['Stoper arasına giren','Savunmaya katılır.',[6,14,7],.88,1.12,.98,1],['Öne basan','Oyun kurucuya çıkar.',[15,5,10],1.08,.92,1,1.08]],
 CM:[['Merkez','Alanını kapatır.',[14,11],1,1,1,1],['Basan','Topa çıkar, ikinci topları toplar.',[15,10,5],1.05,1.02,.99,1.1],['Alan kapatan','Pas yollarını keser.',[14,11,6],.97,1.14,.98,1]],
-AM:[['Yardım eden','Orta sahaya yakın durur.',[15,14],1,1,1,1],['Pas kesen','Rakibin ön liberosunu tutar.',[14,11,15],1.08,1.1,.98,1.05],['İlerde bekleyen','Geri gelmez, kontrayı bekler.',[8,1,14],.82,.5,1.06,.92]],
+AM:[['Yardım eden','Orta sahaya yakın durur.',[15,14],1,1,1,1],['Pas kesen','Rakibin defansif orta sahasını tutar.',[14,11,15],1.08,1.1,.98,1.05],['İlerde bekleyen','Geri gelmez, kontrayı bekler.',[8,1,14],.82,.5,1.06,.92]],
 WG:[['Yardım eden','Orta sahaya katılır.',[15,14],1,1,1,1],['Beke dönen','Kendi bekinin önüne kadar iner.',[15,10,6],1.02,1.7,.95,1.1],['İlerde bekleyen','Kanatta kalır, kontraya hazır bekler.',[8,4,14],.85,.4,1.06,.92]],
 ST:[['Göbekte duran','Stoperlerin önünde bekler.',[14,9],1,1,1,1],['Basan','Stoperlere ve kaleciye koşar.',[15,10,8],1.5,2,.975,1.1],['İlerde bekleyen','Son savunmacının omzunda bekler.',[8,14,0],.5,.2,1.025,.92]]};
 const rolS=m=>RS[m]||RS[m==='RB'||m==='LB'?'FB':'WG'];

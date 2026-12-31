@@ -11,7 +11,7 @@ oyn:ik('<path d="M7 4l13 8-13 8z"/>'),dur:ik('<path d="M8 4v16M16 4v16"/>'),hiz:
 /* [bölüm, ad, [[sayfa, kısa ad, simge, uzun ad]]] */
 const BLM=[['ana','Ana Sayfa',[]],['mes','Mesajlar',[]],['tak','Takvim',[]],
 ['kadro','Kadro',[['','Oyuncular','kadro'],['ant','Antrenman','ant'],['oda','Soyunma','yuz','Soyunma odası'],['alt','Altyapı','fid'],['plan','Planlama','lis','Kadro planlaması']]],
-['taktik','Taktik',[['','Diziliş','taktik'],['talimat','Talimat','aya','Talimatlar'],['bolge','Bölge','blg','Bölge dizilişleri'],['rakip','Rakibe özel','hed'],['set','Setler','set','Hücum setleri'],['duran','Duran top','byr','Duran toplar'],['kayit','Planlar','kay','Kayıtlı planlar']]],
+['taktik','Taktik',[['','Diziliş','taktik'],['talimat','Talimat','aya','Talimatlar'],['rakip','Rakibe özel','hed'],['set','Setler','set','Hücum setleri'],['duran','Duran top','byr','Duran toplar'],['kayit','Planlar','kay','Kayıtlı planlar']]],
 ['analiz','Analiz',[['','Rakip','hed','Sıradaki rakip'],['takim','Takımlar','cub','Takım analizi'],['mac','Maçlar','tab','Maç analizi'],['oyuncu','Oyuncular','kadro','Oyuncu istatistikleri'],['lig','Lig','lig','Lig karşılaştırması'],['rapor','Raporlar','lis','Taktik raporların']]],
 ['transfer','Transfer',[['','Ara','ara','Oyuncu ara'],['oner','Öneriler','yil','Gözlemci önerileri'],['takip','Takip','goz','Gözlem ve takip'],['gorus','Görüşmeler','kon'],['haber','Haberler','hab','Transfer haberleri']]],
 ['lig','Lig',[['','Puan','tab','Puan durumu'],['fikstur','Fikstür','tkv'],['krallik','Krallar','yil','Krallıklar'],['kupa','Kupalar','lig'],['dunya','Dünya','dun','Diğer ligler']]],
@@ -26,7 +26,7 @@ const rozS=(b,k)=>G.dst?0:b==='kadro'&&k==='oda'?G.posta.filter(p=>p.odt&&!p.ok)
 const roz=n=>n?`<i>${n}</i>`:'',navR=b=>b==='mes'?mesN():b==='transfer'?anlS().length:0;
 const altL=b=>{const B=BLM.find(x=>x[0]===b);return B?B[2].filter(x=>!G.dst||x[0]!=='rakip'):[]};
 /* telefonda dar menüye sığsın diye iki sayfa ana sayfasının altında durur; yan çevrilince ve bilgisayarda hepsi görünür */
-const GRP={bolge:['',['Tüm saha','Bölge bölge']],duran:['set',['Hücum setleri','Duran toplar']]};
+const GRP={duran:['set',['Hücum setleri','Duran toplar']]};
 const altD=(b,uz)=>altL(b).map(([k,ad,i,u])=>`<button data-a="git:${b}:${k}" class="${GRP[k]?'gz':GRP[altY(b)]&&GRP[altY(b)][0]===k&&b==='taktik'?'ga':''}" ${u&&!uz?`aria-label="${u}"`:''} ${k===altY(b)?'aria-current="page"':''}>${IKON[i]}<span>${uz&&u||ad}</span>${roz(rozS(b,k))}</button>`).join('');
 const grpC=b=>{const a=altY(b),g=b==='taktik'&&Object.keys(GRP).find(k=>k===a||GRP[k][0]===a);return g?`<div class="sg gsg">${[GRP[g][0],g].map((k,i)=>`<button data-a="git:taktik:${k}" aria-pressed="${a===k}">${GRP[g][1][i]}</button>`).join('')}</div>`:''};
 const smgC=b=>altL(b).length?`<div class="smg">${altD(b)}</div>${grpC(b)}`:'';

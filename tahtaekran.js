@@ -1,6 +1,7 @@
 // KULÜBE taktik tahtası ekranları: bölge dizilişleri, hücum setleri, korner. Kurallar tahta.js içinde.
-const bzs=()=>UI.tks==='bolge'?UI.bz||1:0;
-const dgm=(p,i,x,y,tt,sinif='',alt='')=>`<button class="yer ${sinif}" ${tt?`data-tt="${tt},${i}"`:''} style="left:${x}%;top:${y}%" data-a="slot:${i}"><span>${p?p.no||'':'?'}</span><em>${p?esc(kisa(p)):'Boş'}</em>${alt}</button>`;
+/* Diziliş sayfasında seçili bölge: 0 tüm saha, 1-3 bölge */
+const bzs=()=>(UI.tks||'kadro')==='kadro'?UI.bz||0:0;
+const dgm=(p,i,x,y,tt,sinif='',alt='')=>`<button class="yer ${sinif}" ${tt?`data-tt="${tt},${i}"`:''} style="left:${x}%;top:${y}%" data-yz="${i}" data-a="slot:${i}"><span>${p?p.no||'':'?'}</span><em>${p?esc(kisa(p)):'Boş'}</em>${alt}</button>`;
 /* tam saha: bir bölgenin tahtası, istenirse karşıdaki rakip */
 function bolSaha(f,z,K,set){const B=tahta(f,z),xi=benim11(),r=K&&K.s.find(s=>!s.ben),R=r&&r.B?r.B[f==='h'?'s':'h'][2-z]:null,m=(f==='h'?dizi():sdizi()),u=[[67,33],[33,34],[0,33]][z];
  const ok=set&&set.y.length?(([a,c,d])=>{const P=i=>[B[i][0]*.75,yerY(B[i][1])],K_=KLP[set.k],y=K_[5]?[[a,c,1],[c,d,0]]:[[a,d,1]];return `<svg class="okl" viewBox="0 0 75 100" fill="none"><defs><marker id="us" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#ffe14d"/></marker></defs>${y.map(([p,q])=>{const A=P(p),C=P(q);return `<path d="M${A}L${C}" stroke="#ffe14d" stroke-width=".9" marker-end="url(#us)"/>`}).join('')}</svg>`})(set.y):'';
@@ -32,7 +33,7 @@ bz(v){const e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.styl
 hzr(i){const f=faz(),z=bzs()-1,m=(f==='h'?dizi():sdizi()).map(x=>x[0]),h=HZR[f][z][+i],e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);geriKoy();bolYaz(f,z,h[2](otoB(f,z),m).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]));son();kaydir(e)},
 bolsil(){geriKoy();bolYaz(faz(),bzs()-1,null);son()},rkp(){UI.rkp=UI.rkp===0?1:0;ciz()},
 geri(){const g=UI.geri&&JSON.parse(UI.geri);UI.geri='';if(!g||g.k!==G.kulup)return ciz();G.tak=g.t;if('mo'in g)G.mo=g.mo;UI.onm_=null;son()},
-bolgit(v){const [f,z]=v.split(',');UI.faz=f;UI.bz=+z;gitS('taktik','bolge')},
+bolgit(v){const [f,z]=v.split(',');UI.faz=f;UI.bz=+z;gitS('taktik','')},
 dt(v){UI.dtp=v;ciz()},utf(i){utG().f=+i;son()},utoto(){geriKoy();const U=utG();U.y=utOto(xiDolu());U.b=null;son()},utsil(){geriKoy();utG().b=null;son()},khd(k){G.tak.kh=k;son()},korsil(){geriKoy();G.tak[UI.dtp==='s'?'ks':'ka']=null;son()}});
 function kaydir(e){const s=$('.saha'),y=[...document.querySelectorAll('.yer')];if(!s||e.length!==y.length)return;const n=y.map(x=>[x.style.left,x.style.top]),K=(x,k)=>{x.style.left=k[0];x.style.top=k[1]};y.forEach((x,i)=>K(x,e[i]));s.getBoundingClientRect();s.classList.add('ak');y.forEach((x,i)=>K(x,n[i]));setTimeout(()=>s.classList.remove('ak'),500)}
 function thDegis(e){const n=/^ut-(\d)$/.exec(e.target.id);if(n){geriKoy();const U=utG(),k=+n[1],v=+e.target.value,e0=U.y[k],j=U.y.indexOf(v);if(j>=0)U.y[j]=e0;U.y[k]=v;if(U.b){const q=U.b[v];U.b[v]=U.b[e0];U.b[e0]=q}son();return 1}
