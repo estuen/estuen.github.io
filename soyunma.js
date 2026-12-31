@@ -2,7 +2,10 @@
 // {k kulüp, m maç sayısı, sy oyuncuların hocaya saygısı, tr taraftar, kn son konuşmalar, oy{oyuncu: üst üste oynamadığı maç}, sz sözler, bk{oyuncu: son birebir}, hak, kp son kapı çalma, sr basın sorusu, id iddia}
 function oda(){if(!G.oda||G.oda.k!==G.kulup)G.oda={k:G.kulup,m:0,sy:60,tr:60,kn:[],oy:{},sz:[],bk:{},hak:2,kp:0,sr:null,id:0,ls:''};return G.oda}
 const oz0=(p,i)=>p.pos[0]==='GK'?13:p.oz[i],morE=(p,d)=>{p.mor=kis(p.mor+d,15,100)},odE=(k,d)=>{const O=oda();O[k]=kis(O[k]+d,0,100)},morO=l=>topla(l,p=>p.mor)/(l.length||1);
-const DRB=[['GS','FB'],['GS','BJK'],['FB','BJK'],['TS','FB'],['TS','GS'],['TS','BJK']],derbi=(a,b)=>DRB.some(d=>d.includes(a)&&d.includes(b));
+const DRB=[['GS','FB'],['GS','BJK'],['FB','BJK'],['TS','FB'],['TS','GS'],['TS','BJK'],
+ ['Y2','Y4'],['Y2','Y10'],['Y0','Y4'],['Y1','Y5'],['Y1','Y3'],['Y3','Y5'],['Y3','Y120'],['Y6','Y61'],['Y8','Y11'],['Y12','Y13'],['Y12','Y14'],['Y17','Y19'],['Y15','Y18'],['Y13','Y127'],['Y62','Y125'],['Y20','Y128'],['Y21','Y22'],['Y21','Y23'],['Y25','Y27'],['Y23','Y140'],
+ ['Y30','Y31'],['Y31','Y152'],['Y145','Y147'],['Y148','Y150'],['Y37','Y38'],['Y37','Y160'],['Y41','Y38'],['Y40','Y67'],['Y46','Y47'],['Y46','Y48'],['Y47','Y48'],['Y49','Y189'],['Y43','Y45'],['Y43','Y44'],['Y45','Y172'],['Y50','Y51'],['Y50','Y192'],['Y52','Y53'],['Y75','Y207'],['Y204','Y205'],
+ ['Y57','Y81'],['Y57','Y80'],['Y80','Y81'],['Y213','Y220'],['Y392','Y393'],['Y392','Y402'],['Y389','Y397'],['Y394','Y395'],['Y385','Y391'],['Y386','Y403'],['Y410','Y426'],['Y419','Y425'],['Y418','Y428'],['Y423','Y427']],derbi=(a,b)=>DRB.some(d=>d.includes(a)&&d.includes(b));
 /* ---- takım konuşması ---- [ad, sözün] */
 const KNS={once:{sakin:['Sakin ol','Kendi oyununuzu oynayın, gerisi gelir.'],hirs:['Hırslandır','Bu maçı onlardan çok istiyoruz!'],guven:['Güven ver','Size inanıyorum, hiçbir şeyden korkmayın.'],baski:['Kazanmak zorundayız','Bugün üç puandan başka sonuç kabul etmiyorum.']},
 devre:{devam:['Aynen devam','Çok iyisiniz, aynı oyunu sürdürün.'],tut:['Acele etmeyin','Topu tutun, sabırlı olun.'],iste:['Daha fazlasını iste','Bundan iyisini yapabilirsiniz, üstlerine gidin!'],uyar:['Uyar','Skor sizi kandırmasın, rakip tehlikeli.'],moral:['Kafanızı kaldırın','Bu maç bitmedi, döneriz.'],bagir:['Sert çık','Bu oyun kabul edilemez!']}};

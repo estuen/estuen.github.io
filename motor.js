@@ -234,9 +234,9 @@ function macIsle(M){ // sonucu oyunculara yazar
    if(x.sari){st.s++;if(lg){p.sari++;if(p.sari%4===0)p.yc=1}}if(x.kk){st.k++;if(lg)p.yc=x.kk===2?ri(2,3):1}if(x.sak)p.ys=x.sak;
    p.mor=kis(p.mor+(f>0?3:f<0?-3:0)+(n>7.3?2:n<5.8?-2:0),15,100)}
   for(const p of kadro(s.k))if(!ids.has(p.i)){p.mor=kis(p.mor+(p.ca>G.tk[s.k].rep&&uygun(p)?-1.6:0)+(f>0?.7:-.4),15,100)}
-  const ev=!i;if(M.tar){if(ev){M.sey=ri(58000,66000);M.has=0}}else if(ev){const tk=G.tk[s.k],ham=(s.ben?(oda().tr-55)*.003:0)+.42+(tk.rep-62)*.022+(G.tk[M.d].rep-66)*.02+rnd()*.12;M.sey=s.ben?tesSey(tk,ham):Math.round(tk.kap*kis(ham,.2,1));M.has=M.sey*(!lg&&M.c!=='K'?1.35:1)*(12+Math.max(0,tk.rep-62)*1.3)/1e6*(s.ben?tesGel():1);tk.kasa+=M.has}})
+  const ev=!i;if(M.tar){if(ev){M.sey=ri(58000,66000);M.has=0}}else if(ev){const tk=G.tk[s.k],ham=(s.ben?(oda().tr-55)*.003:0)+.42+(tk.rep-62)*.022+(G.tk[M.d].rep-66)*.02+rnd()*.12;M.sey=s.ben?tesSey(tk,ham+(derbi(s.k,M.d)?.15:0)):Math.round(tk.kap*kis(ham,.2,1));M.has=M.sey*(!lg&&M.c!=='K'?1.35:1)*(12+Math.max(0,tk.rep-62)*1.3)/1e6*(s.ben?tesGel():1);tk.kasa+=M.has}})
  if(lg||M.s.some(s=>s.ben)){M.gk=M.gk||[];gyIsle(M)}anRap(M);
- M.yildiz=M.s.flatMap(s=>s.xi.concat(s.cik)).sort((a,b)=>b.n-a.n)[0];const bi=M.s.findIndex(s=>s.ben);if(bi>=0){karMac(M,bi);odMac(M);hocaMac(M,bi);if(G.mo)moBit(M.s[1-bi].k)}istIsle(M)}
+ M.yildiz=M.s.flatMap(s=>s.xi.concat(s.cik)).sort((a,b)=>b.n-a.n)[0];const bi=M.s.findIndex(s=>s.ben);if(bi>=0){karMac(M,bi);dfMac(M,bi);odMac(M);hocaMac(M,bi);if(G.mo)moBit(M.s[1-bi].k)}istIsle(M)}
 
 /* ---- hafta ---- */
 function haftaBitir(benMac){ // bütün maçlar işlendikten sonra
@@ -306,7 +306,7 @@ function sezonBitir(){const T=puan(),k=G.kulup,s=T.findIndex(t=>t.k===k)+1,nT=T.
  oz.yh=hocaYil(T);oz.odul=(nT+1-s)*.55+(s<2?8:s<3?4:s<5?2:0);const h=hedefSira();G.guven=kis(G.guven+(h-s)*2.5+(s===1?25:0),0,100);
  const hs=hedefSonu(),fk=G.hedef-s,rp=G.tk[k].rep;oz.hs=hs;G.tk[k].butce=yuv(G.tk[k].butce+hs.od);G.tk[k].kasa+=hs.od;const kt=kupaSonu();oz.kp=kt;G.gecmis.unshift(oz);const sr=T.map(t=>t.k),mz=G.muze[0]&&G.muze[0].s===G.sezon?G.muze[0]:(G.muze.unshift({s:G.sezon}),G.muze[0]);mz.LIG=T[0].k;mz.u=G.ulke;mz.dl=DB.sam;
  if(dus.includes(k))G.kovuldu=`${tAd(k)} küme düştü ve yönetim seninle yollarını ayırdı.`;else if(G.guven<=6)G.kovuldu=`${tAd(k)} yönetimi sezonu yetersiz buldu ve görevine son verdi.`;
- const efy=karSezon(oz,k);tesSezon(s,oz.ku.length);
+ oz.oz=dfSezon(k);const efy=karSezon(oz,k);tesSezon(s,oz.ku.length);
  for(const p of Object.values(G.oy)){const q=p.sk||{m:0,g:0,a:0,r:0},m=p.st.m+q.m;if(m)(p.gec||(p.gec=[])).unshift([G.sezon,p.t?tAd(p.t):'',m,p.st.g+q.g,p.st.a+q.a,+((p.st.r+q.r)/m).toFixed(2)]);delete p.bas;delete p.sk;delete p.e0;delete p.cz;delete p.sg}
  // yaz: sözleşmeler, kiralıklar, emeklilik
  G.setS={};G.gy={};G.ist=null;const giden=[],gelen=[];G.sezon++;G.hafta=0;G.kp=null;

@@ -10,12 +10,12 @@ tab:ik('<path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.500 4v16"/>'),cub:ik('<p
 oyn:ik('<path d="M7 4l13 8-13 8z"/>'),dur:ik('<path d="M8 4v16M16 4v16"/>'),hiz:ik('<path d="M3 5l8 7-8 7zM12.500 5l8 7-8 7z"/>'),bit:ik('<path d="M5 4l11 8-11 8zM20 4v16"/>'),fks:ik('<path d="M3 5h6v5H3zM15 5h6v5h-6zM3 14h6v5H3zM15 14h6v5h-6zM9 7.500h6M9 16.500h6"/>'),men:ik('<path d="M4 6h16M4 12h16M4 18h16"/>')};
 /* [bölüm, ad, [[sayfa, kısa ad, simge, uzun ad]]] */
 const BLM=[['ana','Ana Sayfa',[]],['mes','Mesajlar',[]],['fik','Fikstür',[]],['tak','Takvim',[]],
-['kadro','Kadro',[['','Oyuncular','kadro'],['ant','Antrenman','ant'],['oda','Soyunma','yuz','Soyunma odası'],['alt','Altyapı','fid'],['plan','Planlama','lis','Kadro planlaması']]],
+['kadro','Kadro',[['','Oyuncular','kadro'],['ant','Antrenman','ant'],['oda','Soyunma','yuz','Soyunma odası'],['alt','Altyapı','fid'],['plan','Planlama','lis','Kadro planlaması'],['soz','Sözleşme','blg','Sözleşme masası']]],
 ['taktik','Taktik',[['','Diziliş','taktik'],['talimat','Talimat','aya','Talimatlar'],['rakip','Rakibe özel','hed'],['set','Setler','set','Hücum setleri'],['duran','Duran top','byr','Duran toplar'],['kayit','Planlar','kay','Kayıtlı planlar']]],
 ['analiz','Analiz',[['','Rakip','hed','Sıradaki rakip'],['takim','Takımlar','cub','Takım analizi'],['mac','Maçlar','tab','Maç analizi'],['oyuncu','Oyuncular','kadro','Oyuncu istatistikleri'],['lig','Lig','lig','Lig karşılaştırması'],['rapor','Raporlar','lis','Taktik raporların']]],
 ['transfer','Transfer',[['','Ara','ara','Oyuncu ara'],['oner','Öneriler','yil','Gözlemci önerileri'],['takip','Takip','goz','Gözlem ve takip'],['gorus','Görüşmeler','kon'],['haber','Haberler','hab','Transfer haberleri']]],
 ['lig','Lig',[['','Puan','tab','Puan durumu'],['krallik','Krallar','yil','Krallıklar'],['kupa','Kupalar','lig'],['dunya','Dünya','dun','Diğer ligler']]],
-['kulup','Kulüp',[['','Yönetim','kulup','Yönetim ve para'],['e','Ekip','kis','Yardımcı ekip'],['t','Tesisler','ana'],['h','Kariyerim','kay']]]];
+['kulup','Kulüp',[['','Yönetim','kulup','Yönetim ve para'],['e','Ekip','kis','Yardımcı ekip'],['t','Tesisler','ana'],['h','Kariyerim','kay'],['m','Müze','lig']]]];
 const BLS={mes:'mek',fik:'fks',tak:'tkv',analiz:'cub'},blS=k=>IKON[BLS[k]||k];
 /* her bölümün açık sayfası UI'da tutulur; ILK: ilk sayfanın iç adı */
 const ALTS={kadro:'kas',taktik:'tks',transfer:'ts',lig:'ls',analiz:'ans',kulup:'kls'},ILK={taktik:'kadro',transfer:'ara',kulup:'k'};
@@ -104,7 +104,7 @@ function mesAc0(id){const p=G.posta.find(q=>q.id===+id);if(!p)return;if(p.tk&&!p
 
 /* ---- kulüp ve kariyer ---- */
 function kulupC(){const t=G.tk[G.kulup],K=G.kariyer,s=UI.kls||'k',bil=l=>`<div class="bil">${l.map(([b,a,c])=>`<div><b class="${c||''}">${b}</b>${a}</div>`).join('')}</div>`,ust='',alt_=`<section><h2>Kayıt</h2><p class="sol">Oyun her adımda bu cihaza kaydedilir${bulut?', hesabına da yedeklenir':''}.</p><div class="sira">${cvKayC()}<button class="dg" data-a="menu">Ana menüye dön</button></div></section>`;
- if(s==='h')return ust+kariyerC(bil,alt_);if(s==='e')return ust+ekipC();if(s==='t')return ust+tesisC();
+ if(s==='h')return ust+kariyerC(bil,alt_);if(s==='m')return ust+kariyerC(bil,'',1);if(s==='e')return ust+ekipC();if(s==='t')return ust+tesisC();
  return ust+`<div class="iki"><div><section><h2>Yönetim</h2>${guvenC()}<h3 style="margin-top:16px">Sezon hedefleri</h3><table>${hedefler().map(hedefT).join('')}</table><p class="sol kucuk" style="margin-top:8px">Tutturduğun hedefin parası sezon sonunda bütçene eklenir.</p></section><section><h2>Taraftar</h2>${trC()}<p class="sol">${esc(t.stat)}, ${t.kap.toLocaleString('tr-TR')} kişilik.</p></section></div>
  <div><section><h2>Para</h2>${bil([[para(t.kasa),'Kasa',t.kasa<0?'kotu':''],[para(t.butce),'Transfer bütçesi'],[para(maasPay(G.kulup)),'Boş maaş payı'],[para(topla(kadro(G.kulup),p=>p.maas)),'Yıllık maaş'],[para(t.maasB),'Maaş sınırı'],[para(t.gelir*TUR),'Yayın, sponsor']])}${dengeC()}<button class="bag" data-a="kls:t">Kasadaki parayı tesislere yatır</button></section>${alt_}</div></div>`}
 Object.assign(EE,{kulgit(s){gitS('kulup',s==='k'?'':s)},git(v){const [b,a]=v.split(':');gitS(b,a)},menuac(){menuAc()},
