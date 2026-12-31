@@ -51,8 +51,27 @@ function bolHes(u,r){const o={},q=(X,Y,n,xf,xz,yz,XB,YB)=>savas(agT(X.xi,XB[xf][
 const uyC=(s,k,v)=>v>0?v*(.55+.45*yok((s.uy||{})[k],50)/100):v;
 /* güce çevrilmiş etkiler */
 function bolEt(u,r){const H=bolHes(u,r),c=(v,k,m)=>kis(v*k,-m,m),uy=(k,v)=>uyC(u,k,v);
- return{H,or:c(uy('cik',H.cik.fb*.55+H.oyn.fb*.9),1.4,.07),hu:c(uy('huc',H.son.fb),1.4,.08),cm:c(uy('sav',H.kon.fb),1.1,.1),ror:-c(uy('sav',-H.cik.fd*.55-H.oyn.fd*.9),1.4,.07),rhu:-c(uy('sav',-H.son.fd),1.4,.08),rcm:-c(uy('huc',-H.kon.fd),1.1,.12),sv:-kis(H.kos*.006,-.012,.05),yr:kis(H.kos*.012,-.03,.12)}}
-function bolMac(M){for(const i of [0,1]){if(!M.s[i].ben||!M.s[i].B0||!M.s[1-i].B)continue;const u=M.s[i],r=M.s[1-i],e=bolEt(u,r);u.be={hu:e.hu,cm:e.cm,rhu:e.rhu,rcm:e.rcm};u.or*=1+e.or;u.hu*=1+e.hu;u.cm*=1+e.cm;r.or*=1+e.ror;r.hu*=1+e.rhu;r.cm*=1+e.rcm;u.sv*=1+e.sv;u.yr*=1+e.yr}}
+ return{H,or:c(uy('cik',H.cik.fb*.55+H.oyn.fb*.9),1.8,.12),hu:c(uy('huc',H.son.fb),1.8,.12),cm:c(uy('sav',H.kon.fb),1.1,.1),ror:-c(uy('sav',-H.cik.fd*.55-H.oyn.fd*.9),2,.12),rhu:-c(uy('sav',-H.son.fd),2,.12),rcm:-c(uy('huc',-H.kon.fd),1.1,.12),sv:-kis(H.kos*.006,-.012,.05),yr:kis(H.kos*.012,-.03,.12)}}
+/* ---- sahaya yerleşim: dizilişin kendi başına ne kadar ayakta durduğu ----
+ Her bölge tahtasında takımın kapatması gereken yerler var. Kapsama, hazır dizilişlerin en zayıfından da kötüyse aradaki açık güce yansır:
+ kalenin önü boşsa rakip pozisyon bulur, orta boşsa top tutulamaz, önde kimse yoksa atak ölür. Mantıklı dizilişlerde açık sıfırdır. */
+const YRP={h:[{sol:[[16,24],[24,44]],ort:[[38,18],[62,18],[50,38]],sag:[[84,24],[76,44]],ile:[[28,62],[50,66],[72,62]]},{sol:[[14,46],[22,68]],ort:[[36,48],[64,48],[50,60]],sag:[[86,46],[78,68]],ile:[[36,76],[50,78],[64,76]],ark:[[34,30],[50,28],[66,30]]},{sol:[[12,72],[24,84]],ort:[[36,66],[64,66],[50,74]],sag:[[88,72],[76,84]],ile:[[40,88],[50,89],[60,88]],ark:[[34,44],[50,42],[66,44]]}],
+s:[{sol:[[22,12],[24,26]],ort:[[42,8],[58,8],[50,18]],sag:[[78,12],[76,26]],on:[[38,28],[62,28]]},{sol:[[20,26],[20,44]],ort:[[40,22],[60,22],[50,38]],sag:[[80,26],[80,44]],on:[[36,50],[64,50]]},{sol:[[22,42],[22,62]],ort:[[40,38],[60,38],[50,54]],sag:[[78,42],[78,62]],on:[[36,72],[64,72]]}]};
+const YRG={sol:1,ort:2,sag:1,ile:1.5,on:1,ark:0};
+const yrKap=(b,l)=>topla(l,([x,y])=>{let t=0;for(let i=1;i<b.length;i++)if(b[i]){const u=(b[i][0]-x)*.68,v=(b[i][1]-y)*1.05;t+=Math.exp(-(u*u+v*v)/170)}return 1-Math.exp(-1.3*t)})/l.length;
+let YRE=null;
+/* eşikler: bütün hazır dizilişler, hazır bölge düzenleri ve talimat uçları arasındaki en düşük kapsama */
+function yrEs(){if(YRE)return YRE;const E=YRE={h:[{},{},{}],s:[{},{},{}]},bak=(f,z,b)=>{for(const g in YRP[f][z]){const v=yrKap(b,YRP[f][z][g]);if(!(E[f][z][g]<v))E[f][z][g]=v}},U=[0,1,2];
+ const H=Object.keys(D).map(k=>D[k]),Q=Object.keys(D).map(yzS).concat(Object.keys(DS).map(k=>DS[k]));for(const z of U){for(const l of H){for(const gen of U)bak('h',z,otoT(l,'h',z,{gen}));for(const h of HZR.h[z])bak('h',z,h[2](otoT(l,'h',z),l.map(x=>x[0])))}
+  for(const l of Q){for(const sgen of U)for(const hat of U)for(const pres of U)bak('s',z,otoT(l,'s',z,{sgen,hat,pres}));for(const h of HZR.s[z])bak('s',z,h[2](otoT(l,'s',z),l.map(x=>x[0])))}}return E}
+/* oyuncunun durduğu yerin mevkisinin alanına uzaklığı, metre. Sağ sol değişimi serbest */
+function yrUz(m,q,f,z){const a=ALN[m];if(!a||!q)return 0;const[o,b]=OTO[f][z],Y=v=>o+(f==='s'?SIK(v):v)*b,dx=x=>Math.max(0,a[0]-x,x-a[1]),dy=Math.max(0,Y(a[2])-q[1],q[1]-Y(a[3]));return Math.hypot(Math.min(dx(q[0]),dx(100-q[0]))*.68,dy*1.05)}
+/* 0 sorunsuz, 1 tamamen boş */
+function yrHes(s){const E=yrEs(),o={h:[],s:[],ark:0,uh:0,us:0},P=s.xi.filter(x=>x.s!=='GK');for(const f of['h','s'])for(const z of[0,1,2]){const b=s.B[f][z];let t=0,w=0,m=0;for(const g in YRP[f][z]){const e=E[f][z][g]*.93,v=kis((e-yrKap(b,YRP[f][z][g]))/e,0,1),k=YRG[g];if(!k){o.ark=Math.max(o.ark,v);continue}t+=v*k;w+=k;m=Math.max(m,v)}o[f][z]=t/w*.65+m*.35;
+  o['u'+f]+=topla(P,x=>kis((yrUz(f==='h'?x.s:x.sx||x.s,b[x.i],f,z)-10)*.016,0,.5))/(P.length||1)/3}return o}
+function yrMac(s,r){const Y=yrHes(s),[a,b,c]=Y.h,[d,e,f]=Y.s;s.or*=(1-.6*(.4*a+.4*b+.2*e))*(1-Y.uh*.5-Y.us*.5);s.hu*=(1-.7*(.25*a+.25*b+.5*c))*(1-Y.uh);s.sv*=(1-.64*(.5*d+.35*e+.15*f))*(1-Y.us);r.cm*=1+.45*d+.2*e+.6*Y.ark;r.xm=yok(r.xm,1)*(1+.45*d)}
+function bolMac(M){for(const i of [0,1])if(M.s[i].ben&&M.s[i].B)yrMac(M.s[i],M.s[1-i]);
+ for(const i of [0,1]){if(!M.s[i].ben||!M.s[i].B0||!M.s[1-i].B)continue;const u=M.s[i],r=M.s[1-i],e=bolEt(u,r);u.be={hu:e.hu,cm:e.cm,rhu:e.rhu,rcm:e.rcm};u.or*=1+e.or;u.hu*=1+e.hu;u.cm*=1+e.cm;r.or*=1+e.ror;r.hu*=1+e.rhu;r.cm*=1+e.rcm;u.sv*=1+e.sv;u.yr*=1+e.yr}}
 /* canlı maçta oyuncunun yeri: b topun o takıma göre uzaklığı */
 function bolYer(s,i,f,b){const T=s.B[f],k=kis((b-17)/33,0,2),z=Math.min(1,Math.floor(k)),o=k-z,a=T[z][i],c=T[z+1][i];return a&&c?[a[0]+(c[0]-a[0])*o,a[1]+(c[1]-a[1])*o]:null}
 
