@@ -31,7 +31,7 @@ mev(v){const [i,f,m]=v.split(','),sv=f==='s',l=(sv?sdizi():dizi()).map(a=>[...a]
 bz(v){const e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);UI.bz=+v;UI.tduz=0;ciz();kaydir(e)},
 hzr(i){const f=faz(),z=bzs()-1,m=(f==='h'?dizi():sdizi()).map(x=>x[0]),h=HZR[f][z][+i],e=[...document.querySelectorAll('.yer')].map(x=>[x.style.left,x.style.top]);geriKoy();bolYaz(f,z,h[2](otoB(f,z),m).map(q=>[kis(q[0],4,96),kis(q[1],3,95)]));son();kaydir(e)},
 bolsil(){geriKoy();bolYaz(faz(),bzs()-1,null);son()},rkp(){UI.rkp=UI.rkp===0?1:0;ciz()},
-geri(){const g=UI.geri&&JSON.parse(UI.geri);UI.geri='';if(!g||g.k!==G.kulup)return ciz();G.tak=g.t;son()},
+geri(){const g=UI.geri&&JSON.parse(UI.geri);UI.geri='';if(!g||g.k!==G.kulup)return ciz();G.tak=g.t;if('mo'in g)G.mo=g.mo;UI.onm_=null;son()},
 bolgit(v){const [f,z]=v.split(',');UI.faz=f;UI.bz=+z;gitS('taktik','bolge')},
 dt(v){UI.dtp=v;ciz()},utf(i){utG().f=+i;son()},utoto(){geriKoy();const U=utG();U.y=utOto(xiDolu());U.b=null;son()},utsil(){geriKoy();utG().b=null;son()},khd(k){G.tak.kh=k;son()},korsil(){geriKoy();G.tak[UI.dtp==='s'?'ks':'ka']=null;son()}});
 function kaydir(e){const s=$('.saha'),y=[...document.querySelectorAll('.yer')];if(!s||e.length!==y.length)return;const n=y.map(x=>[x.style.left,x.style.top]),K=(x,k)=>{x.style.left=k[0];x.style.top=k[1]};y.forEach((x,i)=>K(x,e[i]));s.getBoundingClientRect();s.classList.add('ak');y.forEach((x,i)=>K(x,n[i]));setTimeout(()=>s.classList.remove('ak'),500)}

@@ -11,7 +11,7 @@ const fazC=(a='faz')=>`<div class="sg faz">${FAZ.map(x=>`<button data-a="${a}:${
 /* sıradaki rakibin tek satırlık özeti; dokununca rakip sayfası açılır */
 const onmK=()=>G.dst||!benimMac()?null:UI.onm_||(UI.onm_=onMac());
 function rkK(){const K=onmK();if(!K)return'';const B=K.s.find(s=>!s.ben);return ils('git:analiz','Rakip '+esc(tAd(B.k)),`Top onlardayken ${B.d}, bizdeyken ${B.sdd} diziliyorlar.`,'')}
-function taktikC(){UI.onm_=null;const tb=UI.tks||'kadro';return tb==='set'?setC():tb==='duran'?duranC():tb==='rakip'?ozelC():tb==='kayit'?planlarC():tb==='talimat'?talimatC():tb==='bolge'?bolgeC():dizilisC()}
+function taktikC(){UI.onm_=null;const tb=UI.tks||'kadro';return tb==='rakip'?ozelC():moS()+(tb==='set'?setC():tb==='duran'?duranC():tb==='kayit'?planlarC():tb==='talimat'?talimatC():tb==='bolge'?bolgeC():dizilisC())}
 function dizilisC(){const T=G.tak,f=faz(),sd=T.sd||{},geri=UI.geri?'<button class="dg" data-a="geri">Geri al</button>':'';let ic;
  if(UI.tduz)ic=`<p>Oyuncuyu istediğin yere sürükle. Mevkisi değişmez.</p><div class="iks"><button class="dg ana" data-a="tduz">Bitti</button>${geri}</div>`;
  else ic=`<div class="tka">${f==='h'?dizSec('diz',D,T.oz?'':T.d,T.oz?'Özel':null,'Top bizdeyken diziliş'):dizSec('sdiz',DS,sd.d||'',sd.l&&!sd.d?'Özel':'Aynı düzen','Top rakipteyken diziliş')}<button class="dg" data-a="eniyi">En iyi 11</button><button class="dg" data-a="tduz">Yerleri değiştir</button></div>${(l=>l.length?`<button class="dg tam" style="margin:0" data-a="dinlen">${l.length>1?`${l.length} yorgun oyuncuyu`:esc(kisa(l[0][1]))+' oyuncusunu'} dinlendir</button>`:'')(dinL())}${f==='s'&&sd.l&&!sd.d||geri?`<div class="sira">${f==='s'&&sd.l&&!sd.d?'<button class="dg" data-a="sdsil">Aynı düzene dön</button>':''}${geri}</div>`:''}`;

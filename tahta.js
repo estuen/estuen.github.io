@@ -120,6 +120,6 @@ function uyHes(){const A=G.ant,E=A&&A.es,T=G.tak;if(!E||G.dst)return;const p={ci
  p.huc+=(T.set||[]).filter(s=>!E.st.includes(s.k)).length*2;
  for(const k in p)A.uy[k]=+kis(E.u[k]-Math.min(p[k],20),Math.min(20,E.u[k]),100).toFixed(2)}
 function bolYaz(f,z,b){if(!G.tak.bol)G.tak.bol={h:[null,null,null],s:[null,null,null]};G.tak.bol[f][z]=b}
-function geriKoy(){uyEs0();UI.geri=JSON.stringify({k:G.kulup,t:G.tak,u:G.ant&&G.ant.uy})}
+function geriKoy(){uyEs0();UI.geri=JSON.stringify({k:G.kulup,mo:G.mo||null,t:G.tak,u:G.ant&&G.ant.uy})}
 /* diziliş değişince yer numaraları kayar: tahtalar otomatiğe döner, setler yeniden eşlenir */
 function tahtaSil(yalnizS){if(G.tak.bol)G.tak.bol=yalnizS?{h:G.tak.bol.h,s:[null,null,null]}:null;if(!yalnizS){G.tak.ka=G.tak.ks=null;if(G.tak.ut){G.tak.ut.b=null;G.tak.ut.y=utOto(xiDolu())}if(G.tak.set)G.tak.set.forEach(S=>S.y=setOto(S.k))}}
