@@ -1,6 +1,6 @@
 /* kurtarma: yayındaki sayfa bu dosyayı sürümsüz istiyorsa cihazda eski sayfa kalmıştır. Saklanan sayfa bir kez tazelenir; oyun kaydına (localStorage) dokunulmaz */
 (()=>{const s=document.currentScript;if(!self.CVS||!s||/[?]v=/.test(s.src))return;try{if(Date.now()-(+sessionStorage.getItem('kulube.taze')||0)<60000)return;sessionStorage.setItem('kulube.taze',Date.now())}catch(e){return}
- (async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}try{for(const k of await caches.keys())if(/^kulube-/.test(k)&&k!=='kulube-yazi')await caches.delete(k)}catch(e){}try{await fetch('./',{cache:'reload'})}catch(e){return}location.reload()})()})();
+ (async()=>{try{if(!(await fetch('sw.js',{cache:'reload'})).ok)return}catch(e){return}try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}try{for(const k of await caches.keys())if(/^kulube-/.test(k)&&k!=='kulube-yazi')await caches.delete(k)}catch(e){}try{await fetch('./',{cache:'reload'})}catch(e){}location.reload()})()})();
 // KULÜBE pozisyonların hikâyesi: her şutun adım adım nasıl kurulduğu ve sahada canlandırılması.
 // Maç motorunun sonucunu değiştirmez: kendi tohumunu kullanır, rnd'ye dokunmaz (arkadaş linkleri buna bağlı).
 // Olaydaki o.h={i:atağı yapan taraf, a:[[taraf 0 atak/1 rakip, yer no, x, y, yazı]], n:neden}; x,y atağı yapanın yönüne göre, y=100 rakip kale.

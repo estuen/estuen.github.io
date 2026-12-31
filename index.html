@@ -6,37 +6,45 @@
 <meta name="claude:search" content="Süper Lig, Premier Lig, La Liga, Serie A, Bundesliga ve Ligue 1'de geçen bir futbol menajerlik oyunu. Oyuncu bir kulüp seçer, kadro ve taktik kurar, maçları dakika dakika izler, transfer yapar ve sezonları tamamlar. Arayüz seçilen kulübün renklerini alır. Football manager, menajer oyunu, simülasyon.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="stil.css?v=29cdd0f">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" type="image/png" href="simge-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kulübe"><meta name="theme-color" content="#a90432"><script>self.CVS='29cdd0f'</script></head>
+<link rel="stylesheet" href="stil.css?v=0a8f0db">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" type="image/png" href="simge-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kulübe"><meta name="theme-color" content="#a90432"><script>self.CVS='0a8f0db'</script></head>
 <body>
 <div id="uyg"><p class="yukle">Kulübe açılıyor…</p></div>
 <div id="pencere" hidden></div>
 <div id="bildirim" role="status" aria-live="polite"></div>
-<script src="veri.js?v=29cdd0f"></script>
-<script src="avrupa.js?v=29cdd0f"></script>
-<script src="kupa.js?v=29cdd0f"></script>
-<script src="lig.js?v=29cdd0f"></script><script src="dunya.js?v=29cdd0f"></script>
-<script src="motor.js?v=29cdd0f"></script>
-<script src="taktik.js?v=29cdd0f"></script>
-<script src="tahta.js?v=29cdd0f"></script>
-<script src="pazar.js?v=29cdd0f"></script>
-<script src="turnuva.js?v=29cdd0f"></script>
-<script src="ligler.js?v=29cdd0f"></script>
-<script src="ekran.js?v=29cdd0f"></script>
-<script src="gorusme.js?v=29cdd0f"></script>
-<script src="altyapi.js?v=29cdd0f"></script>
-<script src="antrenman.js?v=29cdd0f"></script>
-<script src="analiz.js?v=29cdd0f"></script>
-<script src="rakip.js?v=29cdd0f"></script>
-<script src="hoca.js?v=29cdd0f"></script>
-<script src="soyunma.js?v=29cdd0f"></script>
-<script src="plan.js?v=29cdd0f"></script>
-<script src="surpriz.js?v=29cdd0f"></script><script src="pratik.js?v=29cdd0f"></script><script src="ekip.js?v=29cdd0f"></script><script src="tesis.js?v=29cdd0f"></script><script src="kariyer.js?v=29cdd0f"></script><script src="defter.js?v=29cdd0f"></script><script src="hikaye.js?v=29cdd0f"></script><script src="sahne.js?v=29cdd0f"></script><script src="usta.js?v=29cdd0f"></script><script src="ses.js?v=29cdd0f"></script><script src="hareket.js?v=29cdd0f"></script><script src="ucboyut.js?v=29cdd0f"></script><script src="ucoyun.js?v=29cdd0f"></script><script src="ag.js?v=29cdd0f"></script><script src="arkadas.js?v=29cdd0f"></script><script src="lobi.js?v=29cdd0f"></script>
-<script src="tahtaekran.js?v=29cdd0f"></script><script src="setler.js?v=29cdd0f"></script>
-<script src="istat.js?v=29cdd0f"></script><script src="transfer.js?v=29cdd0f"></script><script src="yedek.js?v=29cdd0f"></script><script src="mesaj.js?v=29cdd0f"></script><script src="analizek.js?v=29cdd0f"></script>
-<script src="gezin.js?v=29cdd0f"></script>
-<script src="acilis.js?v=29cdd0f"></script>
-<script src="kurulum.js?v=29cdd0f"></script>
-<script src="arayuz.js?v=29cdd0f"></script>
+<script>
+/* açılış emniyeti: oyun açılmadan hata olursa saklanan sayfa bir kez tazelenir, yine olmazsa hata ekrana yazılır. Oyun kaydına dokunulmaz */
+(function(){var H='',B=function(){return document.querySelector('.yukle')},T=function(){var bit=function(){location.reload()};if(!self.caches||!navigator.serviceWorker)return bit();fetch('sw.js',{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return navigator.serviceWorker.getRegistrations()}).then(function(l){return Promise.all(l.map(function(r){return r.unregister()}))}).then(function(){return caches.keys()}).then(function(l){return Promise.all(l.filter(function(k){return/^kulube-/.test(k)}).map(function(k){return caches.delete(k)}))}).then(function(){return fetch('./',{cache:'reload'})}).then(bit,bit)},
+ Y=function(){var b=B();if(!b||b.dataset.y)return;b.dataset.y=1;b.textContent=H?'Oyun açılamadı. ':'Açılış uzun sürüyor. İnternetin yavaş olabilir. ';var d=document.createElement('button');d.className='dg ana';d.style.cssText='display:block;margin:16px auto;min-height:48px;padding:0 20px';d.textContent='Yeniden dene';d.onclick=function(){d.disabled=true;T()};b.appendChild(d);if(H){var s=document.createElement('small');s.textContent='Kaydın duruyor. Hata: '+H;b.appendChild(s)}};
+ addEventListener('error',function(e){if(!B())return;var t=e.target;H=H||(e.message?e.message+' ('+String(e.filename||'').split('/').pop().split('?')[0]+':'+e.lineno+')':t&&t.src?'dosya gelmedi: '+t.src.split('/').pop().split('?')[0]:'')},true);
+ addEventListener('load',function(){setTimeout(function(){if(!B())return;if(self.CVS){try{if(Date.now()-(+sessionStorage.getItem('kulube.taze')||0)>60000){sessionStorage.setItem('kulube.taze',Date.now());return T()}}catch(e){}}Y()},1500)});
+ setTimeout(Y,20000)})();
+</script>
+<script src="veri.js?v=0a8f0db"></script>
+<script src="avrupa.js?v=0a8f0db"></script>
+<script src="kupa.js?v=0a8f0db"></script>
+<script src="lig.js?v=0a8f0db"></script><script src="dunya.js?v=0a8f0db"></script>
+<script src="motor.js?v=0a8f0db"></script>
+<script src="taktik.js?v=0a8f0db"></script>
+<script src="tahta.js?v=0a8f0db"></script>
+<script src="pazar.js?v=0a8f0db"></script>
+<script src="turnuva.js?v=0a8f0db"></script>
+<script src="ligler.js?v=0a8f0db"></script>
+<script src="ekran.js?v=0a8f0db"></script>
+<script src="gorusme.js?v=0a8f0db"></script>
+<script src="altyapi.js?v=0a8f0db"></script>
+<script src="antrenman.js?v=0a8f0db"></script>
+<script src="analiz.js?v=0a8f0db"></script>
+<script src="rakip.js?v=0a8f0db"></script>
+<script src="hoca.js?v=0a8f0db"></script>
+<script src="soyunma.js?v=0a8f0db"></script>
+<script src="plan.js?v=0a8f0db"></script>
+<script src="surpriz.js?v=0a8f0db"></script><script src="pratik.js?v=0a8f0db"></script><script src="ekip.js?v=0a8f0db"></script><script src="tesis.js?v=0a8f0db"></script><script src="kariyer.js?v=0a8f0db"></script><script src="defter.js?v=0a8f0db"></script><script src="hikaye.js?v=0a8f0db"></script><script src="sahne.js?v=0a8f0db"></script><script src="usta.js?v=0a8f0db"></script><script src="ses.js?v=0a8f0db"></script><script src="hareket.js?v=0a8f0db"></script><script src="ucboyut.js?v=0a8f0db"></script><script src="ucoyun.js?v=0a8f0db"></script><script src="ag.js?v=0a8f0db"></script><script src="arkadas.js?v=0a8f0db"></script><script src="lobi.js?v=0a8f0db"></script>
+<script src="tahtaekran.js?v=0a8f0db"></script><script src="setler.js?v=0a8f0db"></script>
+<script src="istat.js?v=0a8f0db"></script><script src="transfer.js?v=0a8f0db"></script><script src="yedek.js?v=0a8f0db"></script><script src="mesaj.js?v=0a8f0db"></script><script src="analizek.js?v=0a8f0db"></script>
+<script src="gezin.js?v=0a8f0db"></script>
+<script src="acilis.js?v=0a8f0db"></script>
+<script src="kurulum.js?v=0a8f0db"></script>
+<script src="arayuz.js?v=0a8f0db"></script>
 </body>
 </html>

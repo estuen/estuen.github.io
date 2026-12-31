@@ -17,7 +17,7 @@ let cvG=0;async function cvGun(o={}){if(!CVR)return 0;if(cvG)return 1;let v;try{
  let b=0;const y=()=>{if(b)return;b=1;if(G&&!(M&&M.lb))kaydet();location.reload()},S=navigator.serviceWorker;if(!S||!S.controller||CV.yeni){y();return 1}S.addEventListener('controllerchange',y);
  const r=CV.r||await S.getRegistration().catch(()=>null);if(r)r.update().catch(()=>{});setTimeout(async()=>{if(b)return;try{if(r)await r.unregister()}catch(x){}y()},25000);return 1}
 const cvDur=()=>!('serviceWorker'in navigator)?`Bu tarayıcı oyunu telefona indiremiyor. Linki ${iosMu?'Safari':'Chrome'}'de aç.`:CV.hazir?'Oyun bu cihaza indi, internetsiz açılır.':'Oyun iniyor, internet açık kalsın.';
-function cvYaz(){const d=$('#cv-d');if(d){d.textContent=cvDur();d.className=CV.hazir?'iyi':'orta'}const b=$('#cv-kur');if(b)b.hidden=!CV.sor}
+function cvYaz(){if(typeof $==='undefined')return;const d=$('#cv-d');if(d){d.textContent=cvDur();d.className=CV.hazir?'iyi':'orta'}const b=$('#cv-kur');if(b)b.hidden=!CV.sor}
 const cvAd=e=>`${esc(e.tk[e.kulup].ad)}, ${e.sezon}-${String(e.sezon+1).slice(2)}, ${Math.min(e.hafta+1,e.fik.length)}. hafta`;
 
 /* ---- kod yapma ve açma ---- */
