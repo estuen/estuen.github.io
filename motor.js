@@ -247,7 +247,7 @@ function haftaBitir(benMac){ // bütün maçlar işlendikten sonra
   gelis(p)}
  for(const t of G.lig){const tk=G.tk[t];tk.kasa+=tk.gelir-topla(kadro(t),p=>p.maas)/TUR}ekpHafta();tesHafta();
  const tb=G.tk[k];if(tb.kasa<0&&G.hafta%4===0){G.guven=Math.max(0,G.guven-2);postaAt('Kasa ekside',`Kulübün kasası ${para(tb.kasa)}. Yönetim oyuncu satışı veya maaş indirimi bekliyor.`,{y:'kulup'})}
- antSifir();usHafta();akdHafta();G.hafta++;transferHaftasi();
+ antSifir();usHafta();akdHafta();G.hafta++;hocaAy();transferHaftasi();
  tkTemiz();if(G.hafta<TUR){piyasa();if(G.hafta===penH()[0]||G.hafta===penH()[2])postaAt('Transfer dönemi kapandı','Kulüplerden oyuncu alımı bitti. Serbest oyuncularla hâlâ anlaşabilirsin.',{y:'transfer'});if(G.hafta===penH()[1]){postaAt('Devre arası transfer dönemi açıldı',`Bir sonraki ${penH()[2]-penH()[1]} hafta boyunca alım satım yapabilirsin.`,{y:'transfer'});
    const b=kadro(k).filter(p=>p.sz===G.sezon+1&&!p.kir).sort((a,b)=>b.ca-a.ca).slice(0,6);if(b.length)postaAt('Biten sözleşmeler','Sezon sonunda sözleşmesi bitecek önemli oyuncular: '+b.map(p=>p.n).join(', ')+'. Yenilemezsen bedelsiz ayrılırlar.',{y:'kadro',g:'soz'})}
   if(G.guven<25&&G.guven>8&&G.hafta%3===0)postaAt('Yönetimden uyarı','Sonuçlar beklentinin altında. Toparlanma olmazsa görevine son verilebilir.',{y:'kulup'})}
@@ -303,7 +303,7 @@ function sezonBitir(){const T=puan(),k=G.kulup,s=T.findIndex(t=>t.k===k)+1,nT=T.
  const gk=[...O].sort((a,b)=>b.st.g-a.st.g||b.st.a-a.st.a)[0],as=[...O].sort((a,b)=>b.st.a-a.st.a)[0],yl=O.filter(p=>p.st.m>=20).sort((a,b)=>b.st.r/b.st.m-a.st.r/a.st.m)[0],gn=O.filter(p=>yas(p)<=21&&p.st.m>=12).sort((a,b)=>b.st.r/b.st.m-a.st.r/a.st.m)[0];
  const oz={sezon:G.sezon,samp:T[0].k,sampAd:tAd(T[0].k),kulup:k,kulupAd:tAd(k),sira:s,puan:T[s-1].p,gk:gk&&[gk.n,gk.st.g,tAd(gk.t)],as:as&&[as.n,as.st.a,tAd(as.t)],yl:yl&&[yl.n,(yl.st.r/yl.st.m).toFixed(2).replace('.',','),tAd(yl.t)],gn:gn&&[gn.n,(gn.st.r/gn.st.m).toFixed(2).replace('.',','),tAd(gn.t)],dus:dus.map(tAd)};
  T.forEach((t,i)=>{const tk=G.tk[t.k],od=(nT-i)*.55+(i<1?8:i<2?4:i<4?2:0);tk.kasa=(tk.kasa>0?tk.kasa*.5:tk.kasa)+od;tk.butce=yuv(Math.max(.4,Math.min(tk.butce,60)*.35+Math.exp((tk.rep-62)/6.5)*1.4+od*.35));tk.rep+=(nT/2-i)*.07});
- oz.odul=(nT+1-s)*.55+(s<2?8:s<3?4:s<5?2:0);const h=hedefSira();G.guven=kis(G.guven+(h-s)*2.5+(s===1?25:0),0,100);
+ oz.yh=hocaYil(T);oz.odul=(nT+1-s)*.55+(s<2?8:s<3?4:s<5?2:0);const h=hedefSira();G.guven=kis(G.guven+(h-s)*2.5+(s===1?25:0),0,100);
  const hs=hedefSonu(),fk=G.hedef-s,rp=G.tk[k].rep;oz.hs=hs;G.tk[k].butce=yuv(G.tk[k].butce+hs.od);G.tk[k].kasa+=hs.od;const kt=kupaSonu();oz.kp=kt;G.gecmis.unshift(oz);const sr=T.map(t=>t.k),mz=G.muze[0]&&G.muze[0].s===G.sezon?G.muze[0]:(G.muze.unshift({s:G.sezon}),G.muze[0]);mz.LIG=T[0].k;mz.u=G.ulke;mz.dl=DB.sam;
  if(dus.includes(k))G.kovuldu=`${tAd(k)} küme düştü ve yönetim seninle yollarını ayırdı.`;else if(G.guven<=6)G.kovuldu=`${tAd(k)} yönetimi sezonu yetersiz buldu ve görevine son verdi.`;
  const efy=karSezon(oz,k);tesSezon(s,oz.ku.length);
