@@ -95,7 +95,7 @@ function lbIs(u,y,v){const d=LB.D,F=d.f,i=lbI(u),s=lbNow();
  if(y==='tmm'){if(v[1]===m.n)m.h[q]=1;return''}if(y==='dev'){if(m.d==='h'||m.d==='b'){m.h[q]=1;lbYaz('m')}return''}
  if(y==='emr'){const x=lbEmT(v[1],v[2]);if(x===undefined||m.c.length>150)return'Bu değişiklik yapılamadı.';m.c.push([m.n,q,v[1],x]);lbOyn(lbSim(m),m);lbYaz('m')}return''}
 /* maç komutu denetimi */
-function lbEmT(t,x){const n=Number.isInteger;if(t==='mt')return Array.isArray(x)&&typeof x[0]==='string'&&(x[0] in TAK0)&&n(x[1])&&x[1]>=0&&x[1]<=4?[x[0],x[1]]:undefined;if(t==='h')return typeof x==='string'&&(HML[x]||x.slice(0,2)==='p:')?x:undefined;
+function lbEmT(t,x){const n=Number.isInteger;if(t==='mt')return Array.isArray(x)&&typeof x[0]==='string'&&(x[0] in TAK0)&&takUy(x[0],x[1])?[x[0],x[1]]:undefined;if(t==='h')return typeof x==='string'&&(HML[x]||x.slice(0,2)==='p:')?x:undefined;
  if(t==='d')return Array.isArray(x)&&x.length<6&&x.every(q=>Array.isArray(q)&&n(q[0])&&n(q[1]))?x:undefined;if(t==='y')return Array.isArray(x)&&n(x[0])&&n(x[1])?[x[0],x[1]]:undefined;if(t==='z')return Array.isArray(x)&&(x[0]==='h'&&D[x[1]]||x[0]==='s'&&(!x[1]||DS[x[1]]))?[x[0],x[1]]:undefined;
  if(t==='o')return Array.isArray(x)&&x.length<=12?x.filter(g=>g&&['tut','yuk','kur'].includes(g.t)&&n(g.a)).map(g=>({t:g.t,a:g.a,b:n(g.b)?g.b:0})):undefined}
 function lbAl(i,p){const d=LB.D;d.p.push([i,p]);if(d.p.length>=d.o.length*d.a.n){d.f.f='haz';d.f.w=0;d.f.bt=0;d.z={};d.t=[];lbFik();lbYaz('q','z','t')}else d.f.bt=lbNow()+d.a.s*1000+800;lbYaz('p','f')}
@@ -113,7 +113,7 @@ const lbSim=m=>lbS[m.j]||(lbS[m.j]=(x=>{lbYur(x,m,m.n);return x})(lbMacK(m)));
 /* sırası gelen komutları işle */
 function lbOyn(x,m){let n=0;while(x.cn<m.c.length&&m.c[x.cn][0]<=x.nn){const [,q,t,v]=m.c[x.cn++];try{lbUyg(x,q,t,v)}catch(e){console.warn('komut',e)}n++}return n}
 function lbYur(x,m,n){lbOyn(x,m);while(x.nn<n&&!x.bitti){dakika(x);x.nn++;lbOyn(x,m)}}
-const lbTal=(k,i)=>{for(const f in TAL)for(const t of TAL[f])if(t[0]===k)return`${t[1]}: ${t[2][i]}`;return k==='ment'?MENT[i]:k==='oyun'?OYUN[i]:k};
+const lbTal=(k,i)=>{const e={kur:['Kurulum',KRM],tuz:['Pres tuzağı',TZK],tyn:['Tuzak tarafı',TYN],tet:['Tuzak zamanı',TET]}[k];if(e)return`${e[0]}: ${k==='kur'||k==='tuz'?e[1][i][0]:e[1][i]}`;for(const f in TAL)for(const t of TAL[f])if(t[0]===k)return`${t[1]}: ${t[2][i]}`;return k==='ment'?MENT[i]:k==='oyun'?OYUN[i]:k};
 function lbUyg(x,q,t,v){const s=x.s[q],r=x.s[1-q];let y='';if(t==='a'){s.oto=v;return}
  if(t==='mt'){if(s.tak[v[0]]===v[1])return;s.tak[v[0]]=v[1];if(s.takB)delete s.takB[v[0]];gucHesap(x);y=lbTal(v[0],v[1])}else if(t==='h'){if(!hamle(x,s,v))return;y=krA(v)}else if(t==='d'){for(const [c,g] of v)degistir(x,q,c,g)}
  else if(t==='y'){const a=s.xi.find(z=>z.p.i===v[0]),b=s.xi.find(z=>z.p.i===v[1]);if(!a||!b||a===b||a.s==='GK'||b.s==='GK')return;yerDeg(a,b);gucHesap(x);y=`${kisa(a.p)} ile ${kisa(b.p)} yer değiştirdi`}

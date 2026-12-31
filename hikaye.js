@@ -17,7 +17,7 @@ function hkRas(M,i){return tohum(M.dk*7919+i*104729+M.s[0].is.sut*1301+M.s[1].is
 const hkKs=s=>{const T=k=>yok(s.tak[k],TAK0[k]);return T('pas')===0||T('oyun')===1&&T('pas')<2};
 const hkSec=(h,l)=>l[Math.floor(h()*l.length)],hkAg=(h,l,f)=>{const w=l.map(f);let r=h()*topla(w,x=>x);for(let j=0;j<l.length;j++){r-=w[j];if(r<=0)return l[j]}return l[l.length-1]};
 /* atağın başlangıcı: top kapma ya da kaleden çıkış */
-function hkBas(M,i,h,tur,son){const s=M.s[i],r=M.s[1-i],A=[],sah=s.xi.filter(x=>x.s!=='GK'),kl=s.xi.find(x=>x.s==='GK'),T=k=>yok(s.tak[k],TAK0[k]),ad=x=>kisa(x.p),bos=sah.filter(x=>!son.includes(x)),L=bos.length>2?bos:sah;
+function hkBas(M,i,h,tur,son){const s=M.s[i],r=M.s[1-i],A=[],sah=s.xi.filter(x=>x.s!=='GK'),kl=s.xi.find(x=>x.s==='GK'),T=k=>yok(s.tak[k],TAK0[k]),ad=x=>kisa(x.p),bos=sah.filter(x=>!son.includes(x)),L=bos.length>2?bos:sah,tz=smBas(M,i,h,son);if(tz)return tz;
  if(tur==='hiz'||h()<[.27,.4,.55][T('pres')]){const y=[24,44,62][T('pres')]+h()*15,x=18+h()*64,z=hkBl(y),a=hkAg(h,L,q=>Math.exp(-hkUz(hkTah(s,q,'s',2-z),[x,y])/9)*oz(q.p,5)+.001),v=hkAg(h,r.xi.filter(q=>q.s!=='GK'),q=>{const t=hkTah(r,q,'h',2-z);return Math.exp(-hkUz([100-t[0],100-t[1]],[x,y])/9)+.001});
   A.push([1,v.i,x,y,`${ad(v)} topu kaptırdı`],[0,a.i,x,y,`${ad(a)} ${['kendi yarısında','orta sahada','rakip yarıda'][z]} kazandı`]);return{A,a,p:[x,y],kap:1,u:y>=56?'Önde baskı':tur==='hiz'||T('oyun')===2&&y<50?'Kontra atak':'Kapılan top'}}
  const c=T('cik'),uz=kl&&(c>1||c===1&&h()<(hkKs(s)?0:T('pas')>1?.6:.3));if(kl)A.push([0,kl.i,50,uz?13:10,uz?`${ad(kl)} uzun oynadı`:`${ad(kl)} kısa başlattı`]);

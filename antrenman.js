@@ -11,7 +11,7 @@ function gunAnt(s,mac,once){if(mac)return'mac';const A=G.ant;if(once&&A.rs)retur
 function gunBir(){const K=G.kp;if(G.gun>=K.gd)return 0;const e=G.gun;G.gun=gunEk(e,1);const mg=G.gun===K.gd&&!!benimMac(),t=gunAnt(G.gun,mg,e===K.sm),A=G.ant,S=ANT[t]||['',0,1.2,[]],f=(yok(K.ar,7)<=4?.7:1)/7/1.1;
  for(const p of kadro(G.kulup)){const y=yok(p.tyk,1),kn=p.kon;p.kon=+Math.min(100,p.kon+f*(24+(p.pos[0]==='GK'?20:oz(p,10)*.75))*S[2]*tesTop()*[1.15,1,.82][y]).toFixed(1);if(t==='din')p.mor=Math.min(100,p.mor+.4);
   if(S[1]>.5&&!p.sak&&rnd()<.0005*ekRis()*S[1]*[.5,1,1.6][y]*(kn<75?1+(75-kn)/15:1)){p.sak=ekSak(rnd()<.7?ri(1,2):ri(3,6));postaAt('Antrenmanda sakatlık: '+p.n,`${S[0]} çalışmasında sakatlandı, yaklaşık ${p.sak} hafta yok.${kn<75?' Yorgunken çalışıyordu, yükünü azaltmak bunu önler.':''}`,{o:p.i})}}
- if(!mg){A.n++;A.yk+=S[1];if(S[1])A.sy[t]=(A.sy[t]||0)+1;if(S[4]){const u=A.es?A.es.u:A.uy,k=S[4];u[k]=kis(u[k]+1+(100-u[k])*.09,0,100);uyHes()}usGun(t)}gozGun();return 1}
+ if(!mg){A.n++;A.yk+=S[1];if(S[1])A.sy[t]=(A.sy[t]||0)+1;if(S[4]){const u=A.es?A.es.u:A.uy,k=S[4];u[k]=kis(u[k]+1+(100-u[k])*.09,0,100);uyHes()}usGun(t);smAnt(t)}gozGun();return 1}
 /* gözlemciler her gün bilgi getirir */
 function gozGun(){if(G.dst)return;for(const i of[...G.goz]){const p=G.oy[i];if(!p||p.t===G.kulup){G.goz=G.goz.filter(x=>x!==i);continue}p.bil=+((p.bil||0)+ekBil()/7).toFixed(1);if(bilgi(p)>=100){G.goz=G.goz.filter(x=>x!==i);postaAt('Gözlemci raporu: '+p.n,gozRapor(p),{o:i})}}}
 function gunTamam(){if(!G.ant)antKur();if(!G.gun||G.gun>G.kp.gd||gunNo(G.kp.gd)-gunNo(G.gun)>45)G.gun=G.kp.gd;let n=0;while(gunBir())n++;return n}

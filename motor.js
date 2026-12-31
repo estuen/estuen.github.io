@@ -167,7 +167,7 @@ function macKur(h,d,ek){const M={...ek,h,d,dk:0,sk:[0,0],s:[taraf(h),taraf(d)],o
  M.s.forEach((s,i)=>{if(!s.ben){const f=G.tk[s.k].rep-G.tk[M.s[1-i].k].rep;s.tak.ment=f>5?3:f<-7&&i?1:2}});bolKur(M);anHaz(M);gucHesap(M);return M}
 /* oyuncu güçleri lig ölçeğinde; Avrupa maçlarında yabancı takımlara eklenen fark */
 const OLCEK=5.5;
-function gucHesap(M){for(const s of M.s){let a=0,m=0,d=0,kl=30,lib=0;for(const x of s.xi){const ek=(M.dst?0:AVR.includes(M.c)?(yab(s.k)?OLCEK:0):-ligFark)-28,tb=x.p.ca*(.74+.26*x.kon/100)*(.95+.1*x.p.mor/100),e=tb*alisk(x.p,x.s)*rolUyum(x.p,x.s,x.r||0)+ek,sm=x.sx||x.s,Q=rolS(sm)[x.sr||0]||rolS(sm)[0],eS=tb*savAlisk(x.p,sm,x.s)*savUyum(x.p,sm,x.sr||0)+ek,w=AG[x.s],v=AG[sm],R=rolL(x.s)[x.r||0]||rolL(x.s)[0],h=x.tl?x.tl.h-1:0;if(x.s==='GK'){kl=e+28;if(x.r||x.sr)lib=1}else{a+=e*w[0]*R[3]*Q[5]*(1+.14*h);m+=(e*w[1]*R[4]+eS*v[1]*Q[3])/2;d+=eS*v[2]*R[5]*Q[4]*(1-.12*h)*(x.tl?1+(x.tl.m-1)*.02:1)}}
+function gucHesap(M){smUyg(M);for(const s of M.s){let a=0,m=0,d=0,kl=30,lib=0;for(const x of s.xi){const ek=(M.dst?0:AVR.includes(M.c)?(yab(s.k)?OLCEK:0):-ligFark)-28,tb=x.p.ca*(.74+.26*x.kon/100)*(.95+.1*x.p.mor/100),e=tb*alisk(x.p,x.s)*rolUyum(x.p,x.s,x.r||0)+ek,sm=x.sx||x.s,Q=rolS(sm)[x.sr||0]||rolS(sm)[0],eS=tb*savAlisk(x.p,sm,x.s)*savUyum(x.p,sm,x.sr||0)+ek,w=AG[x.s],v=AG[sm],R=rolL(x.s)[x.r||0]||rolL(x.s)[0],h=x.tl?x.tl.h-1:0;if(x.s==='GK'){kl=e+28;if(x.r||x.sr)lib=1}else{a+=e*w[0]*R[3]*Q[5]*(1+.14*h);m+=(e*w[1]*R[4]+eS*v[1]*Q[3])/2;d+=eS*v[2]*R[5]*Q[4]*(1-.12*h)*(x.tl?1+(x.tl.m-1)*.02:1)}}
   const t=s.tak,k=t.ment-2;s.hu=a/3.9*(1+.075*k)*(t.oyun===3?1.03:1);s.or=m/4.6*(1+(t.pres-1)*.05)*(t.oyun===1?1.07:t.oyun===2?.92:1);s.sv=d/4.85*(1-.07*k)*(t.pres===0?1.04:1);s.kl=kl;
   const g=yok(t.gen,1)-1,ht=yok(t.hat,1)-1,ps=yok(t.pas,1)-1,o=oz2=>{const l=s.xi.filter(x=>x.s!=='GK');return topla(l,x=>x.p.pos[0]==='GK'?5:x.p.oz[oz2])/(l.length||1)};
   const kanat=s.xi.filter(x=>['RW','LW','RB','LB'].includes(x.s)).length;
@@ -188,10 +188,10 @@ function dakika0(M){ if(M.bitti)return;M.dk++;const [A,B]=M.s;
  M.bas=M.bas*.86+(i?-1:1)*.14;
  let c=.228*Math.pow(s.hu/r.sv,1.15)*(M.tar?1.005:i?.94:1.07)*(1+(s.tak.tempo+r.tak.tempo-2)*.06)*yok(s.cm,1);
  if(s.tak.oyun===2)c*=r.tak.ment>2?1.22:r.tak.ment<2?.94:1.09;if(r.tak.oyun===2&&s.tak.oyun===1)c*=.96;if(r.tak.pres===2&&s.tak.oyun===2)c*=1.07;if(yok(r.tak.hat,1)===2&&(s.tak.oyun===2||s.tak.pas===2))c*=1.07;if(yok(r.tak.hat,1)===0&&s.tak.oyun===2)c*=.94;
- c=Math.min(c,.5);const yon=i?-1:1;M.bolge=kis(50+yon*(rnd()*38-6),6,94);
- const sn=M.ol.length;if(rnd()<c)sut(M,i);
+ const sa=M.s.map(q=>q.is.sut),sb=[...M.sk];c=smDk(M,i,c);c=Math.min(c,.5);const yon=i?-1:1;M.bolge=kis(50+yon*(rnd()*38-6),6,94);
+ const sn=M.ol.length;if(rnd()<c){sut(M,i);smSon(M,sa,sb)}
  else if(rnd()<.38*(1+(r.tak.pres-1)*.2)*yok(r.fl,1))faul(M,1-i);
- if(rnd()<.0035)sakat(M,ri(0,1));
+ M.tz=M.tzk=null;if(rnd()<.0035)sakat(M,ri(0,1));
  if(!M.dst)sprDk(M);for(const q of [0,1])if(M.dst){if(!M.lb||M.s[q].oto)yzDeg(M,q)}else if(!M.s[q].ben){yzDeg(M,q);anMac(M,q)}
  if(M.ol.length===sn)hkOfs(M,i);if(M.ol.length===sn)hkBos(M,i);plKur(M);
  if(M.dk===45)olay(M,'devre',-1,'İlk yarı sona erdi.');
@@ -229,7 +229,7 @@ function yzDeg(M,i){const s=M.s[i],f=M.sk[i]-M.sk[1-i];if(!s.ben&&(M.dk===60||M.
 function oyna(M){while(!M.bitti)dakika(M);return M}
 function macIsle(M){ // sonucu oyunculara yazar
  const lg=!M.c;if(lg){const F=G.fik[G.hafta].find(m=>m[0]===M.h&&m[1]===M.d);F[2]=M.sk[0];F[3]=M.sk[1]}
- M.s.forEach((s,i)=>{if(s.ben){usMac(s);if(s.sst){G.setS=G.setS||{};for(const k in s.sst){const z=G.setS[k]||(G.setS[k]=[0,0]);z[0]+=s.sst[k][0];z[1]+=s.sst[k][1]}}if(G.ant)for(const k in G.ant.uy)G.ant.uy[k]=Math.min(100,G.ant.uy[k]+(100-G.ant.uy[k])*.03);uyEs()}const f=M.sk[i]-M.sk[1-i],oy=s.xi.concat(s.cik),ids=new Set;for(const x of oy){const p=x.p;ids.add(p.i);const st=lg?p.st:G.lig.includes(s.k)?p.sk||(p.sk=bosSt()):bosSt();let n=x.n+gauss()*.55+(f>0?.35:f<0?-.3:0)+(f&&x.s==='GK'?0:0)+((x.p.ca-G.tk[s.k].rep)*.018);if(M.sk[1-i]===0&&['GK','CB','RB','LB'].includes(x.s)){n+=.45;if(x.s==='GK')st.t++}n=kis(n,3.5,10);x.n=n;
+ M.s.forEach((s,i)=>{if(s.ben){usMac(s);smMac(s);if(s.sst){G.setS=G.setS||{};for(const k in s.sst){const z=G.setS[k]||(G.setS[k]=[0,0]);z[0]+=s.sst[k][0];z[1]+=s.sst[k][1]}}if(G.ant)for(const k in G.ant.uy)G.ant.uy[k]=Math.min(100,G.ant.uy[k]+(100-G.ant.uy[k])*.03);uyEs()}const f=M.sk[i]-M.sk[1-i],oy=s.xi.concat(s.cik),ids=new Set;for(const x of oy){const p=x.p;ids.add(p.i);const st=lg?p.st:G.lig.includes(s.k)?p.sk||(p.sk=bosSt()):bosSt();let n=x.n+gauss()*.55+(f>0?.35:f<0?-.3:0)+(f&&x.s==='GK'?0:0)+((x.p.ca-G.tk[s.k].rep)*.018);if(M.sk[1-i]===0&&['GK','CB','RB','LB'].includes(x.s)){n+=.45;if(x.s==='GK')st.t++}n=kis(n,3.5,10);x.n=n;
    st.m++;st.g+=x.g||0;st.a+=x.a||0;st.r+=n;p.frm.push(+n.toFixed(1));if(p.frm.length>5)p.frm.shift();p.kon=Math.round(x.kon);
    if(x.sari){st.s++;if(lg){p.sari++;if(p.sari%4===0)p.yc=1}}if(x.kk){st.k++;if(lg)p.yc=x.kk===2?ri(2,3):1}if(x.sak)p.ys=x.sak;
    p.mor=kis(p.mor+(f>0?3:f<0?-3:0)+(n>7.3?2:n<5.8?-2:0),15,100)}
