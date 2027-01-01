@@ -2,7 +2,7 @@
 // Hangi olayın sahne olacağı maçla birlikte belirlenir (o.sah), böylece canlı odada iki taraf da aynı sahneyi görür. rnd'ye dokunmaz.
 /* goller, penaltılar ve büyük fırsatlar hep gelir; küçükler araya sıkışmasın diye son sahneden biraz sonra */
 function sahSec(M,n){if(!M.sr&&!M.dst)return;(M.bh||(M.bh=[])).push(Math.round(M.bas*100)/100);const s=M.bh.length,ara=s-yok(M.sn_,-9);for(let j=n;j<M.ol.length;j++){const o=M.ol[j],k=o.tip==='kirmizi'||o.tip==='sakat';if(!k&&(!o.h||o.tip==='atak'&&o.h.a.length<4))continue;
- if(k||o.tip==='gol'||o.h.u==='Penaltı'||o.x>=.14||ara>=(o.tip==='sut'?3:o.tip==='ofsayt'?8:5)){o.sah=1;M.sn_=s;if(!k)return}}}
+ if(k||o.tip==='gol'||o.tip==='var'||o.h.u==='Penaltı'||o.x>=.14||ara>=(o.tip==='sut'?3:o.tip==='ofsayt'?8:5)){o.sah=1;M.sn_=s;if(!k)return}}}
 /* sıradaki olaylardan sahnesi olan */
 const hkBul=y=>y.find(o=>o.sah&&o.h);
 
@@ -13,5 +13,4 @@ function simC(e){const R=ikiRenk(),r=R.map(q=>parlak(q[0])>=70?q[0]:parlak(q[1])
  <div class="sms">${[['Topa sahip olma','%'+Math.round(a.top/t*100),'%'+(100-Math.round(a.top/t*100))],['Şut',a.sut,b.sut],['Gol beklentisi',v(+a.xg.toFixed(2)),v(+b.xg.toFixed(2))]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span><b>${x[2]}</b></div>`).join('')}</div><p>${son?`<b>${son.dk}'</b> ${esc(son.yazi)}`:'Maç başladı.'}</p>`}
 /* bekleme ekranını aç, tazele ya da kapat */
 function simGun(){const c=$('#cs');if(!c)return;const v=simVar();c.classList.toggle('simu',v);let e=c.querySelector('.sim');if(!v){if(e)e.remove();return}if(!e){e=document.createElement('div');e.className='sim';c.append(e)}simC(e);SES.ortam(durdu?0:.24)}
-/* sahnenin adı: kısa bir şerit */
-function sahAd(h){const c=$('#cs');if(!c)return;for(const e of c.querySelectorAll('.sht'))e.remove();const u=h.o?h.o.tip==='sakat'?'Sakatlık':'Kırmızı kart':h.u;if(!u)return;const i=h.o?h.o.i:h.w===undefined?h.i:h.w;c.insertAdjacentHTML('beforeend',`<div class="sht" style="--r:${ikiRenk()[i][0]}"><b>${esc(u)}</b><span>${esc(tAd(M.s[i].k))}</span></div>`)}
+

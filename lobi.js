@@ -126,8 +126,8 @@ function lbMacDon(m,s){const x=lbSim(m),P=[m.a,m.b],on=P.map(i=>!LB.D.o[i].g&&lb
  for(const q of[0,1]){if(on[q])m.ot[q]=0;else if(!m.ot[q])m.ot[q]=s;const o=!on[q]&&s-m.ot[q]>20000?1:0;if(!!x.s[q].oto!==!!o){m.c.push([m.n,q,'a',o]);lbOyn(x,m);lbYaz('m')}}
  const hz=on.every((v,q)=>!v||m.h[q]);if(m.d==='b'||m.d==='h'||m.d==='s'){if(s>=m.bt||hz&&on.some(v=>v)||m.d!=='b'&&!on.some(v=>v)){m.d='o';m.bt=s+(hz?250:0);m.h=[0,0];lbYaz('m')}return}
  if(s<m.bt)return;const n=x.ol.length;lbYur(x,m,m.n+1);m.n=x.nn;m.sk=[...x.sk];m.dk=x.dk;const y=x.ol.slice(n);m.h=[0,0];
- if(x.bitti){m.d='x';m.bt=s+(lbSah(y)?32000:5000);m.s={j:m.j,a:m.a,b:m.b,tur:LB.D.f.w,sk:[...x.sk],g:x.pen?+(x.pen[0]<x.pen[1]):x.sk[0]===x.sk[1]?-1:+(x.sk[0]<x.sk[1]),gol:x.ol.filter(o=>o.tip==='gol').map(o=>[o.i,o.p%1e6,o.dk]),is:x.s.map(q=>[q.is.top,q.is.sut,+q.is.xg.toFixed(2)]),...(x.pen?{pen:x.pen}:{}),...(x.uzt?{uzt:1}:{})}}
- else if(y.some(o=>o.tip==='devre')){m.d='h';m.bt=s+(x.uzt?25000:45000)+(lbSah(y)?12000:0)}else if(lbSah(y)){m.d='s';m.bt=s+32000}else m.bt=s+LB.D.a.h;lbYaz('m')}
+ if(x.bitti){m.d='x';m.bt=s+(lbSah(y)?44000:5000);m.s={j:m.j,a:m.a,b:m.b,tur:LB.D.f.w,sk:[...x.sk],g:x.pen?+(x.pen[0]<x.pen[1]):x.sk[0]===x.sk[1]?-1:+(x.sk[0]<x.sk[1]),gol:x.ol.filter(o=>o.tip==='gol').map(o=>[o.i,o.p%1e6,o.dk]),is:x.s.map(q=>[q.is.top,q.is.sut,+q.is.xg.toFixed(2)]),...(x.pen?{pen:x.pen}:{}),...(x.uzt?{uzt:1}:{})}}
+ else if(y.some(o=>o.tip==='devre')){m.d='h';m.bt=s+(x.uzt?25000:45000)+(lbSah(y)?22000:0)}else if(lbSah(y)){m.d='s';m.bt=s+44000}else m.bt=s+LB.D.a.h;lbYaz('m')}
 function lbYonet(s){const d=LB.D,F=d.f;
  if(F.f==='dr'){const i=lbSira(d.p.length),o=d.o[i],k=F.bt-s,yok_=o.g||!lbVar_(o.u);if(k<-1500||yok_&&d.a.s*1000+800-k>4000&&k<d.a.s*1000-3000){const p=lbOtoSec(i);if(p)lbAl(i,p.i)}}
  else if(F.f==='haz'){const w=d.o.filter(o=>!o.g&&!d.z[o.u]&&(lbVar_(o.u)||s-((LB.uy[o.u]||{}).son||LB.ilk)<30000));if(!w.length)lbTur()}
