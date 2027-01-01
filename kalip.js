@@ -20,6 +20,10 @@ const KLB=[
 ['Çift ver kaç','y','',[['M',38,62,'topu aldı'],['N',50,67,'tek dokunuş oynadı'],['M',40,70,'koşusunu sürdürdü'],['W',22,76,'kısa pası aldı'],['A',34,80,'son pası verdi']]],
 ['Ceza yayına geri pas','u','k',[['M',40,62,'topu aldı'],['N',56,67,'pası aldı'],['W',18,74,'kanatta topu aldı'],['A',13,86,'savunmayı gömüp içeri çevirdi']]],
 ['Kanattan içeri','y','g',[['D',52,56,'oyunu yönlendirdi'],['M',40,62,'pası aldı'],['X',20,72,'kanatta topu aldı'],['X',32,78,'adamını geçti']]],
+['Ters kanattan bire bir','y','g',[['C',84,60,'topu aldı'],['N',62,64,'oyunu çevirdi'],['X',16,70,'ters kanatta boş kaldı'],['X',29,80,'adamını geçti']]],
+['Çizgiden ceza sahasına','y','g',[['S',40,44,'oyunu kurdu'],['B',17,56,'çizgi boyunca oynadı'],['X',13,70,'çizgide topla buluştu'],['X',27,82,'iki kişinin arasından geçti']]],
+['Çizgide kapılan top','p','g',[['r',18,76,'topu kaptırdı'],['X',18,76,'çizgide kaptı'],['X',31,84,'adamını geçti']]],
+['Kanattan tek kişilik kontra','k','g',[['q',28,46,'topu kaptırdı'],['X',28,46,'topu kaptı'],['X',20,64,'çizgi boyunca ilerledi'],['X',32,78,'adamını geçti']]],
 ['Orta sahadan sürüş','u','g',[['S',42,46,'oyunu kurdu'],['D',52,56,'topu çevirdi'],['X',44,62,'boşluğu gördü'],['X',47,72,'topla ilerledi']]],
 ['Baskıyı kıran stoper','y','',[['K',50,9,'kısa başlattı'],['S',34,24,'baskıyı üstüne çekti'],['D',50,34,'arada boşa çıktı'],['B',15,48,'serbest kaldı'],['M',36,60,'pası aldı'],['V',80,70,'ters kanattan katıldı'],['A',52,78,'son pası verdi']]],
 ['Kaleciden sabırlı çıkış','y','',[['K',50,9,'kısa başlattı'],['L',64,22,'topu aldı'],['S',36,23,'ters tarafa geçti'],['B',13,42,'çizgide topu aldı'],['D',44,48,'pas açısı verdi'],['N',58,62,'hatların arasında aldı'],['A',36,76,'araya bıraktı']]],
@@ -61,10 +65,10 @@ const KLS=[
 ['Sonuçsuz gidip gelme','i',[['w',78,40,'rakip atakta, kanattan geldi'],['w',80,20,'ortaladı'],['L',48,10,'kafayla uzaklaştırdı','h'],['M',44,34,'seken topu aldı'],['V',76,58,'hızla ileri taşıdı'],['F',58,78,'yalnız kaldı'],['r',58,80,'kesti']]],
 ['Orta saha savaşı','i',[['M',44,52,'topu aldı'],['q',45,53,'ayağından aldı'],['D',45,50,'hemen geri kazandı'],['N',54,62,'pası aldı'],['q',54,64,'kesti']]]];
 /* kalıbı kadroya oturtur: her rol, yerine ve mevkisine en uygun oyuncuya gider; aynı oyuncu iki rol almaz */
-function klKur(M,i,h,A_,sb,ay){const s=M.s[i],r=M.s[1-i],R={...sb},al=new Set(Object.values(sb).filter(Boolean)),J=new Map(),out=[];
- for(const [rl,x0,y0,yz,bk] of A_){const t=rl===rl.toLowerCase()?1:0,x1=ay?100-x0:x0;let p=R[rl];if(!p||rl==='r'&&J.get('r')&&hkUz(J.get('r'),[x1,y0])>14){const T=t?r:s,w=KLR[rl],l=T.xi.filter(q=>!al.has(q)&&(rl==='K'||rl==='g')===(q.s==='GK'));if(!l.length)return null;p=hkAg(h,l,q=>{const k=hkTah(T,q,t?'s':'h',t?2-hkBl(y0):hkBl(y0)),u=t?[100-k[0],100-k[1]]:k;return(w[q.s]||.03)*Math.exp(-hkUz([u[0],(u[1]+y0)/2],[x1,y0])/8)+1e-7});R[rl]=p;al.add(p)}
+function klKur(M,i,h,A_,sb,ay){const s=M.s[i],r=M.s[1-i],R={...sb},sab=Object.values(sb).filter(Boolean),al=new Set(sab),J=new Map(),out=[],yr=(T,q,t,y)=>{const k=hkTah(T,q,t?'s':'h',t?2-hkBl(y):hkBl(y));return t?[100-k[0],100-k[1]]:k};
+ for(const [rl,x0,y0,yz,bk] of A_){const t=rl===rl.toLowerCase()?1:0,x1=ay?100-x0:x0;let p=R[rl];if(!p||rl==='r'&&J.get('r')&&hkUz(J.get('r'),[x1,y0])>14){const T=t?r:s,w=KLR[rl],kl=rl==='K'||rl==='g',hp=T.xi.filter(q=>!al.has(q)&&kl===(q.s==='GK')),l=kl?hp:hp.filter(q=>(t||w[q.s])&&Math.abs(yr(T,q,t,y0)[0]-x1)<(t?30:25)),ag=q=>{const u=yr(T,q,t,y0);return(w[q.s]||.03)*Math.exp(-hkUz([u[0],(u[1]+y0)/2],[x1,y0])/8)*hkKul(u[0],x1)+1e-9};/* o kulvarda boş oyuncu yoksa son pası verecek ya da bitirecek olan kendisi üstlenir; kimse öbür kanattan gelmez */if(l.length)p=hkAg(h,l,ag);else if(t&&hp.length)p=hp.reduce((a,q)=>ag(q)>ag(a)?q:a);else p=t?null:sab.find(q=>Math.abs(yr(s,q,0,y0)[0]-x1)<22);if(!p)return null;R[rl]=p;al.add(p)}
   /* aynı noktadaki iki adım aynı oynanır: top orada el değiştirir */
-  const o=out[out.length-1],ys=o&&Math.hypot(o[6]-x0,o[7]-y0)<4,x=ys?o[2]+(x1-(ay?100-o[6]:o[6])):kis(x1+h()*8-4,x1<20||x1>80?6:14,x1<20||x1>80?94:86),y=ys?o[3]+y0-o[7]:y0<12?y0:kis(y0+h()*5-2.5,6,91);J.set(rl,[x1,y0]);out.push([t,p.i,x,y,`${kisa(p.p)} ${yz}`,bk,x0,y0])}
+  const o=out[out.length-1],ys=o&&Math.hypot(o[6]-x0,o[7]-y0)<4,xk=t||rl==='K'?x1:kis(x1,yr(s,p,0,y0)[0]-21,yr(s,p,0,y0)[0]+21),x=ys?o[2]+(x1-(ay?100-o[6]:o[6])):kis(xk+h()*8-4,x1<20||x1>80?6:14,x1<20||x1>80?94:86),y=ys?o[3]+y0-o[7]:y0<12?y0:kis(y0+h()*5-2.5,6,91);J.set(rl,[x1,y0]);out.push([t,p.i,x,y,`${kisa(p.p)} ${yz}`,bk,x0,y0])}
  return out.map(q=>q.slice(0,5).concat(q[5]||[]))}
 /* kaleye yakın ve ortadayken top geriye verilmez: her adım bir sonrakinden ileride olamaz. u son noktanın derinliği */
 function klIleri(A,u){for(let j=A.length-1;j>=0;j--){const q=A[j],e=A[j+1],y0=q[3];if(e&&e[0]!==q[0]){if(!q[0])return;/* kapılan top, kapanın yerine göre kayar */if(e.d)q[3]-=e.d;return}if(q[0])return;if(Math.abs(q[2]-50)<26&&q[3]>62&&q[3]>u-.5)q[3]=Math.max(60,u-.5);q.d=y0-q[3];if(Math.abs(q[2]-50)<26)u=q[3];else u=Math.max(u,q[3])}}
@@ -73,7 +77,7 @@ function klTur(M,i,tur){const s=M.s[i],r=M.s[1-i],T=k=>yok(s.tak[k],TAK0[k]),U=k
 /* şutla biten sahne */
 function klHik(M,i,o,h){const s=M.s[i],{x,as,ST,tur}=o;if(ST||o.vr||o.KR||!/acik|hiz/.test(tur)||M.tz&&M.tz.i===i||x.s==='CB'&&!o.kafa||h()>.86)return null;
  const tx=hkTah(s,as||x,'h',2)[0],kn=Math.abs(tx-50)>20,ay=Math.abs(tx-50)<8?h()<.5:tx>50,W=klTur(M,i,tur),uz=o.xg<.065,
- l=KLB.filter(k=>{const c=k[2];if(!as!==c.includes('g')||!!o.kafa!==c.includes('h')||(k[1]==='u')!==(uz&&!o.kafa)&&k[1]==='u')return 0;if(c.includes('a'))return o.xg>=.07&&/ST|RW|LW|AM/.test(x.s);if(c.includes('k'))return kn||o.kafa;if(c.includes('o'))return!kn;return 1});if(!l.length)return null;
+ tk=ay?100-tx:tx,l=KLB.filter(k=>{const c=k[2],ad=k[3].find(q=>q[0]===(as?'A':'X'));if(ad&&Math.abs(ad[1]-tk)>26)return 0;if(!as!==c.includes('g')||!!o.kafa!==c.includes('h')||(k[1]==='u')!==(uz&&!o.kafa)&&k[1]==='u')return 0;if(c.includes('a'))return o.xg>=.07&&/ST|RW|LW|AM/.test(x.s);if(c.includes('k'))return kn||o.kafa;if(c.includes('o'))return!kn;return 1});if(!l.length)return null;
  const n={};for(const k of l)n[k[1]]=(n[k[1]]||0)+1;
  const k=hkAg(h,l,k=>W[k[1]]*(k[1]==='u'?3:1)/Math.sqrt(n[k[1]])*(M.klS===k[0]?.1:1)),A=klKur(M,i,h,k[3],as?{A:as,X:x}:{X:x},ay);if(!A)return null;M.klS=k[0];
  const t=hkTah(s,x,'h',2),g=1-Math.min(1,o.xg/.28),u={y:'Yerleşik hücum',k:'Hızlı hücum',p:'Önde baskı',i:'Karşılıklı ataklar',u:'Yerleşik hücum'}[k[1]];

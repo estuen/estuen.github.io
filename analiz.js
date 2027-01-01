@@ -48,7 +48,7 @@ function anXg(M,i,t,l,k,kafa){const K=M.s[1-i].kp;if(!K||!M.s[i].ben)return 1;le
    Takımların genel gücü burada sayılmaz (o ayrı hesaplanır); yorulan geride kalır, sıkı markajda birebir daha belirleyicidir. v: şut kalitesine etkisi */
 const ESH=[[8,4,1],[1,14,9,8]],ESS=[[8,5,6],[6,14,9,8]],ES0=[1.43,-.41];
 const esOrt=s=>{const l=s.xi.filter(x=>x.s!=='GK');return topla(l,x=>topla(x.p.oz,v=>v)/x.p.oz.length)/(l.length||1)};
-function eslesV(M,i,a){const s=M.s[i],r=M.s[1-i],p=a&&a.s!=='GK'&&s.B&&r.B&&s.B.h[2][a.i];if(!p)return{v:0,d:null};let d=null,m=1e9;for(const q of r.xi){const t=q.s==='GK'?null:r.B.s[0][q.i],w=q.sx||q.s;if(!t)continue;const u=Math.hypot((100-t[0]-p[0])*.68,(100-t[1]-p[1])*1.05)+(/CB|RB|LB/.test(w)?0:w==='DM'?3:7);if(u<m){m=u;d=q}}if(!d)return{v:0,d};
+function eslesV(M,i,a){const s=M.s[i],r=M.s[1-i],p=a&&a.s!=='GK'&&s.B&&r.B&&s.B.h[2][a.i];if(!p)return{v:0,d:null};let d=null,m=1e9;for(const q of r.xi){const t=q.s==='GK'?null:r.B.s[0][q.i],w=q.sx||q.s;if(!t)continue;const u=Math.hypot((100-t[0]-p[0])*.68,(100-t[1]-p[1])*1.05)+(/CB|RB|LB/.test(w)?0:w==='DM'?4:13);if(u<m){m=u;d=q}}if(!d)return{v:0,d};
  const k=Math.abs(p[0]-50)>20?0:1,f=(x,l)=>topla(l,j=>oz(x.p,j))/l.length*(.72+.28*x.kon/100);return{v:kis((f(a,ESH[k])-esOrt(s)-f(d,ESS[k])+esOrt(r)-ES0[k])*.036*[.75,1,1.3][yok(r.tak.mar,1)],-.18,.18),d,k}}
 /* şut kaydı; döndürdüğü nesneye gol yazılır */
 function anKay(M,i,t,l,k,x,p){M.sg=[i,t,l];if(!M.sr)return{};const z={b:M.s[i].ben?1:0,dk:M.dk,t,l,x:+x.toFixed(3),p};if(k)z.k=k;M.sr.push(z);return z}
