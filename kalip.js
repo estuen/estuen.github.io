@@ -81,6 +81,8 @@ function klHik(M,i,o,h){const s=M.s[i],{x,as,ST,tur}=o;if(ST||o.vr||o.KR||!/acik
  const z=A[A.length-1],V=o.kafa?[50+(t[0]-50)*.3,90]:!as?[50+(z[2]-50)*.8,Math.min(91,Math.max(z[3]+2,93-g*17))]:[50+(t[0]-50)*(.35+.4*g),93-g*17];
  /* son pas geriye çok düşmesin */if(as&&!/çevir|geriye/.test(z[4])&&z[3]>V[1]-2)z[3]=V[1]-2;
  klIleri(A,/çevir/.test(z[4])&&Math.abs(z[2]-50)>=26?99:V[1]-1);
+ /* birebirde üstün olan oyuncu son pastan önce karşısındakini geçer */
+ if(as&&o.es>.03&&h()<.35+o.es*3){const y=A[A.length-2],son=(z[4].match(/(ortaladı|içeri çevirdi|araya bıraktı|son pası verdi)$/)||[])[1];if(y&&son){const e=[0,as.i,kis(z[2]+(z[2]<50?-1:1)*(Math.abs(z[2]-50)<20?4:-3),8,92),Math.max(z[3]-10,!y[0]&&Math.abs(y[2]-50)<26?y[3]+.5:0),`${kisa(as.p)} bire birde kaldı`];if(y[1]===as.i&&!y[0])z[4]=`${kisa(as.p)} adamını geçip ${son}`;else if(z[3]-e[3]>=4){A.splice(A.length-1,0,e);z[4]=`${kisa(as.p)} adamını geçip ${son}`}}}
  return{A,V,u,k:'kal'}}
 /* şutsuz biten sahne */
 function klBos(M,i,h){const s=M.s[i],W=klTur(M,i,'acik');W.i*=1.6;if(M.tz&&M.tz.i===i||h()<.3)return null;const k=hkAg(h,KLS,k=>W[k[1]]*(M.klT===k[0]?.1:1)),A=klKur(M,i,h,k[2],{},h()<.5);if(!A)return null;M.klT=k[0];{const B_=A.slice(0,-1);klIleri(B_,99)}return{A,tr:k[1],u:{y:'Yerleşik hücum',p:'Önde baskı',i:'Karşılıklı ataklar'}[k[1]]}}
