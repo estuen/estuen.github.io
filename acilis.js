@@ -22,7 +22,7 @@ function acGeri(){const i=ACSIRA.indexOf(UI.adm||'');if(i<1)return 0;UI.adm=ACSI
 /* kayıttaki kulüp listelerde yoksa arma çizilemez, açılış bundan etkilenmesin */
 const acArma=k=>{try{return arma(k)}catch(e){return''}};
 function acBil(k){if(KULUP[k])return[KULUP[k][3],KULUP[k][4]];for(const u in LB_VERI){const x=LB_VERI[u].l.concat(LB_VERI[u].z||[]).find(x=>typeof x[0]==='number'&&ykA(x[0])===k);if(x)return[x[1],x[2]]}return['',0]}
-const acOyL={},acOy_=k=>{if(acOyL[k])return acOyL[k];const i=KULUP[k]?-1:/^Y\d/.test(k)?+k.slice(1):YK_VERI.findIndex(x=>x[4]===k),l=(i<0?OYUNCU_VERI.filter(x=>x[0]===k):yoL(i)).map(x=>({n:x[1],pos:x[5].split('/')[0],ca:x[6]})).sort((a,b)=>b.ca-a.ca);return acOyL[k]=l};
+const acOyL={},acOy_=k=>{if(acOyL[k])return acOyL[k];const i=KULUP[k]?-1:/^Y\d/.test(k)?+k.slice(1):YK_VERI.findIndex(x=>x[4]===k),l=(i<0?OYUNCU_VERI.filter(x=>x[0]===k):yoL(i)).map(x=>({n:x[1],pos:x[5].split('/')[0],nat:x[3],dob:x[4],ca:x[6]})).sort((a,b)=>b.ca-a.ca);return acOyL[k]=l};
 function cizAcilis(){const adm=UI.adm||'',e=enYeni(),ul=UI.ul||(UI.ul='Türkiye'),kk=!adm&&e&&!UI.secti&&(KULUP[e.kulup]||/^Y\d/.test(e.kulup)||YK_VERI.some(x=>x[4]===e.kulup))?e.kulup:UI.sec,k=onTk(kk);renk(k.r1,k.r2);
  const ust=(b,y)=>`<header class="act"><button class="acy" data-a="acgeri" aria-label="Geri">${ik('<path d="M15 5l-7 7 7 7"/>')}</button><div><h2>${b}</h2>${y?`<p>${y}</p>`:''}</div></header>`;
  let ic;
@@ -48,8 +48,8 @@ function acKur(k){const t=onTk(k),ad=t.ad,h=dsKarma(k),r=i=>((Math.imul(h^i*7919
  const rk=x=>{const f=new Float32Array(24);x.forEach((c,i)=>f.set(UCM.rnk(c),i*3));return f},no=[];AC.P=[];
  /* kama düzeni: en iyi oyuncu önde, kaleci en arkada */
  const yer=[[0,0],[-1,1],[1,1],[-2,2],[2,2],[0,2],[-3,3],[3,3],[-1,3],[1,3],[0,4]];
- yer.forEach(([x,z],i)=>{const g=i===10,n=j=>r(i*20+j),kr=g?kl:a,p={no:i,x:x*.92+(n(1)-.5)*.16,z:19-z*1.5+(n(2)-.5)*.3,y:0,h:-x*.05+(n(3)-.5)*.16,ph:n(4)*6,v:0,vf:1,vs:0,a:'',at:0,ay:0,sn:2+n(5)*9,b:(g?1.09:1.04)+n(6)*.05,st:[.88+n(7)*.26,.8+n(8)*.45,n(9)*.1-.05],ds:new Float32Array(4)};
-  if(d&&!g)p.ds.set([...UCM.rnk(b),d]);p.rk=rk([['#d6a27f','#c99271','#dfb08d'][Math.floor(n(10)*3)],kr,g?kr:s,g?kr:a,['#f4f4f4','#17181a','#e8452c','#d8f23a','#2f7fe0'][Math.floor(n(11)*5)],['#1d1512','#2c1d15','#4a3120','#7a5530','#15110f'][Math.floor(n(12)*5)],g?kr:b,g?'#f4f4f4':'#d6a27f']);p.rk.sc=[[.006,0,0,1],[-.002,0,.35,.75],[.012,.02,0,1],[.011,.004,.55,1],[.004,.002,.25,1],[.02,.028,0,1]][Math.floor(n(13)*6)];if(!g)p.rk.set(p.rk.subarray(0,3),21);no[i]=String(i+1);AC.P.push(p)});
+ yer.forEach(([x,z],i)=>{const g=i===10,OY=g?gk:on[i],GX=OY&&OY.n&&OY.pos?GRX({...OY,pos:[OY.pos]}):null,n=j=>r(i*20+j),kr=g?kl:a,p={no:i,x:x*.92+(n(1)-.5)*.16,z:19-z*1.5+(n(2)-.5)*.3,y:0,h:-x*.05+(n(3)-.5)*.16,ph:n(4)*6,v:0,vf:1,vs:0,a:'',at:0,ay:0,sn:2+n(5)*9,b:GX?GX.b:(g?1.09:1.04)+n(6)*.05,st:[.88+n(7)*.26,.8+n(8)*.45,n(9)*.1-.05],ds:new Float32Array(4)};
+  if(d&&!g)p.ds.set([...UCM.rnk(b),d]);p.rk=rk([GX?GX.ten:['#d6a27f','#c99271','#dfb08d'][Math.floor(n(10)*3)],kr,g?kr:s,g?kr:a,['#f4f4f4','#17181a','#e8452c','#d8f23a','#2f7fe0'][Math.floor(n(11)*5)],GX?GX.sac:['#1d1512','#2c1d15','#4a3120','#7a5530','#15110f'][Math.floor(n(12)*5)],g?kr:b,g?'#f4f4f4':'#d6a27f']);p.rk.sc=[[.006,0,0,1],[-.002,0,.35,.75],[.012,.02,0,1],[.011,.004,.55,1],[.004,.002,.25,1],[.02,.028,0,1]][Math.floor(n(13)*6)];if(GX)p.rk.sc=GX.sc;if(!g)p.rk.set(p.rk.subarray(0,3),21);no[i]=String(i+1);AC.P.push(p)});
  UC.R.kur({ev:[a,b],dep:[a,b],ad:[ad,ad],gece:1,kat:(acBil(k)[1]||0)>=26000||!acBil(k)[1]?2:1,no,ny:[ustYazi(a),ustYazi(a),ustYazi(kl),ustYazi(kl)]});UC.nk=''}
 const acSev=()=>{AC.cos=1.6;AC.P.forEach((p,i)=>{p.a=i%3===1?'alkis':'sev';p.at=-i*.04;p.son=9})};
 /* [göz x, y, z, hedef x, y, z, görüş açısı]; dik ve yan ekran ayrı */

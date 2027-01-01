@@ -96,7 +96,7 @@ function setOto(k){const xi=benim11(),b=tahta('h',2),l=[1,2,3,4,5,6,7,8,9,10].fi
 /* maçta sıradaki açık oyun atağı bir setle mi geldi */
 function setSec(M,s,r){if(!s.set||!s.set.length||!s.B)return null;const l=s.set.map((S,j)=>({S,j,x:S.y.map(i=>s.xi.find(x=>x.i===i))})).filter(o=>o.x.every(Boolean)&&o.x.every(x=>x.s!=='GK')&&(!o.S.z||(d=>o.S.z===1?d>0:o.S.z===2?d===0:d<0)(M.sk[M.s.indexOf(s)]-M.sk[M.s.indexOf(r)])));if(!l.length||rnd()>Math.min(.6,.15+topla(l,o=>.08+o.S.s*.05)))return null;
  const o=agirlikli(l,o=>[.5,1,2][o.S.s]),st=s.sst||(s.sst={}),z=st[o.S.k]||(st[o.S.k]=[0,0]);z[0]++;const h=setHes(o.S.k,o.x.map(x=>x.p),o.S.y.map((i,q)=>o.S.b&&o.S.b[q]||s.B.h[2][i]),r.tak,yok((s.uy||{}).huc,50)),K=KLP[o.S.k];
- return{k:o.S.k,x:o.x,b:o.x[2],a:o.x[K[5]],q:h.q*(1-Math.min(.2,Math.max(0,z[0]-2)*.045)),kf:K[4],y:K[8].replace(/\{(\w)\}/g,(_,c)=>kisa(o.x[{k:0,r:1,b:2}[c]].p))}}
+ return{k:o.S.k,sb:o.S.b||0,x:o.x,b:o.x[2],a:o.x[K[5]],q:h.q*(1-Math.min(.2,Math.max(0,z[0]-2)*.045)),kf:K[4],y:K[8].replace(/\{(\w)\}/g,(_,c)=>kisa(o.x[{k:0,r:1,b:2}[c]].p))}}
 
 /* ---- korner ---- */
 const KHD={yak:['Ön direk',[42,93]],pen:['Penaltı noktası',[50,88]],uzak:['Arka direk',[60,92]],kisa:['Kısa korner',[14,90]]};

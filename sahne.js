@@ -2,7 +2,7 @@
 // Hangi olayın sahne olacağı maçla birlikte belirlenir (o.sah), böylece canlı odada iki taraf da aynı sahneyi görür. rnd'ye dokunmaz.
 /* goller, penaltılar ve büyük fırsatlar hep gelir; küçükler araya sıkışmasın diye son sahneden biraz sonra */
 function sahSec(M,n){if(!M.sr&&!M.dst)return;(M.bh||(M.bh=[])).push(Math.round(M.bas*100)/100);const s=M.bh.length,ara=s-yok(M.sn_,-9);for(let j=n;j<M.ol.length;j++){const o=M.ol[j],k=o.tip==='kirmizi'||o.tip==='sakat';if(!k&&(!o.h||o.tip==='atak'&&o.h.a.length<4))continue;
- if(k||o.tip==='gol'||o.tip==='var'||o.h.u==='Penaltı'||o.x>=.14||ara>=(o.tip==='sut'?3:o.tip==='ofsayt'?8:5)){o.sah=1;M.sn_=s;if(!k)return}}}
+ if(k||o.tip==='gol'||o.tip==='var'||o.h.u==='Penaltı'||o.x>=.14||o.h.st&&ara>=2||ara>=(o.tip==='sut'?3:o.tip==='ofsayt'?8:5)){o.sah=1;M.sn_=s;if(!k)return}}}
 /* sıradaki olaylardan sahnesi olan */
 const hkBul=y=>y.find(o=>o.sah&&o.h);
 
