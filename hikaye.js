@@ -18,23 +18,24 @@ const hkKs=s=>{const T=k=>yok(s.tak[k],TAK0[k]);return T('pas')===0||T('oyun')==
 const hkSec=(h,l)=>l[Math.floor(h()*l.length)],hkAg=(h,l,f)=>{const w=l.map(f);let r=h()*topla(w,x=>x);for(let j=0;j<l.length;j++){r-=w[j];if(r<=0)return l[j]}return l[l.length-1]};
 /* atağın başlangıcı: top kapma ya da kaleden çıkış */
 function hkBas(M,i,h,tur,son){const s=M.s[i],r=M.s[1-i],A=[],sah=s.xi.filter(x=>x.s!=='GK'),kl=s.xi.find(x=>x.s==='GK'),T=k=>yok(s.tak[k],TAK0[k]),ad=x=>kisa(x.p),bos=sah.filter(x=>!son.includes(x)),L=bos.length>2?bos:sah,tz=smBas(M,i,h,son);if(tz)return tz;
- if(tur==='hiz'||h()<[.27,.4,.55][T('pres')]){const y=[24,44,62][T('pres')]+h()*15,x=18+h()*64,z=hkBl(y),a=hkAg(h,L,q=>Math.exp(-hkUz(hkTah(s,q,'s',2-z),[x,y])/9)*oz(q.p,5)*(q.s==='CB'&&y>46?.02:1)+.0001),v=hkAg(h,r.xi.filter(q=>q.s!=='GK'),q=>{const t=hkTah(r,q,'h',2-z);return Math.exp(-hkUz([100-t[0],100-t[1]],[x,y])/9)+.001});
+ if(tur==='hiz'||h()<[.2,.3,.45][T('pres')]){const y=[24,44,62][T('pres')]+h()*15,x=18+h()*64,z=hkBl(y),a=hkAg(h,L,q=>Math.exp(-hkUz(hkTah(s,q,'s',2-z),[x,y])/9)*oz(q.p,5)*(q.s==='CB'&&y>46?.02:1)+.0001),v=hkAg(h,r.xi.filter(q=>q.s!=='GK'),q=>{const t=hkTah(r,q,'h',2-z);return Math.exp(-hkUz([100-t[0],100-t[1]],[x,y])/9)+.001});
   /* top el değiştirip durur: kapan, geri alan, yeniden kapan */
   const g=h()<.42&&L.length>3&&r.xi.length>4,yk=(l,f,d)=>hkAg(h,l,q=>{const t=hkTah(f?s:r,q,f?'s':'h',2-z);return Math.exp(-hkUz(f?t:[100-t[0],100-t[1]],[x,y])/9)*(f&&q.s==='CB'&&y>46?.02:1)+.0001});let b=a,X=x;
   A.push([1,v.i,x,y,`${ad(v)} topu kaptırdı`],[0,a.i,x,y,`${ad(a)} ${['kendi yarısında','orta sahada','rakip yarıda'][z]} kazandı`]);
   if(g){const v2=yk(r.xi.filter(q=>q.s!=='GK'&&q!==v),0),yn=h()<.5?-1:1;b=yk(L.filter(q=>q!==a),1);X=kis(x+yn*5,8,92);A[1][4]=`${ad(a)} araya girdi`;A.push([1,v2.i,x+yn*3,y+1,`${ad(v2)} hemen geri aldı`],[0,b.i,X,y+2,`${ad(b)} yeniden kaptı`])}
   return{A,a:b,p:[X,y],kap:1,u:y>=56?'Önde baskı':tur==='hiz'||T('oyun')===2&&y<50?'Kontra atak':'Kapılan top'}}
- const c=T('cik'),uz=kl&&(c>1||c===1&&h()<(hkKs(s)?0:T('pas')>1?.6:.3));if(kl)A.push([0,kl.i,50,uz?13:10,uz?`${ad(kl)} uzun oynadı`:`${ad(kl)} kısa başlattı`]);
+ const c=T('cik'),uz=kl&&(c>1||c===1&&h()<(hkKs(s)?0:T('pas')>1?.45:.16));if(kl)A.push([0,kl.i,50,uz?13:10,uz?`${ad(kl)} uzun oynadı`:`${ad(kl)} kısa başlattı`]);
  const a=uz?hkAg(h,L,q=>Math.pow(kfG(q.p)/10,4)*({ST:3,AM:1.5,RW:1,LW:1,CB:.005}[q.s]||.15)):hkAg(h,L,q=>({CB:3,DM:2,RB:1.2,LB:1.2,CM:.6}[q.s]||.05)*oz(q.p,2)),p=hkTah(s,a,'h',uz?1:0);
  /* uzun topta ikinci top: savunma kafayla uzaklaştırır, seken top bizde kalır */
  if(uz&&h()<.5){const v=hkAg(h,r.xi.filter(q=>q.s!=='GK'),q=>(q.s==='CB'?3:q.s==='DM'?1.5:.2)*kfG(q.p)),b=hkAg(h,L,q=>({CM:3,AM:3,DM:1.5,RW:1,LW:1,ST:.8}[q.s]||.1)),y=kis(p[1],50,62);A.push([1,v.i,p[0],y,`${ad(v)} kafayla uzaklaştırdı`,'h'],[0,b.i,kis(p[0]+(h()*20-10),12,88),y-11,`${ad(b)} seken topu aldı`]);return{A,a:b,p:[A[A.length-1][2],y-11],u:'Uzun top'}}
  A.push([0,a.i,p[0],p[1],uz?`${ad(a)} havada kazandı`:`${ad(a)} oyunu kurdu`]);return{A,a,p,uz,u:uz?'Uzun top':'Geriden oyun kurma'}}
 /* şutun hikâyesi. o:{x vuran, as asist, ST set/uzun taç, KR korner, tur, fo, kafa, xg, l yön, c sonuç} */
-function hkKur(M,i,o){const h=hkRas(M,i),s=M.s[i],r=M.s[1-i],{x,as,ST,tur}=o,kl=r.xi.find(q=>q.s==='GK'),ad=q=>kisa(q.p),T=k=>yok(s.tak[k],TAK0[k]);let A=[],V=hkTah(s,x,'h',2),kap=0,tip='',st=0,u={pen:'Penaltı',fr:'Serbest vuruş',kor:o.fo?'Serbest vuruş':'Korner',utac:'Uzun taç'}[tur];
+function hkKur(M,i,o){const h=hkRas(M,i),s=M.s[i],r=M.s[1-i],{x,as,ST,tur}=o,kl=r.xi.find(q=>q.s==='GK'),ad=q=>kisa(q.p),T=k=>yok(s.tak[k],TAK0[k]);let kl_=null,A=[],V=hkTah(s,x,'h',2),kap=0,tip='',st=0,u={pen:'Penaltı',fr:'Serbest vuruş',kor:o.fo?'Serbest vuruş':'Korner',utac:'Uzun taç'}[tur];
  if(tur==='pen'){A.push([0,x.i,50,86,`${ad(x)} penaltı noktasında`]);V=[50,89]}
  else if(tur==='fr'){V=[34+h()*32,74];A.push([0,x.i,V[0],V[1],`Serbest vuruş, ${ad(x)} topun başında`])}
  else if(tur==='kor'){const sol=h()<.5,H=o.KR&&o.KR.T||[50,88],ks=o.KR&&o.KR.h==='kisa';if(as)A.push([0,as.i,o.fo?(sol?20:80):sol?1:99,o.fo?68:99,`${o.fo?'Serbest vuruş':ks?'Kısa korner':'Korner'}, ${ad(as)} ${ks?'içeri çevirdi':'ortaladı'}`]);V=ks?[50,87]:[sol?H[0]:100-H[0],H[1]]}
  else if(tur==='utac'&&ST.x){const [a,d]=ST.x;A.push([0,a.i,0,UTY[1],`${ad(a)} uzun taç attı`],[0,d.i,38,92,`${ad(d)} indirdi`]);V=[53,91]}
+ else if(kl_=klHik(M,i,o,h)){A=kl_.A;V=kl_.V;u=kl_.u;tip=kl_.k}
  else if(hkArk(M,i,o,h)){const q=hkArk(M,i,o,h,1);A=q.A;V=q.V;u=q.u;tip='ark'}
  else if(hkPas(M,i,o,h)){const q=hkPas(M,i,o,h,1);A=q.A;V=q.V;u=q.u;tip='pas'}
  else{const son=[x,as].concat(ST&&ST.x||[]).filter(Boolean),b=hkBas(M,i,h,tur,son);A=b.A;kap=b.kap;u=ST&&KLP[ST.k]?'Set: '+KLP[ST.k][0]:b.u;let p=b.p,a=b.a;const hd=ST&&ST.x?ST.x[ST.k==='ara'||ST.k==='uza'?1:0]:as||x,hp=hkTah(s,hd,'h',2);
@@ -78,14 +79,15 @@ function hkOfs(M,i){if(!M.sr&&!M.dst||M.bitti)return;const h=hkRas(M,i+4),s=M.s[
  olay(M,'ofsayt',i,`${kisa(k.p)} ofsaytta kaldı.`,{h:{i,of:1,u:b.u,a:A.map(hkYv)}})}
 /* sonuçsuz ataklar: maç başına birkaç tanesi anlatılır, nerede kesildiği bölge hesabından gelir.
    Önde basan rakip topu geride kaparsa sahne onun gözünden sürer: kapar, kaleye yönelir, savunma son anda keser */
-function hkBos(M,i){if(!M.sr&&!M.dst||M.bitti)return;const h=hkRas(M,i+2);const s=M.s[i],r=M.s[1-i],U=k=>yok(r.tak[k],TAK0[k]);if(h()>[.075,.09,.115][U('pres')])return;const H=hkHes(M,i);if(!H)return;const p=[H.cik.b.t,H.oyn.b.t,H.son.b.t],z=hkAg(h,[0,1,2],j=>Math.pow(1-p[j],3)*[[.35,.8,1.7][U('pres')],1,1.1][j]),B=hkBas(M,i,h,'acik',[]),ad=q=>kisa(q.p);let A=B.A,a=B.a,q0=B.p;
+function hkBos(M,i){if(!M.sr&&!M.dst||M.bitti)return;const h=hkRas(M,i+2);const s=M.s[i],r=M.s[1-i],U=k=>yok(r.tak[k],TAK0[k]);if(h()>[.075,.09,.115][U('pres')])return;const ks_=klBos(M,i,h);if(ks_){const A=ks_.A,n=A.length,son=A[n-1],v=r.xi.find(x=>x.i===son[1]),a=s.xi.find(x=>x.i===A[n-2][1]);if(v&&a)return olay(M,'atak',i,ks_.tr==='p'?`${kisa(a.p)} önde kazanılan topu kullanamadı, ${kisa(v.p)} kesti.`:ks_.tr==='i'?`Top bir kaleden öbürüne gitti, ${kisa(v.p)} atağı kesti.`:`${kisa(a.p)} uzun paslaşmanın sonunu getiremedi, ${kisa(v.p)} kesti.`,{h:{i,u:ks_.u,k:'kal',a:A.map(hkYv)}})}
+ const H=hkHes(M,i);if(!H)return;const p=[H.cik.b.t,H.oyn.b.t,H.son.b.t],z=hkAg(h,[0,1,2],j=>Math.pow(1-p[j],3)*[[.35,.8,1.7][U('pres')],1,1.1][j]),B=hkBas(M,i,h,'acik',[]),ad=q=>kisa(q.p);let A=B.A,a=B.a,q0=B.p;
  if(z&&(hkBl(q0[1])<z||B.kap)){const l=s.xi.filter(x=>x.s!=='GK'&&x!==a);a=hkAg(h,l,x=>{const t=hkTah(s,x,'h',z);return Math.exp(-hkUz(t,[q0[0],z===2?74:50])/9)*(oz(x.p,1)+2)*(x.s==='CB'?.02:1)});const t=hkTah(s,a,'h',z);q0=[t[0],Math.max(t[1],Math.min(q0[1]+6,84))];A.push([0,a.i,q0[0],q0[1],z===2?`${ad(a)} ceza sahasına yöneldi`:`${ad(a)} çıkış aradı`])}
  const v=hkAg(h,r.xi.filter(x=>x.s!=='GK'),x=>{const t=hkTah(r,x,'s',2-z);return Math.exp(-hkUz([100-t[0],100-t[1]],q0)/7)*(oz(x.p,5)+oz(x.p,14))+.001}),zz=hkBl(q0[1]);A.push([1,v.i,q0[0]+(h()*8-4),Math.min(97,q0[1]+4),`${ad(v)} kesti`]);
  const yv=hkYv;let hk={i,u:B.u,a:A.map(yv)};
  if(!zz&&U('pres')){const c=[100-q0[0],100-q0[1]],l=r.xi.filter(x=>x.s!=='GK'&&x!==v),m=l.length&&hkAg(h,l,x=>({ST:5,AM:3,RW:3,LW:3,CM:1}[x.s]||.1)*Math.exp(-hkUz(hkTah(r,x,'h',2),c)/16)),k=hkAg(h,s.xi.filter(x=>x.s==='CB'||x.s==='DM').concat(a),x=>x===a?.01:1);if(m){const mx=50+(hkTah(r,m,'h',2)[0]-50)*.55;hk={i:1-i,u:'Önde baskı',a:A.slice(0,-1).map(q=>[q[0]?0:1,q[1],100-q[2],100-q[3],q[4]].concat(q[5]||[])).concat([[0,v.i,...c,`${ad(v)} önde kazandı`],[0,m.i,mx,Math.max(86,c[1]),`${ad(m)} ceza sahasına girdi`],[1,k.i,mx+3,91,`${ad(k)} son anda kesti`]]).map(yv)}}}
  olay(M,'atak',i,[`${ad(a)} geriden çıkamadı, ${ad(v)} topu kazandı.`,`${ad(a)} orta sahada pas yolu bulamadı, ${ad(v)} araya girdi.`,`${ad(a)} ceza sahası önünde durduruldu, ${ad(v)} kesti.`][zz],{h:hk})}
 /* düz yazı: son iki adım (vuruş ve sonuç) olmadan */
-const hkYaz=h=>h.a.slice(0,-2).map(q=>q[4]).join(', ');
+const hkYaz=h=>h.a.slice(h.k==='kal'?Math.max(0,h.a.length-6):0,-2).map(q=>q[4]).join(', ');
 
 /* ---- sahada canlandırma ---- */
 const hkBit=()=>{clearTimeout(HKA.t);HKA.h=HKO.a=null;const c=$('#cs');if(c){c.classList.remove('hko');for(const e of c.querySelectorAll('.hkz,.hky'))e.remove();for(const e of c.querySelectorAll('.nk.hkn'))e.classList.remove('hkn')}};
