@@ -55,20 +55,31 @@ const smO=(l,q)=>topla(l,x=>topla(q,i=>oz(x.p,i))/q.length*(.8+.2*x.kon/100))/(l
 /* bizim çıkışımız, onların baskısı: sahadaki alan payı ve oyuncu farkı */
 function smDu(s,r){const K=s.tak.kur||0,T=r.tak.tuz||0,a=s.B.h[0],b=r.B.s[2],A=smSr(s,a,1),R=smSr(r,b,-1);let f;if(K===6){const h=A.slice(-4),d=R.slice(-4);f=smO(h,[7,9,15])-smO(d,[7,9,14])}else f=smO(A.slice(0,5),[2,1,12,13])-smO(R.slice(0,5),T?[...TZK[T][4],5]:[15,5,14,10])+.6;
  return{f,y:savas(agT(s.xi,a,'h',0),agT(r.xi,b,'s',2),'cik').t,A,R}}
-function smDk(M,i,c){const s=M.s[i],r=M.s[1-i];if(!s.ben&&!r.ben||!s.B||!r.B||s.xi.length<7||r.xi.length<7)return c;const K=s.tak.kur||0,T=r.tak.tuz||0;if(!K&&!T||rnd()>.42)return c;
+/* tuzak ile rakibin oyunu: artı ise tuzak o oyuna uyuyor, eksi ise boşa düşüyor */
+function tzSis(Z,s){const T=k=>yok(s.tak[k],TAK0[k]),sa=s.xi.filter(x=>x.s!=='GK'),n=f=>sa.filter(x=>f.test(x.s)).length,o=T('oyun'),st=sa.filter(x=>x.s==='ST'),ar=sa.filter(x=>/CB|RB|LB/.test(x.s)),rf=topla(s.xi,x=>x.p.ca)/(s.xi.length||1)*.25-2.3;let v=0;
+ if(Z===1)v=(n(/RB|LB/)<2?.5:0)+(T('gen')<1?.45:T('gen')>1?-.3:0)+(o===3?-.5:0)+.1;
+ else if(Z===2)v=(n(/DM|CM|AM/)<3?.5:n(/DM|CM|AM/)>3?-.35:0)+(T('gen')>1||o===3?.5:T('gen')<1?-.2:0)+(o===1?-.25:0)+.1;
+ else if(Z===3)v=ar.length?kis((rf+1.2-Math.min(...ar.map(x=>smTop(x.p))))*.14,-.3,.7):0;
+ else if(Z===4)v=(T('cik')<1?.6:T('cik')>1?-.7:0)+(T('tempo')<1?.3:0)+(T('pas')>1?-.3:0)+.05;
+ else if(Z===5)v=(T('cik')<1||T('pas')<1?.5:0)+(T('pas')>1?-.4:0)-(st.length?kis((Math.max(...st.map(x=>kfG(x.p)))-rf-1.5)*.12,-.3,.4):-.3);
+ else if(Z===6)v=(o===1?.5:o===2?-.5:0)+(T('ment')>2?.3:0)+(T('pas')<1?.25:T('pas')>1?-.4:0);
+ return kis(v,-.35,.95)}
+/* elle kurulan çıkışın açığı: arkada boş kalan yerler ve topu çıkaracak adam eksiği. Hazır düzenlerin hepsinde sıfırdır */
+const smAcik=s=>{const B=s.B.h[0],n=s.xi.filter(x=>x.s!=='GK'&&B[x.i]&&B[x.i][1]<=42).length+(s.tak.kur===5?1:0);return yok(s.yrh&&s.yrh.h[0],0)*.7+Math.max(0,4-n-Math.max(0,11-s.xi.length))*.17},smBas_=r=>r.xi.filter(x=>x.s!=='GK'&&r.B.s[2][x.i]&&r.B.s[2][x.i][1]>=58).length;
+function smDk(M,i,c){const s=M.s[i],r=M.s[1-i];if(!s.ben&&!r.ben||!s.B||!r.B||s.xi.length<7||r.xi.length<7)return c;const K=s.tak.kur||0,T=r.tak.tuz||0,pr=yok(r.tak.pres,1),ac=M.dst?smAcik(s):0,kt=ac>.06&&rnd()<Math.min(.34,ac*.36*[.18,.9,1.4][pr]*kis(smBas_(r)/4.5,.4,1.5));if(!kt&&(!K&&!T&&!(M.dst&&pr>1)||rnd()>.42))return c;
  const d=smDu(s,r),fk=K?smV(s,'k',K):60,ft=T?smV(r,'t',T):60,tt=yok(r.tak.tet,1)-1,ss=(q,g,k)=>{const o=q.ss||(q.ss={k:{},t:{}});return o[g][k]||(o[g][k]=[0,0,0,0,0,0])},zk=ss(s,'k',K),zt=T?ss(r,'t',T):[0,0,0,0,0,0];zk[0]++;zt[0]++;
  const hk=K?kis((45-fk)*.001-d.f*.0035,0,.05):0,ht=T?kis((45-ft)*.001+d.f*.0035,0,.05):0,u=rnd(),w=rnd();let ok,ha=0;
- if(u<hk){ok=0;ha=1}else if(u<hk+ht){ok=1;ha=2}else ok=w<kis(.69+kis(d.f*.03,-.2,.2)+SMX[K][T]+(d.y-SMR-SMT[T])*.8+(K?(fk-55)*.0018:0)-(T?.07+(ft-55)*.0028-tt*.025:0)-(yok(r.tak.pres,1)-1)*.03,.15,.93);
+ if(kt)ok=0;else if(u<hk){ok=0;ha=1}else if(u<hk+ht){ok=1;ha=2}else ok=w<kis(.69+kis(d.f*.03,-.2,.2)+SMX[K][T]*(SMX[K][T]<0?.6:1)-(T&&M.dst?tzSis(T,s)*.1:0)+(d.y-SMR-SMT[T])*.8+(K?(fk-55)*.0018:0)-(T?.07+(ft-55)*.0028-tt*.025:0)-(yok(r.tak.pres,1)-1)*.03,.15,.93);
  if(ha===1)zk[5]++;if(ha===2)zt[5]++;
  /* isimler: kurulumda topla en zayıf olan ya da tuzağın içindeki; basanlarda bölgeye en yakın top kapan */
  const Z=T?TZK[T][3]:[20,80,66,92],ys=T&&r.smy,X=q=>ys?100-q:q,mx=X((Z[0]+Z[1])/2),my=(Z[2]+Z[3])/2,uz=(q,x,y)=>Math.hypot((q[0]-x)*.68,(q[1]-y)*1.05),A5=K===6?d.A.slice(-4):d.A.slice(0,6),vk=A5.map(x=>[x,uz(s.B.h[0][x.i],100-mx,100-my)*.35+smTop(x.p)*1.2]).sort((a,b)=>a[1]-b[1])[0][0],ka=r.xi.filter(x=>x.s!=='GK'&&r.B.s[2][x.i]).map(x=>[x,uz(r.B.s[2][x.i],mx,my)*.5-oz(x.p,5)*.8]).sort((a,b)=>a[1]-b[1])[0][0];
- const g=hkRas(M,i+6),ad=x=>kisa(x.p),kx=kis(mx+g()*14-7,5,95),ky=kis(K===6?46+g()*8:my+g()*8-4,34,92),TA=T?`Tuzak: ${TZK[T][0]}`:'Önde baskı';
- if(ok){zk[1]++;zt[2]++;const e=SMA[T]*SMB[K]*(ha===2?1.2:1)*(1-(tt*.07));M.tz={i,es:1,K,T,u:K?`Kurulum: ${KRM[K][0]}`:'Geriden oyun kurma',v:vk};
+ const g=hkRas(M,i+6),ad=x=>kisa(x.p),kx=kis(mx+g()*14-7,5,95),ky=kis(K===6?46+g()*8:my+g()*8-4,34,92),TA=kt?'Çıkarken kaptırılan top':T?`Tuzak: ${TZK[T][0]}`:'Önde baskı';
+ if(ok){zk[1]++;zt[2]++;const e=(T||K?SMA[T]:1.45)*SMB[K]*(ha===2?1.2:1)*(1-(tt*.07));M.tz={i,es:1,K,T,u:K?`Kurulum: ${KRM[K][0]}`:pr>1?'Baskıyı aşan çıkış':'Geriden oyun kurma',v:vk};
   if((T||ha)&&g()<.3)olay(M,'atak',i,ha===2?`${ad(ka)} zamansız çıktı, tuzak bozuldu. ${tAd(s.k)} rahat çıktı.`:K===6?`${ad(vk)} uzun topu indirdi, ${tAd(s.k)} baskının arkasına geçti.`:`${ad(vk)} tuzaktan çıktı, ${tAd(s.k)} baskıyı aştı.`);M.tzk=[i,'k',K];return c*e}
- zk[2]++;zt[1]++;const q=SMQ[T]*SMK[K]*(ha===1?1.25:1)*(1+tt*.12);
- if(rnd()<q){const a=r.is.sut,b=M.sk[1-i];M.tz={i:1-i,x:kx,y:ky,v:vk,a:ka,u:TA,ha};sut(M,1-i);M.tz=null;if(T){zt[3]+=r.is.sut-a;zt[4]+=M.sk[1-i]-b}}
- else if((M.sr||M.dst)&&g()<.6){const kl=s.xi.find(x=>x.s==='GK'),p=x=>s.B.h[0][x.i],o=A5.filter(x=>x!==vk),il=o[Math.floor(g()*o.length)]||vk,a=[[0,kl?kl.i:il.i,50,K===6?13:K===5?14:10,`${ad(kl||il)} ${K===6?'uzun oynadı':'kısa başlattı'}`]];if(K!==6)a.push([0,il.i,...p(il),`${ad(il)} oyunu kurdu`]);a.push([0,vk.i,100-kx,Math.max(16,100-ky-3),`${ad(vk)} ${ha===1?'yanlış yerde kaldı':T?'tuzağa düştü':'sıkıştı'}`],[1,ka.i,100-kx,Math.max(18,100-ky),`${ad(ka)} kesti`]);
-  olay(M,'atak',1-i,ha===1?`${ad(vk)} kurulumda yanlış yerde kaldı, ${ad(ka)} topu aldı.`:T?`${ad(vk)} tuzağa düştü (${kucH(TZK[T][0])}), ${ad(ka)} topu aldı.`:`${ad(ka)} çıkışı kesti, ${ad(vk)} topu kaptırdı.`,{h:{i,w:1-i,u:TA,a:a.map(q=>[q[0],q[1],Math.round(q[2]),Math.round(q[3]),q[4]])}})}
+ zk[2]++;zt[1]++;const q=kt?.34+ac*.2:SMQ[T]*SMK[K]*(ha===1?1.25:1)*(1+tt*.12);
+ if(rnd()<q){const a=r.is.sut,b=M.sk[1-i];M.tz={i:1-i,x:kx,y:ky,v:vk,a:ka,u:TA,ha,kt,xk:kt?1.55:0};sut(M,1-i);M.tz=null;if(T){zt[3]+=r.is.sut-a;zt[4]+=M.sk[1-i]-b}}
+ else if((M.sr||M.dst)&&g()<.6){const kl=s.xi.find(x=>x.s==='GK'),p=x=>s.B.h[0][x.i],o=A5.filter(x=>x!==vk),il=o[Math.floor(g()*o.length)]||vk,a=[[0,kl?kl.i:il.i,50,K===6?13:K===5?14:10,`${ad(kl||il)} ${K===6?'uzun oynadı':'kısa başlattı'}`]];if(K!==6)a.push([0,il.i,...p(il),`${ad(il)} oyunu kurdu`]);a.push([0,vk.i,100-kx,Math.max(16,100-ky-3),`${ad(vk)} ${ha===1?'yanlış yerde kaldı':kt?'pas atacak adam bulamadı':T?'tuzağa düştü':'sıkıştı'}`],[1,ka.i,100-kx,Math.max(18,100-ky),`${ad(ka)} kesti`]);
+  olay(M,'atak',1-i,ha===1?`${ad(vk)} kurulumda yanlış yerde kaldı, ${ad(ka)} topu aldı.`:kt?`${ad(vk)} çıkarken pas atacak adam bulamadı, ${ad(ka)} topu kaptı.`:T?`${ad(vk)} tuzağa düştü (${kucH(TZK[T][0])}), ${ad(ka)} topu aldı.`:`${ad(ka)} çıkışı kesti, ${ad(vk)} topu kaptırdı.`,{th:kt?1:0,h:{i,w:1-i,u:TA,a:a.map(q=>[q[0],q[1],Math.round(q[2]),Math.round(q[3]),q[4]])}})}
  return c*.12}
 /* çıkıştan gelen şut ve goller kurulumun hanesine yazılır */
 function smSon(M,a,b){const k=M.tzk;M.tz=null;M.tzk=null;if(!k)return;const s=M.s[k[0]],z=s.ss.k[k[2]];z[3]+=s.is.sut-a[k[0]];z[4]+=M.sk[k[0]]-b[k[0]]}
@@ -76,6 +87,6 @@ function smSon(M,a,b){const k=M.tzk;M.tz=null;M.tzk=null;if(!k)return;const s=M.
 const SMT=[0,.02,-.01,-.045,.02,.005,.15];
 const SMR=.545;
 /* sahnenin başlangıcı: tuzakta kapılan top ya da tuzaktan çıkış. hkBas biçiminde döner */
-function smBas(M,i,h,son){const z=M.tz,s=M.s[i],ad=x=>kisa(x.p);if(!z||z.i!==i)return null;if(!z.es){const y=Math.min(z.y,86);return{A:[[1,z.v.i,z.x,y,`${ad(z.v)} topu kaptırdı`],[0,z.a.i,z.x,y,`${ad(z.a)} ${z.ha?'hatayı yakaladı':'tuzakta kazandı'}`]],a:z.a,p:[z.x,y],kap:1,u:z.u}}
+function smBas(M,i,h,son){const z=M.tz,s=M.s[i],ad=x=>kisa(x.p);if(!z||z.i!==i)return null;if(!z.es){const y=Math.min(z.y,86);return{A:[[1,z.v.i,z.x,y,`${ad(z.v)} topu kaptırdı`],[0,z.a.i,z.x,y,`${ad(z.a)} ${z.kn?'ayağından aldı':z.kt?'önde kaptı':z.ha?'hatayı yakaladı':z.u==='Önde baskı'?'baskıyla kazandı':'tuzakta kazandı'}`]],a:z.a,p:[z.x,y],kap:1,u:z.u}}
  const kl=s.xi.find(x=>x.s==='GK');if(!kl||h()<.3)return null;const L=smSr(s,s.B.h[0],1).filter(x=>!son.includes(x)),A=[],p=x=>s.B.h[0][x.i];if(L.length<4)return null;if(z.K===6){const a=[...L.slice(-4)].sort((a,b)=>kfG(b.p)-kfG(a.p))[0];return{A:[[0,kl.i,50,13,`${ad(kl)} uzun oynadı`],[0,a.i,...p(a),`${ad(a)} havada kazandı`]],a,p:[...p(a)],uz:1,u:z.u}}
  const a=L[Math.floor(h()*3)],q=L.slice(3,7),b=q[Math.floor(h()*q.length)]||L[3];return{A:[[0,kl.i,50,z.K===5?14:10,`${ad(kl)} kısa başlattı`],[0,a.i,...p(a),`${ad(a)} oyunu kurdu`],[0,b.i,...p(b),`${ad(b)} ${z.T?'tuzaktan çıktı':'pası aldı'}`]],a:b,p:[...p(b)],u:z.u}}

@@ -8,7 +8,7 @@ const yonB=(s,x)=>{if(!x)return 1;const q=s.B&&s.B.h[2][x.i]||x.xy||D[s.d]&&D[s.
 const ANW=[1.6,1.3,1.1,.9,.7,.5],ANK=[0,0,0,.4,.55,.75,1];
 function anOku(){const H=(G.hf||[]).slice(0,6),n=H.length,R=[];if(n<3)return R;const kn=ANK[n],wt=topla(ANW.slice(0,n),x=>x),ag=f=>H.reduce((a,h,i)=>a+f(h)*ANW[i],0)/wt,adt=f=>H.filter(f).length,say=f=>ag(h=>f(h)?1:0),tl=[0,1,2].map(j=>ag(h=>h.l[j])),tt=topla(tl,x=>x)||1;
  tl.forEach((x,j)=>{const p=x/tt,v=j===1?(p-.42)/.24:(p-.36)/.24;R.push({t:'l',k:j,v:kis(v,0,1),ad:['Soldan gelmek','Ortadan gelmek','Sağdan gelmek'][j],n:`Ataklarının %${Math.round(p*100)} kadarı buradan`})});
- const S={};for(const h of H)for(const k in h.s)(S[k]||(S[k]=[])).push(h.s[k]);for(const k in S){const u=ag(h=>h.s[k]||0);R.push({t:k==='utac'?'u':'s',k,v:S[k].length<3?0:kis(u/2.4,0,1),ad:k==='utac'?'Uzun taç':KLP[k][0],n:`Maç başına ${u.toFixed(1).replace('.',',')} şut`})}
+ const S={};for(const h of H)for(const k in h.s)(S[k]||(S[k]=[])).push(h.s[k]);for(const k in S){const u=ag(h=>h.s[k]||0);R.push({t:k==='utac'?'u':'s',k,v:S[k].length<3?0:kis(u/2.4,0,1),ad:k==='utac'?'Uzun taç':setA(k),n:`Maç başına ${u.toFixed(1).replace('.',',')} şut`})}
  for(const [k,v,ad] of [['oyun',1,'Topa sahip oyun'],['oyun',2,'Kontra atak'],['oyun',3,'Kanat ortaları'],['pres',2,'Önde baskı'],['hat',2,'Önde savunma hattı'],['ment',3,'Hücum anlayışı']]){const z=h=>k==='ment'?h.t.ment>2:h.t[k]===v,q=say(z);if(q)R.push({t:'t',k:k+v,v:q,ad,n:`Son ${n} maçta ${adt(z)} kez`})}
  const kh=H[0].kh,q=kh&&kh!=='pen'?say(h=>h.kh===kh):0;if(q)R.push({t:'k',k:kh,v:q*.9,ad:'Korneri hep '+KHD[kh][0].toLocaleLowerCase('tr')+(kh==='kisa'?' kullanmak':' tarafına atmak'),n:`Son ${n} maçta ${adt(h=>h.kh===kh)} kez`});
  const ay=say(h=>h.d===H[0].d);if(ay>.5)R.push({t:'g',k:'g',v:ay*.95,ad:'Hep aynı oyun planı',n:`Son ${n} maçta ${adt(h=>h.d===H[0].d)} kez aynı diziliş ve tarz`});
@@ -17,7 +17,7 @@ function anOku(){const H=(G.hf||[]).slice(0,6),n=H.length,R=[];if(n<3)return R;c
 const ONL={l0:['Sol kanadını kapatıyorlar'],l1:['Göbeği kapatıyorlar'],l2:['Sağ kanadını kapatıyorlar'],
 oyun1:['Pasına önde basıyorlar',{pres:2,kaz:2}],oyun2:['Kontrana karşı geride bekliyorlar',{hat:0,pres:0}],oyun3:['Ortalarına karşı ceza sahasını kalabalık tutuyorlar',{sgen:2}],
 pres2:['Baskının üstünden uzun atıyorlar',{cik:2,pas:2}],hat2:['Savunmanın arkasına koşuyorlar',{pas:2,kaz:2}],ment3:['Bıraktığın boşluğa hızlı çıkıyorlar',{oyun:2,kaz:2}]};
-const onlY=o=>o.t==='s'?[`"${KLP[o.k][0]}" setini çalışmışlar`]:o.t==='u'?['Uzun tacını çalışmışlar']:o.t==='k'?['Korner düzenini çalışmışlar']:ONL[o.t==='l'?'l'+o.k:o.k];
+const onlY=o=>o.t==='s'?[`"${setA(o.k)}" setini çalışmışlar`]:o.t==='u'?['Uzun tacını çalışmışlar']:o.t==='k'?['Korner düzenini çalışmışlar']:ONL[o.t==='l'?'l'+o.k:o.k];
 /* takımın hazırlık kalitesi: güçlü ve hocası iyi takım daha çok çözer */
 const akil=k=>kis(.42+(G.tk[k].rep-64)*.017+hocaAk(k),.25,1);
 const kpBos=()=>({l:null,s:{},k:null,oy:0,ls:[]});
@@ -28,7 +28,7 @@ function anHaz(M){const u=M.s.find(s=>s.ben);if(!u||M.s.every(s=>s.ben))return;c
 /* maç içi: devre arasında ve 66. dakikada gördüğüne göre plan değiştirebilir */
 function anMac(M,i){if(M.dk!==46&&M.dk!==66)return;const r=M.s[i],K=r.kp;if(!K||!M.sr||rnd()>akil(r.k)*.68*(M.dst?1:ekCoz()))return;const S=M.sr.filter(z=>z.b&&z.l!=null&&['acik','hiz','set'].includes(z.t)),f=M.sk[i]-M.sk[1-i],n=S.length,xl=[0,1,2].map(j=>topla(S,z=>z.l===j?1+z.x*4:0)),en=xl.indexOf(Math.max(...xl)),st={};for(const z of M.sr)if(z.b&&z.k)st[z.k]=(st[z.k]||0)+1;const sk=Object.keys(st).filter(k=>!K.s[k]).sort((a,b)=>st[b]-st[a])[0];let o,y;
  if(n>=5&&K.l!==en&&S.filter(z=>z.l===en).length/n>=(en===1?.6:.5)){o={t:'l',k:en};y=['sol kanadımızı','göbeği','sağ kanadımızı'][en]+' kapattı'}
- else if(sk&&st[sk]>=2){o={t:sk==='utac'?'u':'s',k:sk};y=sk==='utac'?'uzun tacımıza önlem aldı':`"${KLP[sk][0]}" setimizi çözdü`}
+ else if(sk&&st[sk]>=2){o={t:sk==='utac'?'u':'s',k:sk};y=sk==='utac'?'uzun tacımıza önlem aldı':`"${setA(sk)}" setimizi çözdü`}
  else if(f<0&&M.dk===66&&r.tak.pres<2){Object.assign(r.tak,{pres:2,hat:2});y='takımını öne çıkardı, arkaları boşalıyor'}
  else if(f>0&&M.dk===66&&r.tak.hat){Object.assign(r.tak,{hat:0,kaz:2});y='takımını geri çekti, kontra kolluyor'}
  if(!y)return;if(o)anUyg(r,o);K.ls.push({...(o||{t:'m'}),dk:M.dk,y});olay(M,'plan',i,`${tAd(r.k)} kenardan oyun planına dokundu.`);gucHesap(M)}
@@ -52,7 +52,7 @@ function eslesV(M,i,a){const s=M.s[i],r=M.s[1-i],p=a&&a.s!=='GK'&&s.B&&r.B&&s.B.
  const k=Math.abs(p[0]-50)>20?0:1,f=(x,l)=>topla(l,j=>oz(x.p,j))/l.length*(.72+.28*x.kon/100);return{v:kis((f(a,ESH[k])-esOrt(s)-f(d,ESS[k])+esOrt(r)-ES0[k])*.036*[.75,1,1.3][yok(r.tak.mar,1)],-.18,.18),d,k}}
 /* şut kaydı; döndürdüğü nesneye gol yazılır */
 function anKay(M,i,t,l,k,x,p){M.sg=[i,t,l];if(!M.sr)return{};const z={b:M.s[i].ben?1:0,dk:M.dk,t,l,x:+x.toFixed(3),p};if(k)z.k=k;M.sr.push(z);return z}
-function anTur(M,i,pen,fr,kor,ST){if(pen)return'pen';if(fr)return'fr';if(kor)return'kor';if(ST)return ST.ad?'utac':'set';const s=M.s[i];return M.ot===1-i&&rnd()<.25+(s.tak.oyun===2?.3:0)+(s.tak.kaz===2?.2:0)?'hiz':'acik'}
+function anTur(M,i,pen,fr,kor,ST){if(pen)return'pen';if(fr)return'fr';if(kor)return'kor';if(ST)return ST.ad?'utac':'set';const s=M.s[i];if(M.tz&&M.tz.kn)return'hiz';return M.ot===1-i&&rnd()<.25+(s.tak.oyun===2?.3:0)+(s.tak.kaz===2?.2:0)+tcHz(M,i)?'hiz':'acik'}
 
 /* ---- maç sonu ---- */
 function anRap(M){const u=M.s.find(s=>s.ben),r=M.s.find(s=>!s.ben);if(!u||!r||!M.sr)return;const j=M.s.indexOf(u),B=M.sr.filter(z=>z.b),R=M.sr.filter(z=>!z.b),oz3=(L,f)=>[0,1,2].map(q=>{const l=L.filter(z=>z.l===q&&f.includes(z.t));return[l.length,+topla(l,z=>z.x).toFixed(2),l.filter(z=>z.g).length]}),ac_=['acik','hiz','set'],ky=L=>{const o={};for(const z of L){const q=o[z.t]||(o[z.t]=[0,0,0]);q[0]++;q[1]=+(q[1]+z.x).toFixed(2);q[2]+=z.g?1:0}return o},S={};for(const z of B)if(z.k){const q=S[z.k]||(S[z.k]=[0,0,0]);q[0]++;q[1]=+(q[1]+z.x).toFixed(2);q[2]+=z.g?1:0}
@@ -66,7 +66,7 @@ function rapC(d){const tek=(ad,L,c)=>{const t=topla(L,x=>x[0])||1;return `<div c
  return `<div class="rap"><h2>${esc(tAd(d.k))} maçı: ${d.sk[0]} - ${d.sk[1]}</h2><p class="sol">${TN[d.c]}, ${d.ev<0?'tarafsız sahada':d.ev?'evimizde':'deplasmanda'}. Gol beklentisi ${xgY(d.x[0])} - ${xgY(d.x[1])}. Taktik ustalığı %${d.us}, maç sonu kondisyonu %${d.kn}.</p>
  ${hkRapC(d)}
  <div class="iki"><div>${tek('Biz nereden geldik',d.b,'bz')}${tek('Onlar nereden geldi (bize göre)',d.r,'on')}</div><div>
- <h3>Şutların kaynağı</h3><table><thead><tr><th></th><th>Biz</th><th>Onlar</th></tr></thead>${src.map(k=>`<tr><td>${SRC[k]}</td><td>${h(d.kb,k)}</td><td>${h(d.kr,k)}</td></tr>`).join('')}</table>${Object.keys(d.st||{}).length?`<h3 style="margin-top:16px">Setlerin</h3><table><thead><tr><th></th><th>Şut</th><th>Gol bek.</th><th>Gol</th></tr></thead>${Object.keys(d.st).map(k=>`<tr><td>${k==='utac'?'Uzun taç':KLP[k][0]}</td><td>${d.st[k][0]}</td><td>${xgY(d.st[k][1])}</td><td>${d.st[k][2]}</td></tr>`).join('')}</table>`:''}
+ <h3>Şutların kaynağı</h3><table><thead><tr><th></th><th>Biz</th><th>Onlar</th></tr></thead>${src.map(k=>`<tr><td>${SRC[k]}</td><td>${h(d.kb,k)}</td><td>${h(d.kr,k)}</td></tr>`).join('')}</table>${Object.keys(d.st||{}).length?`<h3 style="margin-top:16px">Setlerin</h3><table><thead><tr><th></th><th>Şut</th><th>Gol bek.</th><th>Gol</th></tr></thead>${Object.keys(d.st).map(k=>`<tr><td>${k==='utac'?'Uzun taç':setA(k)}</td><td>${d.st[k][0]}</td><td>${xgY(d.st[k][1])}</td><td>${d.st[k][2]}</td></tr>`).join('')}</table>`:''}
  ${d.al?`<h3 style="margin-top:16px">Bölge üstünlüğü</h3><table><thead><tr><th></th><th>Top bizdeyken</th><th>Top rakipteyken</th></tr></thead>${BLG.map((b,i)=>`<tr><td>${b[0]}</td><td>%${d.al[i]}</td><td>%${d.al[i+3]}</td></tr>`).join('')}</table>`:''}</div></div>
  ${d.es&&d.es[0].length+d.es[1].length?`<div class="iki">${d.es.map((L,j)=>`<div><h3 style="margin-top:16px">${j?'Onların hücumunda birebirler':'Bizim hücumumuzda birebirler'}</h3>${L.length?`<table><thead><tr><th>Hücumcu</th><th>Karşısında</th><th>Şut</th><th>Gol bek.</th></tr></thead>${L.map(q=>`<tr><td>${esc(q[0])}</td><td>${esc(q[1])}</td><td>${q[2]}${q[4]?` <b>(${q[4]} gol)</b>`:''}</td><td>${xgY(q[3])}</td></tr>`).join('')}</table>`:'<p class="sol">Şut yok.</p>'}</div>`).join('')}</div>`:''}
  ${d.gv&&d.gv.length?`<h3 style="margin-top:16px">Özel görevler</h3><ul class="rpo">${d.gv.map(x=>`<li class="sol"><span>${esc(x)}</span></li>`).join('')}</ul>`:''}<h3 style="margin-top:16px">Rakibin sana karşı planı</h3>${d.pl.length?`<ul class="rpo">${d.pl.map(p=>`<li class="sol"><span>${p.dk?`<b>${p.dk}'</b> ${esc(p.y[0].toLocaleUpperCase('tr')+p.y.slice(1))}.`:`${esc(onlY(p)[0])}.`}</span></li>`).join('')}</ul>`:'<p class="sol">Sana özel bir önlem almadılar.</p>'}</div>`}

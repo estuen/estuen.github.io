@@ -1,8 +1,11 @@
 // KULÜBE maçın sahneleri: dakikalar bekleme ekranında akar, pozisyon olunca saha açılır ve gerçek hızda oynanır.
 // Hangi olayın sahne olacağı maçla birlikte belirlenir (o.sah), böylece canlı odada iki taraf da aynı sahneyi görür. rnd'ye dokunmaz.
-/* goller, penaltılar ve büyük fırsatlar hep gelir; küçükler araya sıkışmasın diye son sahneden biraz sonra */
-function sahSec(M,n){if(!M.sr&&!M.dst)return;(M.bh||(M.bh=[])).push(Math.round(M.bas*100)/100);const s=M.bh.length,ara=s-yok(M.sn_,-9);for(let j=n;j<M.ol.length;j++){const o=M.ol[j],k=o.tip==='kirmizi'||o.tip==='sakat';if(!k&&(!o.h||o.tip==='atak'&&o.h.a.length<4))continue;
- if(k||o.tip==='gol'||o.tip==='var'||o.h.u==='Penaltı'||o.x>=.14||o.h.st&&ara>=2||ara>=(o.tip==='sut'?3:o.tip==='ofsayt'?8:5)){o.sah=1;M.sn_=s;if(!k)return}}}
+/* maç özeti gibi: goller, penaltılar, büyük fırsatlar ve tehlikeli top kayıpları gelir; gerisi maçın temposuna göre araya girer.
+   Hareketli maçta araları kısalır, durgun maçta uzar. Her devrede en az üç sahne vardır (sahEk eksik kalınca atak anlattırır) */
+const SHD=M=>M.uzt?2:M.dk>45?1:0,sahEk=M=>{const d=SHD(M);if(d>1)return 0;const h=M.dk-d*45,n=(M.sy||[0,0,0])[d];return n<3&&h>=[13,25,36][n]};
+function sahSec(M,n){if(!M.sr&&!M.dst)return;(M.bh||(M.bh=[])).push(Math.round(M.bas*100)/100);const s=M.bh.length,Y=M.sy||(M.sy=[0,0,0]),T=topla(M.s,q=>yok(q.tak.tempo,1)-1);M.isi=yok(M.isi,0)*.94;for(let j=n;j<M.ol.length;j++){const o=M.ol[j];if(o.h)M.isi+=yok(o.x,.04)}
+ const bk=kis(25-M.isi*13-T*2,10,28),ek=sahEk(M);for(let j=n;j<M.ol.length;j++){const o=M.ol[j],k=o.tip==='kirmizi'||o.tip==='sakat',ara=s-yok(M.sn_,-3);if(!k&&(!o.h||o.tip==='atak'&&o.h.a.length<4))continue;
+ if(k||o.tip==='gol'||o.tip==='var'||o.h.u==='Penaltı'||o.x>=.29||o.th&&ara>=4||(o.tip==='ofsayt'?!M.ofs_&&M.dk>14&&ara>=bk:ek||ara>=(o.h.st?bk*.6:o.tip==='sut'?bk*(1-1.6*yok(o.x,0)):bk))){o.sah=1;if(k)continue;M.sn_=s;if(o.tip==='ofsayt')M.ofs_=1;Y[SHD(M)]++;return}}}
 /* sıradaki olaylardan sahnesi olan */
 const hkBul=y=>y.find(o=>o.sah&&o.h);
 

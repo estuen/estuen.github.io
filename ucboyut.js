@@ -93,13 +93,32 @@ const kf=(t,L)=>{if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<=L
 /* sıra: 0 eğilme 1 yatma 2 bel 3 bel dönüş 4 baş 5 sol kol ileri 6 sol kol yana 7 sol dirsek 8-10 sağ kol 11 sol but 12 sol but yana 13 sol diz 14 sağ but 15 yana 16 sağ diz 17 yerden yükseklik 18 leğen dönüşü 19-20 bilek */
 const AC=new Float32Array(21),AH=new Float32Array(21);
 const td=(t,a,b)=>kf(t,[[0,0],[a,1],[b,1],[1,0]]);
-const VUR={plase:1,vole:1,vur:1,pas:1,degaj:1,topuk:1};
+const VUR={plase:1,vole:1,vur:1,pas:1,degaj:1,topuk:1,dispas:1,yanpas:1,uzunpas:1,falso:1,asirt:1};
 const HAR={ /* süre, hedef açılar (t 0-1) */
  bayrak:[2.8,(t,o)=>{const k=td(t,.1,.9);o[8]=3.05*k;o[9]=.05;o[10]=.04;o[5]=.1;o[4]=-.05}],
  ileri:[1.5,(t,o,y,z)=>{const k=td(t,.15,.8),s=Math.sin(z*9);o[5]=o[8]=(1.35+.35*s)*k;o[6]=o[9]=.25*k;o[7]=o[10]=(.5-.4*s)*k;o[0]=.08*k}],
  sakin:[1.7,(t,o,y,z)=>{const k=td(t,.15,.8),s=Math.sin(z*6);o[5]=o[8]=(.95+.18*s)*k;o[6]=o[9]=.4*k;o[7]=o[10]=.35*k}],
  hadi:[1.5,(t,o,y,z)=>{const k=td(t,.12,.85),s=Math.sin(z*14);o[5]=o[8]=1.35*k;o[6]=o[9]=(.02+.2*s)*k;o[7]=o[10]=1.1*k;o[0]=.1*k}],
  kapat:[9,(t,o,y,z)=>{const s=Math.sin(z*4+y);o[0]=.3;o[2]=.08;o[4]=-.3;o[5]=.35+.1*s;o[8]=.35-.1*s;o[6]=o[9]=1.05;o[7]=o[10]=.45;o[11]=o[14]=.5;o[12]=o[15]=.24;o[13]=o[16]=.9}],
+ /* ayağın dışıyla ve içiyle yana pas: gövde dönmeden verilir */
+ dispas:[.5,(t,o)=>{const k=td(t,.35,.6);o[0]=.08;o[3]=-.22*k;o[14]=kf(t,[[0,0],[.3,-.3],[.58,.42],[1,.05]]);o[15]=kf(t,[[0,0],[.3,-.05],[.6,.62],[1,.05]]);o[16]=kf(t,[[0,.3],[.3,.95],[.58,.18],[1,.25]]);o[11]=.05;o[13]=.32;o[6]=.55*k+.1;o[9]=.35*k+.1;o[5]=.2*k;o[7]=o[10]=.55}],
+ yanpas:[.52,(t,o)=>{const k=td(t,.3,.65);o[0]=.08;o[1]=.08*k;o[3]=kf(t,[[0,0],[.32,-.32],[.6,.38],[1,0]]);o[14]=kf(t,[[0,0],[.32,-.4],[.58,.5],[1,.05]]);o[15]=kf(t,[[0,0],[.32,.42],[.62,-.28],[1,0]]);o[16]=kf(t,[[0,.3],[.32,1],[.58,.12],[1,.25]]);o[11]=.08;o[13]=.34;o[6]=.7*k+.1;o[9]=.4*k+.1;o[8]=-.25*k;o[7]=o[10]=.5}],
+ /* uzun aşırtma pas: gövde geriye yatar, bacak topun altından yukarı gider */
+ uzunpas:[.9,(t,o)=>{o[0]=kf(t,[[0,.04],[.34,-.14],[.55,-.24],[.75,-.1],[1,.04]]);o[1]=.14*td(t,.3,.65);o[3]=kf(t,[[0,0],[.34,-.5],[.6,.38],[1,0]]);o[14]=kf(t,[[0,0],[.34,-.95],[.47,.3],[.68,1.28],[1,.1]]);o[15]=.24*td(t,.3,.6);o[16]=kf(t,[[0,.3],[.34,1.45],[.48,.2],[.68,.08],[1,.3]]);o[11]=.1;o[13]=.34;o[5]=kf(t,[[0,0],[.34,.6],[.65,-.2],[1,0]]);o[6]=1.05*td(t,.28,.7)+.1;o[8]=kf(t,[[0,0],[.34,-.75],[.65,.55],[1,0]]);o[9]=.6;o[7]=o[10]=.4;o[4]=.12}],
+ /* falsolu plase ve aşırtma vuruş */
+ falso:[.9,(t,o)=>{const k=td(t,.3,.65);o[0]=kf(t,[[0,.04],[.32,-.08],[.6,.06],[1,.04]]);o[1]=.26*k;o[3]=kf(t,[[0,0],[.32,-.5],[.62,.5],[1,0]]);o[14]=kf(t,[[0,0],[.32,-.75],[.47,.42],[.68,1],[1,.1]]);o[15]=kf(t,[[0,0],[.32,.55],[.48,.3],[.7,-.3],[1,0]]);o[16]=kf(t,[[0,.3],[.32,1.3],[.47,.22],[.7,.2],[1,.3]]);o[11]=.08;o[13]=.4;o[5]=.3*k;o[6]=1.25*k+.1;o[8]=kf(t,[[0,0],[.32,-.6],[.65,.4],[1,0]]);o[9]=.6;o[7]=o[10]=.35}],
+ asirt:[.72,(t,o)=>{const k=td(t,.35,.65);o[0]=-.14*k;o[3]=kf(t,[[0,0],[.35,-.2],[.6,.15],[1,0]]);o[14]=kf(t,[[0,0],[.32,-.42],[.5,.45],[.66,.82],[1,.1]]);o[16]=kf(t,[[0,.3],[.32,1.05],[.5,.5],[.66,.42],[1,.25]]);o[11]=.1;o[13]=.42;o[6]=o[9]=.75*k+.1;o[7]=o[10]=.5;o[4]=.1}],
+ /* kafaya dalış ve röveşata */
+ dalkafa:[2.7,(t,o)=>{const S=t*2.7,k=kf(S,[[0,0],[.28,1],[3,1]]);o[0]=1.38*k;o[2]=kf(S,[[0,0],[.2,-.25],[.34,.1],[3,0]]);o[4]=-.72*k;o[5]=o[8]=kf(S,[[0,.3],[.25,1],[.5,2.2],[3,2]]);o[6]=o[9]=.5*k+.1;o[7]=o[10]=.5;o[11]=-.18*k;o[14]=.08*k;o[13]=.35*k;o[16]=.6*k;o[17]=kf(S,[[0,0],[.12,.05],[.28,.72],[.4,.55],[.62,0],[3,0]])}],
+ rovesata:[2.8,(t,o)=>{const S=t*2.8;o[0]=kf(S,[[0,0],[.12,-.25],[.3,-1.25],[.5,-1.42],[3,-1.4]]);o[2]=kf(S,[[0,0],[.3,.3],[.6,.35],[3,.2]]);o[4]=.45*kf(S,[[0,0],[.25,1],[3,1]]);o[14]=kf(S,[[0,0],[.14,-.2],[.3,1.75],[.46,1.5],[.7,.75],[3,.5]]);o[16]=kf(S,[[0,.4],[.14,1.5],[.3,.08],[.5,.5],[3,.9]]);o[11]=kf(S,[[0,0],[.14,1.2],[.3,.35],[.6,.7],[3,.6]]);o[13]=kf(S,[[0,.3],[.14,1.5],[.3,.7],[.6,1.1],[3,1.2]]);o[5]=o[8]=-.35;o[6]=o[9]=1.15*kf(S,[[0,.2],[.25,1],[3,.8]]);o[7]=o[10]=.4;o[17]=kf(S,[[0,0],[.1,.05],[.3,.82],[.42,.62],[.66,0],[3,0]])}],
+ /* savunmacı: uzanarak ayak koyma, çalımı yiyince dengesini arama */
+ uzan:[.66,(t,o)=>{const k=td(t,.34,.6);o[0]=.2*k;o[2]=.16*k;o[3]=.25*k;o[4]=-.1*k;o[14]=1.12*k;o[15]=.24*k;o[16]=.1+.1*k;o[11]=-.42*k;o[12]=.14*k;o[13]=.2+1.05*k;o[5]=.45*k;o[6]=.95*k+.1;o[8]=-.5*k;o[9]=.85*k+.1;o[7]=o[10]=.4}],
+ sendele:[.85,(t,o,y)=>{const k=td(t,.2,.5),s=Math.sin(t*11)*(y||1);o[0]=.34*k;o[1]=.24*s*k;o[2]=.14*k;o[3]=.32*s*k;o[4]=-.2*k;o[5]=(.55+.4*s)*k;o[8]=(.35-.4*s)*k;o[6]=1.1*k+.1;o[9]=.9*k+.1;o[7]=o[10]=.45;o[11]=(.42+.2*s)*k;o[14]=(.2-.35*s)*k;o[13]=.3+.55*k;o[16]=.3+.7*k;o[12]=.14*k;o[15]=.26*k}],
+ /* topu alma: açılarak dönüş, uylukla indirme, sırtı rakibe dönük saklama */
+ donus:[.6,(t,o)=>{const k=td(t,.3,.6);o[0]=.1;o[1]=-.13*k;o[3]=kf(t,[[0,0],[.3,.42],[.65,-.45],[1,0]]);o[14]=.32*k;o[15]=.52*k;o[16]=.5*k+.1;o[11]=.14*k;o[13]=.5;o[6]=.75*k+.1;o[9]=.55*k+.1;o[5]=-.15*k;o[8]=.3*k;o[7]=o[10]=.6;o[4]=.1*k}],
+ uyluk:[.58,(t,o)=>{const k=td(t,.28,.55);o[0]=-.07*k;o[14]=1.22*k;o[15]=.12*k;o[16]=1.3*k;o[13]=.22;o[5]=o[8]=.15*k;o[6]=o[9]=.72*k+.1;o[7]=o[10]=.7;o[4]=.35*k}],
+ sirt:[1.1,(t,o,y,z)=>{const k=td(t,.15,.82),s=Math.sin(z*6);o[0]=-.06*k;o[2]=.26*k;o[3]=.14*s*k;o[4]=.2*k;o[5]=o[8]=-.22*k;o[6]=o[9]=1*k+.1;o[7]=o[10]=.75*k+.2;o[11]=(.42+.06*s)*k;o[14]=(.42-.06*s)*k;o[12]=o[15]=.26*k;o[13]=o[16]=.8*k}],
+ yorgun:[2.8,(t,o,y,z)=>{const k=td(t,.16,.86),s=Math.sin(z*4.2);o[0]=.12*k;o[2]=(.82+.03*s)*k;o[4]=(.18+.05*s)*k;o[5]=o[8]=.82*k;o[6]=o[9]=.16*k;o[7]=o[10]=.28*k;o[11]=o[14]=.34*k;o[12]=o[15]=.14*k;o[13]=o[16]=.55*k}],
  omuz:[.6,(t,o,y)=>{const k=td(t,.3,.6);o[1]=.34*k*(y||1);o[0]=.14*k;o[3]=.25*k*(y||1);o[6]=o[9]=.35*k;o[7]=o[10]=1.35*k;o[12]=o[15]=.22*k;o[13]=o[16]=.55*k;o[11]=o[14]=.28*k}],
  top:[1.5,(t,o)=>{const k=td(t,.15,.82);o[14]=.72*k;o[16]=.95*k;o[15]=.05;o[13]=.12;o[5]=o[8]=.12;o[6]=o[9]=.4*k;o[7]=o[10]=.5*k;o[4]=-.12*k;o[2]=-.05*k}],
  topuk:[.55,(t,o)=>{o[14]=kf(t,[[0,0],[.35,.5],[.6,-.55],[1,0]]);o[16]=kf(t,[[0,.2],[.35,.3],[.6,1],[1,.2]]);o[0]=.12;o[13]=.3;o[6]=o[9]=.5;o[7]=o[10]=.6;o[3]=.15}],
@@ -184,10 +203,10 @@ const klip=(o,ad,t,dn,ayn)=>{const K=MKV.k[ad],n=K[1];let f=dn?(t-Math.floor(t))
 /* kayıt evresi 0: sol ayak sağın önüne geçerken. Tablodaki aynı an */
 const evre=v=>{const x=f=>{const L=yurOku(v,f);return .42*Math.sin(L[0])+.41*Math.sin(L[0]-L[1])};let o=x(.5)-x(1);for(let i=1;i<=100;i++){const f=.5+i/100,y=x(f)-x(f+.5);if(o<0&&y>=0)return f-.01*y/(y-o||1);o=y}return .75},EV=[evre(1.3),evre(3.2),evre(3.6)];
 /* hareket: [kayıt, kayıtta başlangıç gecikmesi, sıçrama katı] */
-const KH={vur:['vur',-.03,1],plase:['plase',-.03,1],pas:['pas',-.02,1],vole:['vole',-.02,1],degaj:['vur',.15,1],kafa:['kafa',-.05,1.9]},KK={dus:1.15,yat:2.85,uc:1.35};
+const KH={vur:['vur',-.03,1],plase:['plase',-.03,1],pas:['pas',-.02,1],vole:['vole',-.02,1],degaj:['vur',.15,1],kafa:['kafa',-.05,1.9]},KK={dus:1.15,yat:2.85,uc:1.35,dalkafa:1.15,rovesata:1.3};
 /* açılardan dördeye */
 /* sağ ayakla yapılan hareketin sol ayaklı hali */
-const SOLAK={vur:1,plase:1,pas:1,vole:1,kontrol:1,taban:1,ayak:1,calim:1,makas:1,topuk:1},ayna=o=>{QC.set(o);for(let k=0;k<13;k++){const s=AYN[k]*4;o[k*4]=QC[s];o[k*4+1]=-QC[s+1];o[k*4+2]=-QC[s+2];o[k*4+3]=QC[s+3]}};
+const SOLAK={vur:1,plase:1,pas:1,vole:1,kontrol:1,taban:1,ayak:1,calim:1,makas:1,topuk:1,dispas:1,yanpas:1,uzunpas:1,falso:1,asirt:1,uzan:1,donus:1,uyluk:1,rovesata:1},ayna=o=>{QC.set(o);for(let k=0;k<13;k++){const s=AYN[k]*4;o[k*4]=QC[s];o[k*4+1]=-QC[s+1];o[k*4+2]=-QC[s+2];o[k*4+3]=QC[s+3]}};
 const acidan=(o,Q)=>{qAci(Q,0,o[0],o[18],o[1]);qAci(Q,4,o[2],o[3],0);qAci(Q,8,o[4],-o[3]*.7,0);qAci(Q,12,-o[5],0,o[6]);qAci(Q,16,-o[7],0,0);qAci(Q,20,-o[8],0,-o[9]);qAci(Q,24,-o[10],0,0);qAci(Q,28,-o[11],0,o[12]);qAci(Q,32,o[13],0,0);qAci(Q,36,o[19],0,0);qAci(Q,40,-o[14],0,-o[15]);qAci(Q,44,o[16],0,0);qAci(Q,48,o[20],0,0)};
 function durus(p,out,zaman){const v=Math.abs(p.v),A=Math.min(1,v/7.5),o=AC,vf=p.vf===undefined?1:p.vf,vs=p.vs||0,st=p.st||[1,1,0],g=Math.min(1,v/.7),jk=p.jk?1:0,yn=vf<-.2?-1:1,f=p.ph/6.283*yn+.6,af=Math.max(.35,Math.abs(vf));
  o.fill(0);const L=yurOku(v,f),m=L[4],l0=L[0],l1=L[1],l2=L[2],gp=L[3],R_=yurOku(v,f+.5),r0=R_[0],r1=R_[1],r2=R_[2],fk=(l0-r0)*.5;
@@ -208,9 +227,9 @@ function durus(p,out,zaman){const v=Math.abs(p.v),A=Math.min(1,v/7.5),o=AC,vf=p.
  const esk=p.a&&p.oa&&p.at<.2&&HAR[p.oa];for(let tur=esk?0:1;tur<2;tur++){const [pa,pt,py]=tur?[p.a,p.at,p.ay]:[p.oa,p.oat+p.at*.3,p.oay];if(pa&&HAR[pa]){const H=HAR[pa],t=Math.min(1,pt/H[0]),kv=KD&&KH[pa],kk=KD&&KK[pa];let e=!tur?1:H[0]>5?Math.min(1,pt/.25):Math.min(1,pt/(VUR[pa]?.12:.16))*Math.min(1,(H[0]-pt)/.2);if(e>0){e=e*e*(3-2*e);let bs_=0;
    if(kv){klip(QB,kv[0],pt-kv[1],0,0);bs_=kBos*kv[2]}else{AH.fill(0);H[1](t,AH,py||0,zaman);AH[19]=AH[11]-AH[13]-AH[0];AH[20]=AH[14]-AH[16]-AH[0];AH[19]=AH[13]>.75?.45:Math.max(-.35,Math.min(.8,AH[19]));AH[20]=AH[16]>.75?.45:Math.max(-.35,Math.min(.8,AH[20]));bs_=AH[17];acidan(AH,QB);if(kk&&pt>kk){const w=Math.min(1,(pt-kk)/.35);klip(QD,'kalk',pt-kk,0,0);for(let k=0;k<52;k+=4)qAra(QB,k,QD,k,w*w*(3-2*w));bs_*=1-w}}
    if(p.sl&&SOLAK[pa])ayna(QB);
-   const bacak=H[0]>5&&(pa==='sev'||pa==='uzul'||pa==='ucak'||pa==='kulak'||pa==='gok')?0:H[0]<5&&/^(itiraz|alkis|el|isaret|bel|gogus|elat|bayrak|ileri|sakin|hadi)$/.test(pa)?e*(1-A):/^(tut|hazir|tasi|tacb|baraj|hop|salla)$/.test(pa)||pa==='kapat'||pa==='kucak'?e*(1-A):e;for(let k=0;k<13;k++)qAra(QA,k*4,QB,k*4,k>6?bacak:e);o[17]+=(bs_-o[17])*bacak}}}
+   const bacak=H[0]>5&&(pa==='sev'||pa==='uzul'||pa==='ucak'||pa==='kulak'||pa==='gok')?0:H[0]<5&&/^(itiraz|alkis|el|isaret|bel|gogus|elat|bayrak|ileri|sakin|hadi|yorgun)$/.test(pa)?e*(1-A):/^(tut|hazir|tasi|tacb|baraj|hop|salla)$/.test(pa)||pa==='kapat'||pa==='kucak'?e*(1-A):e;for(let k=0;k<13;k++)qAra(QA,k*4,QB,k*4,k>6?bacak:e);o[17]+=(bs_-o[17])*bacak}}}
  const b=p.b*olc,sh=Math.sin(p.h)*b,ch=Math.cos(p.h)*b;MX[0]=ch;MX[1]=0;MX[2]=sh;MX[3]=0;MX[4]=0;MX[5]=b;MX[6]=0;MX[7]=0;MX[8]=-sh;MX[9]=0;MX[10]=ch;MX[11]=0;
- const bs=p.a&&(VUR[p.a]||/^(uc|yat|dus|kay|kafa|kapan|yay|yumrukla)$/.test(p.a))?0:p.bs||0;if(bs){for(const [k,m] of [[4,.22],[8,.6]]){qAci(q0,0,0,bs*m,0);q1.set(QA.subarray(k,k+4));qCarp(QA,k,q0,0,q1,0)}}
+ const bs=p.a&&(VUR[p.a]||/^(uc|yat|dus|kay|kafa|kapan|yay|yumrukla|dalkafa|rovesata|sirt|yorgun)$/.test(p.a))?0:p.bs||0;if(bs){for(const [k,m] of [[4,.22],[8,.6]]){qAci(q0,0,0,bs*m,0);q1.set(QA.subarray(k,k+4));qCarp(QA,k,q0,0,q1,0)}}
  kemik(GR[0],MX,0,0,0,QA,0);for(let k=1;k<13;k++){const q=EB[k];kemik(GR[k],GR[q],EK[k][0]-EK[q][0],EK[k][1]-EK[q][1],EK[k][2]-EK[q][2],QA,k*4)}
  /* en alttaki nokta yere değsin */
  const uc=(g)=>{const u=g[7]-.08*g[5];return Math.min(u+.15*g[6],u-.07*g[6])};

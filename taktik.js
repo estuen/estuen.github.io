@@ -36,19 +36,20 @@ function savUyum(p,m,r){const R=rolS(m)[r];if(!r||!R||(p.pos[0]==='GK')!==(m==='
 const TAL={h:[
 ['ment','Anlayış',MENT,2,['Neredeyse hiç çıkmayız.','Önce kalemizi koruruz.','Risk ve güvenlik dengede.','Daha çok oyuncuyla çıkarız.','Her şeyi öne yığarız.']],
 ['oyun','Oyun tarzı',OYUN,0,['Fırsata göre oynarız.','Top bizde kalsın.','Topu bırakır, boşluğa çıkarız.','Kanattan ortalarla geliriz.']],
-['cik','Kaleden çıkış',['Kısa','Karma','Uzun'],1,['Kaleci yakına oynar, geriden pasla çıkarız.','Duruma göre.','Kaleci topu ileriye vurur.']],
-['pas','Pas',PAS,1,['Yakındakine oynarız.','Duruma göre.','İleriye, uzağa oynarız.']],
+['cik','Kaleden çıkış',['Kısa','Dengeli','Uzun'],1,['Kaleci yakına oynar, geriden pasla çıkarız.','Kısa ile uzun dengede.','Kaleci topu ileriye vurur.']],
+['pas','Pas',PAS,1,['Yakındakine oynarız.','Kısa ile uzun dengede.','İleriye, uzağa oynarız.']],
 ['tempo','Tempo',TEMPO,1,['Acele etmeyiz.','Normal hız.','Topu çabuk dolaştırırız.']],
 ['gen','Hücum genişliği',GEN,1,['Ortadan geliriz.','Dengeli.','Çizgiye yayılırız.']],
 ['yon','Hücum yönü',['Soldan','Dengeli','Sağdan'],1,['Ağırlık sol kanatta.','İki kanat da kullanılır.','Ağırlık sağ kanatta.']],
-['bit','Son bölge',['Erken şut','Karma','Sabırlı'],1,['Gördüğümüz yerden vururuz.','Duruma göre.','Net pozisyon ararız.']],
-['kaz','Topu kazanınca',['Topu tut','Karma','Hızlı çık'],1,['Önce topu sakla, sonra çık.','Duruma göre.','Topu kapar kapmaz ileri çıkarız.']]],
+['uzs','Uzaktan şut',['Çekme','Bazen','Çek'],1,['Ceza sahasına girmeden vurmayız.','Yer bulursak vururuz.','Yayın önünde boşluk görünce vururuz.']],
+['bit','Son bölge',['Erken şut','Dengeli','Sabırlı'],1,['Gördüğümüz yerden vururuz.','Şutla sabır dengede.','Net pozisyon ararız.']],
+['kaz','Topu kazanınca',['Topu tut','Dengeli','Hızlı çık'],1,['Önce topu sakla, sonra çık.','Hız ile güvenlik dengede.','Topu kapar kapmaz ileri çıkarız.']]],
 s:[
 ['pres','Pres',PRES,1,['Kendi yarımızda bekleriz.','Orta alanda karşılarız.','Kaleciye kadar basarız.']],
 ['hat','Savunma hattı',HAT,1,['Kaleye yakın dururuz.','Dengeli.','Orta sahaya yakın dururuz.']],
 ['sgen','Savunma genişliği',['Dar','Normal','Geniş'],1,['Savunma ortada toplanır.','Dengeli.','Savunma kenarlara açılır.']],
-['kay','Topu kaybedince',['Geri çekil','Karma','Hemen bas'],1,['Düzene hızlı döneriz.','Duruma göre.','Topu hemen geri isteriz.']],
-['mar','Markaj',['Alan','Karma','Adam adama'],1,['Herkes bölgesini tutar.','Karışık.','Herkes adamını tutar.']],
+['kay','Topu kaybedince',['Geri çekil','Dengeli','Hemen bas'],1,['Düzene hızlı döneriz.','Baskı ile düzen dengede.','Topu hemen geri isteriz.']],
+['mar','Markaj',['Alan','Dengeli','Adam adama'],1,['Herkes bölgesini tutar.','Bölge ile adam arasında denge.','Herkes adamını tutar.']],
 ['mud','Müdahale',['Temkinli','Normal','Sert'],1,['Ayakta kalırız.','Normal.','Kaymaktan çekinmeyiz.']]]};
 const TAK0={};for(const f in TAL)for(const t of TAL[f])TAK0[t[0]]=t[3];
 /* hazır tarzlar */
